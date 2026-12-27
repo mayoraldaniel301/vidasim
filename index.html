@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es" data-theme="light" data-contrast="normal" data-text="0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="vidasim: simulador de vida por texto. Pulsa un botón, toma decisiones y mira en qué acaba tu vida." />
+    <meta name="theme-color" content="#EAF0E4" />
+    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <title>vidasim — una vida, un botón</title>
+    <script>
+      // Aplica ajustes antes del primer pintado para evitar destellos.
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('vidasim.settings.v2') || '{}');
+          var r = document.documentElement;
+          if (s.theme === 'dark' || s.theme === 'light') r.dataset.theme = s.theme;
+          else if (window.matchMedia('(prefers-color-scheme: dark)').matches) r.dataset.theme = 'dark';
+          r.dataset.contrast = s.contrast ? 'high' : 'normal';
+          r.dataset.text = String(s.textSize || 0);
+          if (s.lang === 'en' || s.lang === 'es') r.lang = s.lang;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <div id="app"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <noscript>vidasim necesita JavaScript para funcionar.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dev-dist/
+target/
+crates/engine/target/
+src/wasm/
+*.log
+.DS_Store
+test-results/
+playwright-report/
+.lighthouseci/
+lh-tmp/
+.env
+.env.*

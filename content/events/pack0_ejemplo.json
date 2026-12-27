@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "pack": "ejemplo",
+  "events": [
+    {
+      "id": "p0_ejemplo_uno",
+      "stage": ["school"],
+      "tags": ["school", "humor"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 6,
+      "weight": 100,
+      "cond": { "age": [6, 11], "chance": 0.6 },
+      "title": { "es": "La feria de ciencias", "en": "The science fair" },
+      "text": {
+        "es": "Tu volcán de cartón pierde lava antes de que llegue el jurado. Queda una mancha naranja en la mesa y ni una sola erupción.",
+        "en": "Your cardboard volcano runs out of lava before the judges arrive. There is an orange stain on the table and not a single eruption."
+      },
+      "options": [
+        { "label": { "es": "Improvisar una explicación sobre la presión", "en": "Wing it with a speech about pressure" }, "fx": { "intelligence": 2, "reputation": 1 } },
+        { "label": { "es": "Echar la culpa al pegamento", "en": "Blame the glue" }, "fx": { "happiness": 1, "reputation": -1 } },
+        { "label": { "es": "Comerte la merienda del jurado", "en": "Eat the judges' snacks" }, "fx": { "happiness": 3, "appearance": -1 } }
+      ]
+    },
+    {
+      "id": "p0_ejemplo_dos",
+      "stage": ["adult"],
+      "tags": ["work", "absurd", "humor"],
+      "rarity": "rare",
+      "once": true,
+      "target": "any",
+      "cond": { "age": [25, 60], "job_any": true, "chance": 0.5 },
+      "title": { "es": "Reunión que pudo ser un correo", "en": "A meeting that could have been an email" },
+      "text": {
+        "es": "{name} propone una reunión para decidir el orden de la próxima reunión. La pizarra ya tiene tres columnas.",
+        "en": "{name} proposes a meeting to decide the order of the next meeting. The whiteboard already has three columns."
+      },
+      "options": [
+        { "label": { "es": "Proponer una cuarta reunión", "en": "Propose a fourth meeting" }, "fx": { "money": 60, "happiness": -2, "rel_kind": { "any": -2 } } },
+        { "label": { "es": "Salir a tomar el aire", "en": "Step out for some air" }, "fx": { "happiness": 4, "health": 1 } },
+        { "label": { "es": "Dibujar un pato en la pizarra", "en": "Draw a duck on the whiteboard" }, "fx": { "happiness": 3, "reputation": 2, "flags": ["p0_pato"] }, "chain": [{ "id": "p0_ejemplo_uno", "chance": 0.2 }] }
+      ]
+    }
+  ]
+}

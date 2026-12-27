@@ -1,0 +1,33 @@
+{
+  "name": "vidasim",
+  "private": true,
+  "version": "0.7.0",
+  "type": "module",
+  "description": "Simulador de vida por texto, determinista, con motor en Rust/WASM.",
+  "scripts": {
+    "build:wasm": "wasm-pack build crates/engine --target web --release --out-dir ../../src/wasm --out-name vidasim_engine",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "vitest run",
+    "test:rust": "cargo test --manifest-path crates/engine/Cargo.toml",
+    "validate:events": "node scripts/validate-events.mjs --all",
+    "test:e2e": "playwright test",
+    "screenshots": "node scripts/screenshots.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.2.8",
+    "@fontsource-variable/instrument-sans": "^5.2.8"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.56.0",
+    "lighthouse": "^12.8.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.0",
+    "vite-plugin-pwa": "^1.1.0",
+    "vitest": "^3.2.4"
+  }
+}
