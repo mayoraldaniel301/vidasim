@@ -11,9 +11,9 @@ export const ROOT = fileURLToPath(new URL('../../..', import.meta.url));
 export const EVENTS_DIR = join(ROOT, 'content/events');
 
 /** Objetivo mínimo de eventos de la tanda actual. Se sube al cerrar cada tanda. */
-export const MIN_EVENTS_NOW = 66;
+export const MIN_EVENTS_NOW = 135;
 /** Decisiones mínimas por 70 años que exige la tanda actual. Sube hasta 25 al completar todas las etapas. */
-export const MIN_DECISIONS_NOW = 8;
+export const MIN_DECISIONS_NOW = 18;
 
 export const BEST_ANSWERS: Record<number, number> = { 0: 0, 1: 1, 2: 1, 3: 0, 4: 2 };
 
@@ -266,13 +266,11 @@ export function playLife(
     }
   }
 
-  if (wantRibbons) {
-    refreshView();
-    collect();
-  }
   // Vista final para resumen y logros de cierre.
-  const finalView = view && !view.alive ? view : parseView(e);
+  const finalView: View = parseView(e);
   if (wantRibbons) {
+    view = finalView;
+    collect();
     for (const r of evaluateRibbons(finalView, true)) ribbons.add(r);
   }
   const summary = finalView.summary;

@@ -9,7 +9,7 @@ Estado real a 28 de diciembre de 2026. «Hecho» significa que existe en el repo
 | 2. Decisiones | Eventos en JSON, condiciones, efectos, cadenas, actividades, estudios, trabajo, finanzas, relaciones, legado | Hecho en código | **Solo hay 2 eventos de ejemplo.** El validador y el motor aceptan más paquetes. |
 | 3. Interfaz de escritorio | Tres columnas, diario, botón Cumplir años, teclado, paneles | Hecho | Comprobado con Playwright a 1440 px. |
 | 4. Móvil y tableta | Dos y una columna, navegación inferior, hojas, objetivos táctiles, sin desbordes | Hecho en CSS | Revisado con Playwright a 390 px; falta dispositivo real. |
-| 5. Contenido | 400 o más eventos propios en ES/EN, 60 o más logros, 6 retos, reto diario | En curso | 72 logros, 6 retos y reto diario con ranking local están. **Eventos: 66 de 400** (tanda 1: infancia y colegio). |
+| 5. Contenido | 400 o más eventos propios en ES/EN, 60 o más logros, 6 retos, reto diario | En curso | 72 logros, 6 retos y reto diario con ranking local están. **Eventos: 135 de 400** (tandas 1 y 2). |
 | 6. Extras | Guardado con versión y migración, exportar/importar, tarjeta PNG, sonido, vibración, PWA, temas y alto contraste | Hecho en código | PWA genera `sw.js` y manifest; la tarjeta PNG se revisó a ojo en la sesión anterior. |
 | 7. Calidad | Tests unitarios TS, E2E Playwright, axe, capturas 360/390/768/1440/1920 en claro y oscuro, Lighthouse ≥ 90 y accesibilidad 100 | Parcial | Vitest (`npm run test:unit`): esquema, alcanzabilidad y simulación de 500 vidas. Rust: 14 tests de integración. axe pasó a mano con Playwright (18 estados) en la sesión anterior; aún sin E2E, capturas ni Lighthouse. |
 | 8. Documentación | README, plan, pendientes, informe | Hecho | Este documento, `docs/PENDIENTE.md` y `docs/CALIBRACION.md`. |
@@ -43,8 +43,11 @@ El informe con el recuento y la simulación de 500 vidas se regenera en [CONTENI
 | Tanda | Paquete | Eventos | Simulación de 500 vidas |
 | --- | --- | ---: | --- |
 | 1. Infancia y colegio | `pack1_infancia.json` | 64 (+2 de ejemplo) | 12,0 decisiones por vida equivalente a 70 años; 66 de 66 eventos salen; 36 de 72 logros en vidas sin decisiones de adulto. Objetivo de 25 aún no alcanzable: solo hay eventos hasta los 11 años. |
+| 2. Adolescencia y juventud | `pack2_adolescencia.json` | 69 (35 de 12–17 años y 34 de 18–24) | 23,6 decisiones por vida equivalente a 70 años; 135 de 135 eventos salen; 39 de 72 logros. Aún faltan las etapas adulta y de jubilación para llegar a 25. |
 
 Pruebas añadidas en la tanda 1: `tests/unit/events-schema.test.ts`, `tests/unit/events-reachability.test.ts` (estática en Rust y dinámica en 800 vidas) y `tests/unit/simulation.test.ts`. El motor tiene un método `status()` ligero para simular y `serde_json` usa `float_roundtrip` para que guardar y cargar no cambie un decimal.
+
+Nota de despliegue: el run de la tanda 1 falló en «Compilar la interfaz» por un error de tipos en `tests/unit/helpers/sim.ts` que Vitest no detecta. Se corrigió al empezar la tanda 2; desde entonces `npm run typecheck` se pasa antes de cada commit (y el workflow ejecuta `tsc --noEmit` dentro de `npm run build`).
 
 ## Criterios del encargo que no se cumplen aún
 

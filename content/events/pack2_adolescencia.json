@@ -1,0 +1,4648 @@
+{
+  "schema": 1,
+  "pack": "adolescencia y juventud",
+  "events": [
+    {
+      "id": "p2_voz_ronca",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "humor",
+        "school"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          12,
+          14
+        ],
+        "chance": 0.6
+      },
+      "title": {
+        "es": "La voz que cambia de marcha",
+        "en": "The voice that shifts gear"
+      },
+      "text": {
+        "es": "Estás leyendo en voz alta en clase y de repente tu voz suena como un altavoz roto. Treinta cabezas se giran a la vez.",
+        "en": "You are reading aloud in class and suddenly your voice sounds like a broken speaker. Thirty heads turn at once."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Seguir leyendo como si nada",
+            "en": "Keep reading as if nothing happened"
+          },
+          "fx": {
+            "reputation": 1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Toser y culpar a un catarro",
+            "en": "Cough and blame a cold"
+          },
+          "fx": {
+            "intelligence": 1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Hacer el gallo a propósito",
+            "en": "Do a rooster impression on purpose"
+          },
+          "fx": {
+            "happiness": 3,
+            "reputation": 2,
+            "flags": [
+              "p2_alma_fiesta"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_acne_espejo",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "health",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          13,
+          17
+        ],
+        "appearance_max": 62,
+        "chance": 0.55
+      },
+      "title": {
+        "es": "Un grano con vida propia",
+        "en": "A spot with a life of its own"
+      },
+      "text": {
+        "es": "Te ha salido en la frente el grano más grande que has visto nunca. Tiene relieve, brillo y casi personalidad.",
+        "en": "A spot has appeared on your forehead that is bigger than any you have ever seen. It has texture, shine and almost a personality."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Exprimirlo sin piedad",
+            "en": "Squeeze it without mercy"
+          },
+          "fx": {
+            "appearance": -2,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Dejarlo en paz y lavarte la cara",
+            "en": "Leave it alone and wash your face"
+          },
+          "fx": {
+            "appearance": 2,
+            "health": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Ponerle nombre y presentarlo en el grupo",
+            "en": "Name it and introduce it to the group"
+          },
+          "fx": {
+            "happiness": 2,
+            "reputation": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_estiron_ropa",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "family",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          12,
+          15
+        ],
+        "chance": 0.6
+      },
+      "title": {
+        "es": "El estirón",
+        "en": "The growth spurt"
+      },
+      "text": {
+        "es": "Has crecido diez centímetros en un verano. Los pantalones te llegan a media pantorrilla y la manga te tapa el reloj.",
+        "en": "You grew ten centimetres over one summer. Your trousers stop mid-calf and your sleeves swallow your watch."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Ir con el pantalón corto hasta que pase",
+            "en": "Wear the short trousers until it passes"
+          },
+          "fx": {
+            "appearance": -1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir ropa nueva",
+            "en": "Ask for new clothes"
+          },
+          "fx": {
+            "appearance": 2,
+            "money": -40,
+            "rel_kind": {
+              "parent": -1
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Hacerte un apaño con imperdibles",
+            "en": "Bodge it with safety pins"
+          },
+          "fx": {
+            "intelligence": 1,
+            "appearance": 1,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_primer_movil",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "family",
+        "money"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          12,
+          14
+        ],
+        "chance": 0.65
+      },
+      "title": {
+        "es": "Tu primer móvil",
+        "en": "Your first phone"
+      },
+      "text": {
+        "es": "Tus padres te dan un móvil de segunda mano con la pantalla rayada. La condición es que apruebes todo este curso.",
+        "en": "Your parents hand you a second-hand phone with a scratched screen. The deal is that you pass everything this year."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Aceptar el trato",
+            "en": "Take the deal"
+          },
+          "fx": {
+            "happiness": 2,
+            "flags": [
+              "p2_movil_trato"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Regatear por uno nuevo",
+            "en": "Haggle for a new one"
+          },
+          "fx": {
+            "happiness": 3,
+            "rel_kind": {
+              "parent": -2
+            },
+            "money": -50
+          }
+        },
+        {
+          "label": {
+            "es": "Decir que no lo quieres",
+            "en": "Say you do not want it"
+          },
+          "fx": {
+            "intelligence": 1,
+            "reputation": -1,
+            "happiness": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_grupo_instituto",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "school",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          12,
+          13
+        ],
+        "chance": 0.65
+      },
+      "title": {
+        "es": "Elegir mesa",
+        "en": "Choosing a table"
+      },
+      "text": {
+        "es": "Primer día de instituto y tres grupos te miran desde tres mesas distintas: los estudiosos, los ruidosos y los que duermen.",
+        "en": "First day of secondary school and three groups watch you from three tables: the studious, the loud and the ones who sleep."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Sentarte con los estudiosos",
+            "en": "Sit with the studious ones"
+          },
+          "fx": {
+            "intelligence": 2,
+            "rel_kind": {
+              "friend": 2
+            },
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Sentarte con los ruidosos",
+            "en": "Sit with the loud ones"
+          },
+          "fx": {
+            "happiness": 2,
+            "reputation": 2,
+            "rel_kind": {
+              "friend": 3
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Sentarte con los que duermen",
+            "en": "Sit with the ones who sleep"
+          },
+          "fx": {
+            "health": 1,
+            "happiness": 1,
+            "intelligence": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_deporte_instituto",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "health",
+        "school"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          12,
+          15
+        ],
+        "health_min": 55,
+        "chance": 0.6
+      },
+      "title": {
+        "es": "Pruebas del equipo del instituto",
+        "en": "School team tryouts"
+      },
+      "text": {
+        "es": "El entrenador del instituto busca gente para el equipo de baloncesto. Hay veinte aspirantes y seis camisetas.",
+        "en": "The school coach is looking for basketball players. Twenty hopefuls and six jerseys."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Entrenar en serio todo el trimestre",
+            "en": "Train properly all term"
+          },
+          "fx": {
+            "health": 3,
+            "rel_kind": {
+              "friend": 2
+            },
+            "happiness": 1,
+            "flags": [
+              "p2_equipo"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Probar suerte sin prepararte",
+            "en": "Try your luck untrained"
+          },
+          "fx": {
+            "health": 1,
+            "reputation": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Hacerte mánager y llevar el agua",
+            "en": "Manage the team and carry the water"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 3
+            },
+            "happiness": 1,
+            "health": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_primera_cita",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "love",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          14,
+          17
+        ],
+        "chance": 0.55
+      },
+      "title": {
+        "es": "La primera cita",
+        "en": "The first date"
+      },
+      "text": {
+        "es": "Alguien de tu clase te ha dicho que sí a un helado el sábado. Tienes cuarenta y ocho horas para no arruinarlo.",
+        "en": "Someone from your class said yes to ice cream on Saturday. You have forty-eight hours not to ruin it."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Planearlo todo al detalle",
+            "en": "Plan every detail"
+          },
+          "fx": {
+            "happiness": 2,
+            "rel_kind": {
+              "friend": 2
+            },
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Improvisar y ver qué pasa",
+            "en": "Wing it and see"
+          },
+          "fx": {
+            "happiness": 3,
+            "appearance": 1,
+            "ops": [
+              "partner"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Cancelar por los nervios",
+            "en": "Cancel out of nerves"
+          },
+          "fx": {
+            "happiness": -2,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_fiesta_amigo",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "love",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "target": "friend",
+      "cond": {
+        "age": [
+          14,
+          17
+        ],
+        "chance": 0.55
+      },
+      "title": {
+        "es": "La fiesta de cumpleaños",
+        "en": "The birthday party"
+      },
+      "text": {
+        "es": "{name} cumple dieciséis años y sus padres se van el fin de semana. Ha corrido la voz por todo el pasillo.",
+        "en": "{name} is turning sixteen and their parents are away for the weekend. Word has spread down the whole hallway."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Ir y quedarte hasta el final",
+            "en": "Go and stay until the end"
+          },
+          "fx": {
+            "happiness": 3,
+            "rel_kind": {
+              "any": 2
+            },
+            "health": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Pasarte solo un rato",
+            "en": "Drop in for a while"
+          },
+          "fx": {
+            "happiness": 1,
+            "rel_kind": {
+              "any": 1
+            },
+            "health": 1
+          }
+        },
+        {
+          "label": {
+            "es": "No ir y quedarte estudiando",
+            "en": "Skip it and study"
+          },
+          "fx": {
+            "intelligence": 2,
+            "rel_kind": {
+              "any": -2
+            },
+            "happiness": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_examen_trimestre",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "school"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 3,
+      "cond": {
+        "age": [
+          12,
+          17
+        ],
+        "chance": 0.6
+      },
+      "title": {
+        "es": "Semana de exámenes",
+        "en": "Exam week"
+      },
+      "text": {
+        "es": "Tienes cinco exámenes en cuatro días y el repaso se te ha quedado para el último momento, como manda la tradición.",
+        "en": "You have five exams in four days and revision has been left to the last minute, as tradition demands."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Encerrarte a estudiar con café",
+            "en": "Lock yourself in with coffee"
+          },
+          "fx": {
+            "intelligence": 2,
+            "happiness": -2,
+            "health": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Estudiar solo lo que entra seguro",
+            "en": "Study only the certain questions"
+          },
+          "fx": {
+            "intelligence": 1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Confiar en tu memoria y dormir",
+            "en": "Trust your memory and sleep"
+          },
+          "fx": {
+            "health": 1,
+            "happiness": 1,
+            "intelligence": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_fumar_pasillo",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "health",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 6,
+      "cond": {
+        "age": [
+          14,
+          17
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "Un cigarro detrás del gimnasio",
+        "en": "A cigarette behind the gym"
+      },
+      "text": {
+        "es": "Un grupo del último curso te ofrece un cigarro detrás del gimnasio. Huele a humo y a ganas de pertenecer a algo.",
+        "en": "A group of older kids offer you a cigarette behind the gym. It smells of smoke and of wanting to belong."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Dar una calada y toser",
+            "en": "Take a drag and cough"
+          },
+          "fx": {
+            "health": -1,
+            "reputation": 1,
+            "addiction": 4
+          }
+        },
+        {
+          "label": {
+            "es": "Decir que no gracias",
+            "en": "Say no thanks"
+          },
+          "fx": {
+            "health": 1,
+            "reputation": -1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Quedarte a charlar sin fumar",
+            "en": "Stay and chat without smoking"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 2
+            },
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_alcohol_parque",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "health",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          15,
+          17
+        ],
+        "chance": 0.5
+      },
+      "title": {
+        "es": "La botella que pasa de mano",
+        "en": "The bottle goes round"
+      },
+      "text": {
+        "es": "En el parque alguien ha traído una botella de garrafón con etiqueta escrita a bolígrafo. Todos beben y te miran.",
+        "en": "Someone at the park has brought a plastic bottle with a handwritten label. Everyone is drinking and looking at you."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Beber lo que te toque",
+            "en": "Drink your share"
+          },
+          "fx": {
+            "happiness": 2,
+            "health": -2,
+            "addiction": 6,
+            "rel_kind": {
+              "friend": 2
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Moja los labios y apartar la botella",
+            "en": "Wet your lips and pass it on"
+          },
+          "fx": {
+            "happiness": 1,
+            "rel_kind": {
+              "friend": 1
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Llevarte la botella a un contenedor",
+            "en": "Walk the bottle to a bin"
+          },
+          "fx": {
+            "health": 1,
+            "reputation": -1,
+            "rel_kind": {
+              "friend": -2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_vape",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "health",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 6,
+      "cond": {
+        "age": [
+          14,
+          17
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "El vape de sabor a nube",
+        "en": "The cloud-flavoured vape"
+      },
+      "text": {
+        "es": "Un compañero presume de un vape que huele a sandía y a plástico caliente. Te lo pasa con aire de experto.",
+        "en": "A classmate shows off a vape that smells of watermelon and hot plastic. He hands it over like an expert."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Probar un par de caladas",
+            "en": "Try a couple of puffs"
+          },
+          "fx": {
+            "health": -2,
+            "addiction": 5,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Devolverlo y seguir con lo tuyo",
+            "en": "Hand it back and move on"
+          },
+          "fx": {
+            "health": 1,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Leerle la etiqueta en voz alta",
+            "en": "Read the label out loud"
+          },
+          "fx": {
+            "reputation": 1,
+            "rel_kind": {
+              "friend": -1
+            },
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_robo_tienda",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "law",
+        "drama"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          14,
+          17
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "La tienda de golosinas",
+        "en": "The corner shop"
+      },
+      "text": {
+        "es": "Tus amigos entran en la tienda de la esquina y meten chicles y refrescos en la mochila. La cajera está al teléfono.",
+        "en": "Your friends walk into the corner shop and slip gum and cans into their backpacks. The cashier is on the phone."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Entrar y hacer lo mismo",
+            "en": "Join in"
+          },
+          "fx": {
+            "happiness": 2,
+            "reputation": -2,
+            "jail_years": 1,
+            "flags": [
+              "p2_robo_tienda_hecho"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Quedarte en la puerta sin entrar",
+            "en": "Wait outside"
+          },
+          "fx": {
+            "health": 1,
+            "rel_kind": {
+              "friend": -2
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Avisar a la cajera con la mirada",
+            "en": "Signal the cashier with a look"
+          },
+          "fx": {
+            "reputation": 2,
+            "rel_kind": {
+              "friend": -4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_pelea_barrio",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "drama",
+        "health"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 6,
+      "target": "any",
+      "cond": {
+        "age": [
+          14,
+          17
+        ],
+        "chance": 0.4
+      },
+      "title": {
+        "es": "Malentendido en el parque",
+        "en": "Misunderstanding at the park"
+      },
+      "text": {
+        "es": "{name} dice que le has quitado el sitio en la fuente. Se acerca demasiado y ya hay gente haciendo corro.",
+        "en": "{name} says you took their spot at the fountain. They step too close and a crowd is already forming a circle."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Bajar la voz y ofrecer la fuente",
+            "en": "Lower your voice and offer the fountain"
+          },
+          "fx": {
+            "rel_kind": {
+              "any": 3
+            },
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Plantarte y no moverte",
+            "en": "Plant your feet and stay put"
+          },
+          "fx": {
+            "reputation": 2,
+            "health": -1,
+            "flags": [
+              "p2_peleon"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Lanzar el primer empujón",
+            "en": "Throw the first shove"
+          },
+          "fx": {
+            "health": -2,
+            "reputation": -2,
+            "happiness": 1,
+            "jail_years": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_acoso_instituto",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "school",
+        "drama"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          12,
+          16
+        ],
+        "chance": 0.4
+      },
+      "title": {
+        "es": "El pasillo de los taquillas",
+        "en": "The locker hallway"
+      },
+      "text": {
+        "es": "Dos de cuarto le tiran los libros a un chico nuevo delante de las taquillas. Nadie del pasillo dice nada.",
+        "en": "Two Year 11 kids throw a new boy’s books on the floor by the lockers. Nobody in the hallway says a word."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Agacharte y recoger sus libros",
+            "en": "Get down and pick up his books"
+          },
+          "fx": {
+            "reputation": 2,
+            "rel_kind": {
+              "friend": 3
+            },
+            "happiness": 1,
+            "flags": [
+              "p2_defensor"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Avisar a un profesor",
+            "en": "Tell a teacher"
+          },
+          "fx": {
+            "reputation": 1,
+            "rel_kind": {
+              "friend": 1
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Mirar hacia otro lado",
+            "en": "Look the other way"
+          },
+          "fx": {
+            "happiness": -2,
+            "reputation": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_tatuaje_pirata",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "health",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          16,
+          17
+        ],
+        "chance": 0.4
+      },
+      "title": {
+        "es": "El tatuaje del amigo de un primo",
+        "en": "The cousin’s friend’s tattoo"
+      },
+      "text": {
+        "es": "Un conocido tatúa en su cocina a precio de amigo. En la pared hay un dibujo de un dragón que no augura precisión.",
+        "en": "An acquaintance does tattoos in his kitchen at mates’ rates. On the wall there is a dragon sketch that does not promise precision."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Tatuarte un dragón en el brazo",
+            "en": "Get a dragon on your arm"
+          },
+          "fx": {
+            "appearance": 1,
+            "reputation": 2,
+            "flags": [
+              "p2_tatuaje_hecho"
+            ],
+            "chain": [
+              {
+                "id": "p2_tatuaje_infeccion",
+                "chance": 0.4
+              }
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Irte sin tatuarte",
+            "en": "Leave without the tattoo"
+          },
+          "fx": {
+            "health": 1,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Dibujarte el dragón con rotulador",
+            "en": "Draw the dragon with a marker instead"
+          },
+          "fx": {
+            "happiness": 3,
+            "appearance": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_piercing_oreja",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "health",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          13,
+          17
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "El pendiente que no estaba",
+        "en": "The earring nobody approved"
+      },
+      "text": {
+        "es": "Tu amiga lleva un kit de piercings y mucha seguridad en sí misma. Tu oreja izquierda nunca ha probado un metal.",
+        "en": "Your friend has a piercing kit and a lot of confidence. Your left ear has never tried metal."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Perforarte la oreja en el baño",
+            "en": "Pierce your ear in the bathroom"
+          },
+          "fx": {
+            "appearance": 2,
+            "health": -1,
+            "reputation": 2,
+            "flags": [
+              "p2_piercing"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Ir a una tienda de verdad",
+            "en": "Go to a proper shop"
+          },
+          "fx": {
+            "appearance": 2,
+            "money": -20
+          }
+        },
+        {
+          "label": {
+            "es": "Llevar un pendiente falso un día",
+            "en": "Wear a fake one for a day"
+          },
+          "fx": {
+            "happiness": 1,
+            "appearance": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_banda_musica",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "fame",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          14,
+          17
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "El grupo del garaje",
+        "en": "The garage band"
+      },
+      "text": {
+        "es": "Tres amigos montan un grupo y buscan a alguien que toque algo. El garaje tiene batería, un bajo y humedad.",
+        "en": "Three friends are starting a band and need someone who plays anything. The garage has a drum kit, a bass and damp."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Aprender tres acordes y unirte",
+            "en": "Learn three chords and join"
+          },
+          "fx": {
+            "fame": 3,
+            "happiness": 2,
+            "rel_kind": {
+              "friend": 2
+            },
+            "flags": [
+              "p2_banda"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Hacerte el mánager",
+            "en": "Become the manager"
+          },
+          "fx": {
+            "reputation": 1,
+            "intelligence": 1,
+            "fame": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Decir que no tienen futuro",
+            "en": "Tell them they have no future"
+          },
+          "fx": {
+            "happiness": -1,
+            "rel_kind": {
+              "friend": -2
+            },
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_stream_habitacion",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "fame",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          15,
+          17
+        ],
+        "appearance_min": 52,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "Directo desde tu cuarto",
+        "en": "Live from your bedroom"
+      },
+      "text": {
+        "es": "Grabas un vídeo jugando en tu cuarto con una lámpara de escritorio por foco. Al día siguiente tienes cuarenta visitas y un comentario.",
+        "en": "You record a video gaming in your room with a desk lamp for lighting. Next day you have forty views and one comment."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Subir otro vídeo cada semana",
+            "en": "Post another video every week"
+          },
+          "fx": {
+            "fame": 4,
+            "happiness": 1,
+            "appearance": 1,
+            "flags": [
+              "p2_creador"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Responder al comentario durante una hora",
+            "en": "Reply to the comment for an hour"
+          },
+          "fx": {
+            "happiness": 1,
+            "reputation": -1,
+            "fame": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Borrar el vídeo y olvidarlo",
+            "en": "Delete the video and forget it"
+          },
+          "fx": {
+            "happiness": -1,
+            "health": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_campeonato_juvenil",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "health",
+        "fame"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          13,
+          17
+        ],
+        "health_min": 58,
+        "chance": 0.5
+      },
+      "title": {
+        "es": "Campeonato juvenil",
+        "en": "Youth championship"
+      },
+      "text": {
+        "es": "La final comarcal se juega en un pabellón con gradas de plástico y un ojeador con abrigo caro en la primera fila.",
+        "en": "The regional final is played in a gym with plastic bleachers and a scout in an expensive coat in the front row."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Jugar el partido de tu vida",
+            "en": "Play the game of your life"
+          },
+          "fx": {
+            "health": 1,
+            "reputation": 3,
+            "fame": 2,
+            "flags": [
+              "p2_buen_torneo"
+            ],
+            "chain": [
+              {
+                "id": "p2_ojeador",
+                "chance": 0.6
+              }
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Pasar el balón al que siempre mete",
+            "en": "Pass to the one who always scores"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 3
+            },
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Calentar el banquillo con dignidad",
+            "en": "Warm the bench with dignity"
+          },
+          "fx": {
+            "happiness": -1,
+            "intelligence": 1
+          }
+        }
+      ],
+      "weight": 150
+    },
+    {
+      "id": "p2_ojeador",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "health",
+        "fame"
+      ],
+      "rarity": "epic",
+      "once": true,
+      "cond": {
+        "age": [
+          14,
+          17
+        ],
+        "flags": [
+          "p2_buen_torneo"
+        ],
+        "chance": 0.7
+      },
+      "title": {
+        "es": "El ojeador quiere hablar",
+        "en": "The scout wants a word"
+      },
+      "text": {
+        "es": "Al acabar el partido, el hombre del abrigo caro te da una tarjeta y dice que quiere que vayas a probar con un equipo de categoría superior.",
+        "en": "After the game, the man in the expensive coat hands you a card and says he wants you to trial with a higher-division team."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Aceptar la prueba",
+            "en": "Accept the trial"
+          },
+          "fx": {
+            "health": 2,
+            "fame": 4,
+            "reputation": 2,
+            "happiness": 2,
+            "flags": [
+              "p2_promesa_deporte"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir tiempo para pensarlo",
+            "en": "Ask for time to think"
+          },
+          "fx": {
+            "intelligence": 1,
+            "happiness": 1,
+            "flags": [
+              "p2_promesa_deporte"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Decir que el deporte no es lo tuyo",
+            "en": "Say sport is not your thing"
+          },
+          "fx": {
+            "happiness": 2,
+            "intelligence": 2,
+            "health": 1
+          }
+        }
+      ],
+      "weight": 170
+    },
+    {
+      "id": "p2_trabajo_verano",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "money",
+        "work"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          16,
+          17
+        ],
+        "chance": 0.5
+      },
+      "title": {
+        "es": "Tu primer sueldo de verano",
+        "en": "Your first summer pay"
+      },
+      "text": {
+        "es": "Una heladería del barrio busca gente para julio y agosto. Pagan en efectivo, sin contrato y con helado gratis.",
+        "en": "An ice cream shop in the neighbourhood needs help in July and August. Cash in hand, no contract, free ice cream."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Aceptar y trabajar todo el verano",
+            "en": "Take it and work all summer"
+          },
+          "fx": {
+            "money": 80,
+            "happiness": 1,
+            "health": -1,
+            "flags": [
+              "p2_verano_heladeria"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Negociar que te den de alta",
+            "en": "Ask to be put on the books"
+          },
+          "fx": {
+            "reputation": 2,
+            "intelligence": 1,
+            "money": 40
+          }
+        },
+        {
+          "label": {
+            "es": "Preferir descansar el verano",
+            "en": "Choose to rest instead"
+          },
+          "fx": {
+            "happiness": 2,
+            "health": 1,
+            "money": -20
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_canguro",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "money",
+        "family"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          15,
+          17
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "Cuidar niños por horas",
+        "en": "Babysitting by the hour"
+      },
+      "text": {
+        "es": "Los vecinos del cuarto te piden que cuides a sus dos hijos el viernes por la noche. Los niños tienen un plan secreto con rotuladores.",
+        "en": "The neighbours on the fourth floor ask you to mind their two kids on Friday night. The kids have a secret plan involving markers."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Poner orden y rutina",
+            "en": "Bring in order and routine"
+          },
+          "fx": {
+            "money": 30,
+            "reputation": 2,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Dibujar con ellos hasta que caigan",
+            "en": "Draw with them until they drop"
+          },
+          "fx": {
+            "money": 30,
+            "happiness": 2,
+            "rel_kind": {
+              "friend": 2
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Poner una peli y mirar el móvil",
+            "en": "Put on a film and look at your phone"
+          },
+          "fx": {
+            "money": 30,
+            "happiness": 1,
+            "reputation": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_moto_amigo",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "health",
+        "love"
+      ],
+      "rarity": "common",
+      "once": true,
+      "target": "friend",
+      "cond": {
+        "age": [
+          15,
+          17
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "La moto de {name}",
+        "en": "{name}’s moped"
+      },
+      "text": {
+        "es": "{name} ha heredado una moto vieja sin casco de tu talla y quiere llevar a alguien a dar una vuelta por el polígono.",
+        "en": "{name} has inherited an old moped with no helmet your size and wants to take someone for a lap round the industrial estate."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Subir y agarrarte fuerte",
+            "en": "Get on and hold tight"
+          },
+          "fx": {
+            "happiness": 3,
+            "health": -1,
+            "death_risk": 0.02,
+            "rel_kind": {
+              "any": 2
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir un casco antes",
+            "en": "Ask for a helmet first"
+          },
+          "fx": {
+            "health": 1,
+            "intelligence": 1,
+            "rel_kind": {
+              "any": 1
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Ir andando por tu cuenta",
+            "en": "Walk there by yourself"
+          },
+          "fx": {
+            "health": 1,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_corazon_roto",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "love",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 6,
+      "cond": {
+        "age": [
+          15,
+          17
+        ],
+        "has_partner": true,
+        "chance": 0.5
+      },
+      "title": {
+        "es": "La conversación pendiente",
+        "en": "The talk"
+      },
+      "text": {
+        "es": "Tu pareja quiere hablar. Lo dice en un mensaje de dos líneas y sin ningún corazón al final, lo que no augura nada bueno.",
+        "en": "Your partner wants to talk. It arrives in a two-line message with no heart emoji at the end, which promises nothing good."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Escuchar sin interrumpir",
+            "en": "Listen without interrupting"
+          },
+          "fx": {
+            "happiness": -3,
+            "intelligence": 2,
+            "rel_kind": {
+              "partner": -15
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Montar una escena en el parque",
+            "en": "Make a scene at the park"
+          },
+          "fx": {
+            "happiness": -4,
+            "reputation": -2,
+            "rel_kind": {
+              "partner": -25
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir un tiempo y centrarte en los estudios",
+            "en": "Ask for space and focus on school"
+          },
+          "fx": {
+            "intelligence": 2,
+            "happiness": -1,
+            "rel_kind": {
+              "partner": -10
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_carta_amor",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "love",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          14,
+          17
+        ],
+        "has_partner": false,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "La nota doblada en cuatro",
+        "en": "The note folded in four"
+      },
+      "text": {
+        "es": "Has escrito una nota de amor que ocupa las dos caras y media. La quieres dejar en la taquilla de alguien antes del recreo.",
+        "en": "You have written a love note that fills both sides of the page and then some. You want to leave it in someone’s locker before recess."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Firmarla con tu nombre",
+            "en": "Sign it with your name"
+          },
+          "fx": {
+            "happiness": 2,
+            "reputation": 1,
+            "ops": [
+              "partner"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Dejarla sin firma",
+            "en": "Leave it unsigned"
+          },
+          "fx": {
+            "happiness": 1,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Arrugarla y quedártela",
+            "en": "Crumple it and keep it"
+          },
+          "fx": {
+            "happiness": -1,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_noche_instituto",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "school",
+        "humor"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          15,
+          17
+        ],
+        "chance": 0.3
+      },
+      "title": {
+        "es": "Noche en el instituto",
+        "en": "Night at school"
+      },
+      "text": {
+        "es": "Un grupo propone colarse en el instituto de noche para gastar una broma a los de último curso. Hay una ventana abierta en el gimnasio.",
+        "en": "A group suggests sneaking into school at night to prank the final-year students. There is an open window at the gym."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Entrar y llenar el despacho de globos",
+            "en": "Go in and fill the office with balloons"
+          },
+          "fx": {
+            "happiness": 3,
+            "reputation": 2,
+            "jail_years": 1,
+            "flags": [
+              "p2_broma_instituto"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Hacer de vigía en la puerta",
+            "en": "Keep watch at the door"
+          },
+          "fx": {
+            "happiness": 1,
+            "rel_kind": {
+              "friend": 2
+            },
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Irte a casa a dormir",
+            "en": "Go home to bed"
+          },
+          "fx": {
+            "health": 2,
+            "happiness": -1,
+            "rel_kind": {
+              "friend": -1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_orientador",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "school",
+        "work"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          16,
+          17
+        ],
+        "chance": 0.6
+      },
+      "title": {
+        "es": "El orientador vocacional",
+        "en": "The careers adviser"
+      },
+      "text": {
+        "es": "El orientador te pregunta qué quieres ser de mayor. Tiene un póster de universidades y otro de talleres de formación, y te mira esperando.",
+        "en": "The careers adviser asks what you want to be when you grow up. There is one poster for university and one for vocational training, and he is waiting."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Quiero ir a la universidad",
+            "en": "I want to go to university"
+          },
+          "fx": {
+            "intelligence": 2,
+            "happiness": 1,
+            "flags": [
+              "p2_quiere_universidad"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Quiero empezar a trabajar cuanto antes",
+            "en": "I want to start working as soon as possible"
+          },
+          "fx": {
+            "money": 30,
+            "reputation": 1,
+            "flags": [
+              "p2_quiere_trabajar"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "No tengo ni idea, como todos",
+            "en": "No idea at all, like everyone"
+          },
+          "fx": {
+            "happiness": 2,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_toque_queda",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "family",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "target": "parent",
+      "cond": {
+        "age": [
+          14,
+          17
+        ],
+        "chance": 0.5
+      },
+      "title": {
+        "es": "La hora de volver",
+        "en": "Curfew"
+      },
+      "text": {
+        "es": "Quedaste en volver a las diez y son las once y veinte. {name} está en el sofá con la luz del pasillo encendida.",
+        "en": "You agreed to be home by ten and it is twenty past eleven. {name} is on the sofa with the hallway light on."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Disculparte y explicar qué pasó",
+            "en": "Apologise and explain what happened"
+          },
+          "fx": {
+            "rel_kind": {
+              "any": 2
+            },
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Discutir que ya eres mayor",
+            "en": "Argue that you are old enough"
+          },
+          "fx": {
+            "rel_kind": {
+              "any": -3
+            },
+            "happiness": 2,
+            "reputation": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Entrar por la ventana sin hacer ruido",
+            "en": "Climb in through the window quietly"
+          },
+          "fx": {
+            "intelligence": 1,
+            "health": -1,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_hermano_problemas",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "family",
+        "drama"
+      ],
+      "rarity": "rare",
+      "once": false,
+      "cooldown": 6,
+      "target": "sibling",
+      "cond": {
+        "age": [
+          14,
+          17
+        ],
+        "chance": 0.4
+      },
+      "title": {
+        "es": "Las notas de tu hermano",
+        "en": "Your sibling’s grades"
+      },
+      "text": {
+        "es": "{name} te enseña un boletín lleno de suspensos y te pide que no digas nada en casa. Tiene novio, tiene miedo y se le nota.",
+        "en": "{name} shows you a report card full of fails and asks you to keep quiet at home. They have a boyfriend, they have fear and it shows."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Guardar el secreto",
+            "en": "Keep the secret"
+          },
+          "fx": {
+            "rel_kind": {
+              "any": 4
+            },
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Ayudarle a estudiar",
+            "en": "Help them study"
+          },
+          "fx": {
+            "rel_kind": {
+              "any": 3
+            },
+            "intelligence": 1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Contarlo a tus padres",
+            "en": "Tell your parents"
+          },
+          "fx": {
+            "rel_kind": {
+              "any": -4
+            },
+            "reputation": 1,
+            "happiness": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_voluntariado",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "family",
+        "love"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          14,
+          17
+        ],
+        "chance": 0.4
+      },
+      "title": {
+        "es": "Voluntariado en el comedor social",
+        "en": "Volunteering at the soup kitchen"
+      },
+      "text": {
+        "es": "El instituto propone repartir comida en el comedor del barrio los sábados. Faltan manos y sobran ganas de hacer algo útil.",
+        "en": "The school suggests serving food at the neighbourhood kitchen on Saturdays. Hands are short and there is plenty of wanting to be useful."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Apuntarte todos los sábados",
+            "en": "Sign up every Saturday"
+          },
+          "fx": {
+            "reputation": 3,
+            "happiness": 2,
+            "rel_kind": {
+              "friend": 2
+            },
+            "flags": [
+              "p2_voluntario"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Ir una vez para provar",
+            "en": "Go once to try it"
+          },
+          "fx": {
+            "happiness": 1,
+            "reputation": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Pasar de largo",
+            "en": "Walk on by"
+          },
+          "fx": {
+            "happiness": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_cambio_instituto",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "school",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          13,
+          15
+        ],
+        "chance": 0.4
+      },
+      "title": {
+        "es": "Cambio de instituto",
+        "en": "Changing schools"
+      },
+      "text": {
+        "es": "El instituto del barrio cierra por obras y os reparten a otro centro. Tus amigos saltan en autobús distinto.",
+        "en": "Your local school is closing for building work and you are all sent to another one. Your friends take a different bus."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Presentarte a toda la clase nueva",
+            "en": "Introduce yourself to the whole new class"
+          },
+          "fx": {
+            "reputation": 2,
+            "rel_kind": {
+              "friend": 3
+            },
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Mantener tus viejas amistades en el autobús",
+            "en": "Keep your old friendships on the bus"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 2
+            },
+            "happiness": 1,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Sentarte solo al fondo",
+            "en": "Sit alone at the back"
+          },
+          "fx": {
+            "happiness": -2,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_apuesta_clase",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "school",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          13,
+          17
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "La apuesta del recreo",
+        "en": "The recess bet"
+      },
+      "text": {
+        "es": "Alguien dice que no te atreves a tirarte por el tobogán de espaldas. La apuesta es un bocadillo y tu reputación.",
+        "en": "Someone says you would not dare go down the slide backwards. The bet is a sandwich and your reputation."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Tirarte de espaldas sin pensarlo",
+            "en": "Go down backwards without thinking"
+          },
+          "fx": {
+            "reputation": 2,
+            "happiness": 2,
+            "health": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Proponer otra prueba menos peligrosa",
+            "en": "Suggest a safer dare"
+          },
+          "fx": {
+            "intelligence": 1,
+            "reputation": 1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Dejar la apuesta por cobardía",
+            "en": "Back out of the bet"
+          },
+          "fx": {
+            "happiness": -1,
+            "reputation": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_perfil_falso",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "fame",
+        "drama"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          14,
+          17
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "La cuenta con nombre falso",
+        "en": "The fake account"
+      },
+      "text": {
+        "es": "Un compañero te enseña una cuenta falsa que se hace pasar por el profesor de historia. Tiene trescientos seguidores y sube el tono.",
+        "en": "A classmate shows you a fake account posing as the history teacher. It has three hundred followers and the posts are getting nastier."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Seguir la cuenta y reírte",
+            "en": "Follow it and laugh"
+          },
+          "fx": {
+            "happiness": 2,
+            "reputation": -2,
+            "fame": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Denunciar la cuenta",
+            "en": "Report the account"
+          },
+          "fx": {
+            "reputation": 2,
+            "rel_kind": {
+              "friend": -2
+            },
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Avisar al profesor",
+            "en": "Warn the teacher"
+          },
+          "fx": {
+            "reputation": 1,
+            "intelligence": 1,
+            "happiness": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_tatuaje_infeccion",
+      "stage": [
+        "teen"
+      ],
+      "tags": [
+        "teen",
+        "health",
+        "humor"
+      ],
+      "rarity": "epic",
+      "once": true,
+      "cond": {
+        "age": [
+          16,
+          17
+        ],
+        "flags": [
+          "p2_tatuaje_hecho"
+        ],
+        "chance": 0.7
+      },
+      "title": {
+        "es": "El dragón se pone de color rojo",
+        "en": "The dragon turns red"
+      },
+      "text": {
+        "es": "Tres días después del tatuaje, el dragón está hinchado, caliente y con un tono rojo que no estaba en el dibujo original.",
+        "en": "Three days after the tattoo, the dragon is swollen, hot and a shade of red that was not in the original sketch."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Ir a urgencias",
+            "en": "Go to A and E"
+          },
+          "fx": {
+            "health": 3,
+            "happiness": -1,
+            "money": -30
+          }
+        },
+        {
+          "label": {
+            "es": "Echarle un jabón y esperar",
+            "en": "Put soap on it and wait"
+          },
+          "fx": {
+            "health": -3,
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Presumirlo como si fuera normal",
+            "en": "Show it off like it is normal"
+          },
+          "fx": {
+            "reputation": 1,
+            "health": -2,
+            "appearance": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_primer_dia_uni",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "university",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          18,
+          19
+        ],
+        "chance": 0.55
+      },
+      "title": {
+        "es": "Primer día de facultad",
+        "en": "First day at university"
+      },
+      "text": {
+        "es": "El aula magna tiene cuatrocientas sillas y un micrófono que chilla. Nadie sabe dónde está su grupo y todos fingen saberlo.",
+        "en": "The lecture hall has four hundred chairs and a microphone that squeals. Nobody knows where their group is and everyone pretends to."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Hablar con los de tu fila",
+            "en": "Talk to the people in your row"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 3
+            },
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Buscar el bar y esperar instrucciones",
+            "en": "Find the café and wait for instructions"
+          },
+          "fx": {
+            "happiness": 1,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Apuntarte a dos clubes el mismo día",
+            "en": "Sign up for two clubs on the same day"
+          },
+          "fx": {
+            "reputation": 1,
+            "rel_kind": {
+              "friend": 2
+            },
+            "happiness": 1,
+            "flags": [
+              "p2_vida_uni"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_piso_compartido",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "university",
+        "money",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          18,
+          22
+        ],
+        "chance": 0.5
+      },
+      "title": {
+        "es": "Piso compartido",
+        "en": "Flat share"
+      },
+      "text": {
+        "es": "Ves un anuncio de una habitación en un piso con tres desconocidos. La foto muestra una cocina bonita y ningún detalle de los baños.",
+        "en": "You see an ad for a room in a flat with three strangers. The photo shows a lovely kitchen and no details of the bathrooms."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Visitar el piso antes de decidir",
+            "en": "View the flat before deciding"
+          },
+          "fx": {
+            "intelligence": 2,
+            "money": -20
+          }
+        },
+        {
+          "label": {
+            "es": "Firmar sin verlo",
+            "en": "Sign without viewing"
+          },
+          "fx": {
+            "money": -60,
+            "happiness": 1,
+            "rel_kind": {
+              "friend": 1
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Quedarte en casa de tus padres",
+            "en": "Stay at your parents’ place"
+          },
+          "fx": {
+            "money": 30,
+            "happiness": -1,
+            "rel_kind": {
+              "parent": -1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_trabajo_medio_tiempo",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "work",
+        "money"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          18,
+          24
+        ],
+        "job_none": true,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "Media jornada en la cafetería",
+        "en": "Part-time at the café"
+      },
+      "text": {
+        "es": "La cafetería de la esquina busca alguien para las tardes. El sueldo es bajo, las propinas son una lotería y el café es gratis.",
+        "en": "The corner café needs someone for the afternoons. The pay is low, the tips are a lottery and the coffee is free."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Aceptar y compaginar con los estudios",
+            "en": "Take it and juggle it with classes"
+          },
+          "fx": {
+            "money": 50,
+            "health": -1,
+            "happiness": 1,
+            "flags": [
+              "p2_experiencia_cafe"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Negociar solo fines de semana",
+            "en": "Negotiate weekends only"
+          },
+          "fx": {
+            "money": 30,
+            "intelligence": 1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Rechazarlo y buscar algo mejor",
+            "en": "Turn it down and look for better"
+          },
+          "fx": {
+            "happiness": -1,
+            "reputation": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_erasmus",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "university",
+        "fame",
+        "humor"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          19,
+          23
+        ],
+        "country": [
+          "ES",
+          "DE",
+          "FR",
+          "US"
+        ],
+        "edu_min": 3,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "La beca de intercambio",
+        "en": "The exchange grant"
+      },
+      "text": {
+        "es": "Hay una plaza para estudiar un curso fuera. La maleta tiene hueco para un abrigo y para una lista interminable de planes.",
+        "en": "There is a place to study one year abroad. Your suitcase has room for a coat and an endless list of plans."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Coger la plaza y marcharte",
+            "en": "Take the place and go"
+          },
+          "fx": {
+            "intelligence": 3,
+            "happiness": 3,
+            "appearance": 1,
+            "money": -100,
+            "flags": [
+              "p2_erasmus"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Quedarte y hacer de mentor de los que se van",
+            "en": "Stay and mentor those who leave"
+          },
+          "fx": {
+            "reputation": 2,
+            "rel_kind": {
+              "friend": 2
+            },
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir la beca y no presentarte",
+            "en": "Apply and never show up"
+          },
+          "fx": {
+            "money": 40,
+            "reputation": -1,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_examenes_enero",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "university",
+        "school"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 3,
+      "cond": {
+        "age": [
+          18,
+          24
+        ],
+        "chance": 0.55
+      },
+      "title": {
+        "es": "Convocatoria de enero",
+        "en": "January exam season"
+      },
+      "text": {
+        "es": "La biblioteca abre hasta medianoche y está llena de gente con abrigo puesto. Te quedan tres asignaturas y una caja de energizantes.",
+        "en": "The library is open until midnight and full of people still wearing coats. You have three subjects left and a crate of energy drinks."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Estudiar en grupo toda la noche",
+            "en": "Study in a group all night"
+          },
+          "fx": {
+            "intelligence": 2,
+            "health": -2,
+            "rel_kind": {
+              "friend": 2
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Estudiar con resúmenes de años anteriores",
+            "en": "Study from past years’ summaries"
+          },
+          "fx": {
+            "intelligence": 2,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Ir al examen sin abrir el libro",
+            "en": "Sit the exam without opening the book"
+          },
+          "fx": {
+            "happiness": 2,
+            "intelligence": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_amor_universidad",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "university",
+        "love"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          18,
+          24
+        ],
+        "has_partner": false,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "Alguien de la biblioteca",
+        "en": "Someone from the library"
+      },
+      "text": {
+        "es": "Llevas una semana sentándote enfrente de la misma persona en la tercera planta. Hoy ha dejado un bolígrafo al lado de tu cuaderno.",
+        "en": "You have spent a week sitting opposite the same person on the third floor. Today they left a pen next to your notebook."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Devolverle el bolígrafo con una nota",
+            "en": "Return the pen with a note"
+          },
+          "fx": {
+            "happiness": 2,
+            "appearance": 1,
+            "ops": [
+              "partner"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Invitarle un café",
+            "en": "Ask them for a coffee"
+          },
+          "fx": {
+            "happiness": 3,
+            "money": -20,
+            "ops": [
+              "partner"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Guardar el bolígrafo y seguir estudiando",
+            "en": "Keep the pen and keep studying"
+          },
+          "fx": {
+            "intelligence": 2,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_club_deporte_uni",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "university",
+        "health"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          18,
+          24
+        ],
+        "health_min": 50,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "Deporte de facultad",
+        "en": "University sport"
+      },
+      "text": {
+        "es": "El equipo de remo busca gente y el de ajedrez también. Los dos entrenan los martes a la misma hora.",
+        "en": "The rowing team needs people and so does the chess team. Both train on Tuesdays at the same time."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Apuntarte a remo",
+            "en": "Sign up for rowing"
+          },
+          "fx": {
+            "health": 3,
+            "appearance": 1,
+            "happiness": 1,
+            "rel_kind": {
+              "friend": 2
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Apuntarte a ajedrez",
+            "en": "Sign up for chess"
+          },
+          "fx": {
+            "intelligence": 2,
+            "rel_kind": {
+              "friend": 2
+            },
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Ver los entrenamientos desde la grada",
+            "en": "Watch the training from the stands"
+          },
+          "fx": {
+            "happiness": 1,
+            "health": 1,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_asociacion_estudiantes",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "university",
+        "fame",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          18,
+          24
+        ],
+        "chance": 0.4
+      },
+      "title": {
+        "es": "Elecciones a delegado",
+        "en": "Student rep elections"
+      },
+      "text": {
+        "es": "Faltan delegados de facultad y hay que presentarse ante trescientos alumnos con un micrófono que no siempre funciona.",
+        "en": "The faculty needs student reps and you have to address three hundred classmates with a microphone that keeps cutting out."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Presentarte con un programa serio",
+            "en": "Run with a proper manifesto"
+          },
+          "fx": {
+            "intelligence": 1,
+            "reputation": 3,
+            "rel_kind": {
+              "friend": 2
+            },
+            "flags": [
+              "p2_delegado"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Presentarte con promesas imposibles",
+            "en": "Run with impossible promises"
+          },
+          "fx": {
+            "fame": 2,
+            "happiness": 2,
+            "reputation": -2
+          }
+        },
+        {
+          "label": {
+            "es": "Votar en blanco",
+            "en": "Vote blank"
+          },
+          "fx": {
+            "happiness": 1,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_practicas",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "work",
+        "university"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          20,
+          24
+        ],
+        "edu_min": 2,
+        "chance": 0.5
+      },
+      "title": {
+        "es": "Prácticas no remuneradas",
+        "en": "Unpaid internship"
+      },
+      "text": {
+        "es": "Una empresa de tu sector ofrece prácticas sin sueldo pero con «experiencia real». La oferta lleva dos meses colgada en el tablón.",
+        "en": "A company in your field offers an unpaid internship with “real experience”. The posting has been on the board for two months."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Aceptar para rellenar el currículum",
+            "en": "Take it to fill your CV"
+          },
+          "fx": {
+            "intelligence": 1,
+            "reputation": 2,
+            "money": -30,
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir que te paguen el transporte",
+            "en": "Ask for travel expenses"
+          },
+          "fx": {
+            "money": 10,
+            "reputation": 1,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Rechazarla y estudiar para una beca",
+            "en": "Decline and study for a scholarship"
+          },
+          "fx": {
+            "intelligence": 2,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_primer_empleo",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "work"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 3,
+      "target": "friend",
+      "cond": {
+        "age": [
+          19,
+          24
+        ],
+        "job_none": true,
+        "chance": 0.5
+      },
+      "title": {
+        "es": "El portal de empleo",
+        "en": "The job board"
+      },
+      "text": {
+        "es": "{name} te pasa un enlace a una oferta que «pide demasiado para lo que paga». El plazo cierra mañana.",
+        "en": "{name} sends you a link to a job that “asks too much for what it pays”. The deadline is tomorrow."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Apuntarte a la oferta",
+            "en": "Apply for it"
+          },
+          "fx": {
+            "money": 40,
+            "reputation": 1,
+            "happiness": 1,
+            "flags": [
+              "p2_busca_empleo"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Pedirle a tu amigo que te recomiende",
+            "en": "Ask your friend to refer you"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 2
+            },
+            "reputation": 1,
+            "flags": [
+              "p2_busca_empleo"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Ignorar la oferta y seguir con lo tuyo",
+            "en": "Ignore it and carry on"
+          },
+          "fx": {
+            "happiness": 1,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_cv_mentira",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "work",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          19,
+          24
+        ],
+        "job_none": true,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "Una línea de más en el currículum",
+        "en": "One extra line on the CV"
+      },
+      "text": {
+        "es": "El puesto pide nivel alto de un idioma que hablas regular. En tu currículum pone «nivel profesional» y el entrevistador lo ha subrayado.",
+        "en": "The job asks for a high level in a language you speak badly. Your CV says “professional level” and the interviewer has underlined it."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Sostener la mentira en la entrevista",
+            "en": "Stick to the lie in the interview"
+          },
+          "fx": {
+            "reputation": -2,
+            "intelligence": 1,
+            "happiness": 1,
+            "flags": [
+              "p2_cv_mentira"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Reconocerlo y ofrecer aprender",
+            "en": "Own up and offer to learn"
+          },
+          "fx": {
+            "reputation": 2,
+            "intelligence": 2,
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Retirar el currículum",
+            "en": "Withdraw your application"
+          },
+          "fx": {
+            "happiness": -1,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_camarero_turno",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "work",
+        "money"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          18,
+          24
+        ],
+        "job_none": true,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "Primer turno en el bar",
+        "en": "First shift at the bar"
+      },
+      "text": {
+        "es": "Te dan una libreta, un bolígrafo que no escribe y una mesa de ocho personas con prisa. El encargado mira desde la barra.",
+        "en": "You get a notepad, a pen that does not write and a table of eight people in a hurry. The manager watches from the bar."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Memorizar el pedido de todos",
+            "en": "Memorise everyone’s order"
+          },
+          "fx": {
+            "intelligence": 2,
+            "money": 25,
+            "reputation": 1,
+            "rel_kind": {
+              "friend": 1
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir que repitan dos veces",
+            "en": "Ask them to repeat twice"
+          },
+          "fx": {
+            "money": 25,
+            "happiness": 1,
+            "reputation": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Echar un cable al camarero novato",
+            "en": "Help out the new waiter"
+          },
+          "fx": {
+            "money": 25,
+            "rel_kind": {
+              "friend": 3
+            },
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_jefe_tono",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "work",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          18,
+          24
+        ],
+        "job_any": true,
+        "chance": 0.5
+      },
+      "title": {
+        "es": "El jefe que no se acuerda de tu nombre",
+        "en": "The boss who forgets your name"
+      },
+      "text": {
+        "es": "Llevas cinco meses en el puesto y tu jefe te sigue llamando por el nombre del anterior. Hoy te presentó a un cliente como «el nuevo».",
+        "en": "You have been in the job five months and your boss still calls you by the last person’s name. Today he introduced you to a client as “the new one”."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Corregirle delante del cliente",
+            "en": "Correct him in front of the client"
+          },
+          "fx": {
+            "reputation": 2,
+            "happiness": 2,
+            "appearance": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Aguantar y responder como si nada",
+            "en": "Let it go and answer anyway"
+          },
+          "fx": {
+            "happiness": -1,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Adoptar el nombre del anterior",
+            "en": "Adopt the last person’s name"
+          },
+          "fx": {
+            "happiness": 2,
+            "reputation": 1,
+            "flags": [
+              "p2_nombre_otro"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_primera_nomina",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "work",
+        "money"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          18,
+          24
+        ],
+        "job_any": true,
+        "chance": 0.6
+      },
+      "title": {
+        "es": "La primera nómina",
+        "en": "Your first payslip"
+      },
+      "text": {
+        "es": "Abres la carta de la empresa y el número que ves es más pequeño de lo que esperabas. Hay una línea que dice «retención» y otra que dice «seguridad social».",
+        "en": "You open the letter from work and the number is smaller than you expected. One line says “tax” and another says “social security”."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Cuadrar las cuentas y hacer un presupuesto",
+            "en": "Do the maths and make a budget"
+          },
+          "fx": {
+            "intelligence": 2,
+            "money": 25,
+            "flags": [
+              "p2_presupuesto"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Preguntar en recursos humanos",
+            "en": "Ask HR"
+          },
+          "fx": {
+            "intelligence": 1,
+            "reputation": 1,
+            "money": 15
+          }
+        },
+        {
+          "label": {
+            "es": "Gastarlo todo en celebrarlo",
+            "en": "Blow it all celebrating"
+          },
+          "fx": {
+            "happiness": 3,
+            "money": -20,
+            "rel_kind": {
+              "friend": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_emancipacion",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "work",
+        "family",
+        "money"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          20,
+          24
+        ],
+        "family_level_max": 2,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "Irte de casa",
+        "en": "Moving out"
+      },
+      "text": {
+        "es": "Tienes lo justo para la fianza de una habitación. Tu habitación de siempre tiene el póster de cuando eras pequeño y una cama cómoda.",
+        "en": "You have just enough for the deposit on a room. Your old bedroom has the poster from when you were little and a comfortable bed."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Mudarte y pagar la fianza",
+            "en": "Move out and pay the deposit"
+          },
+          "fx": {
+            "money": -80,
+            "happiness": 2,
+            "intelligence": 1,
+            "flags": [
+              "p2_emancipado"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Quedarte un año más y ahorrar",
+            "en": "Stay another year and save"
+          },
+          "fx": {
+            "money": 40,
+            "happiness": -1,
+            "rel_kind": {
+              "parent": -1
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Proponer a tus padres compartir gastos",
+            "en": "Offer to split bills with your parents"
+          },
+          "fx": {
+            "money": 10,
+            "rel_kind": {
+              "parent": 2
+            },
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_primer_coche",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "work",
+        "money",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          18,
+          24
+        ],
+        "money_min": 1500,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "El coche de segunda mano",
+        "en": "The second-hand car"
+      },
+      "text": {
+        "es": "Un vecino vende un coche que «solo necesita un repaso». Tiene veinte años, un olor propio y la puerta del copiloto no abre desde dentro.",
+        "en": "A neighbour is selling a car that “only needs a tune-up”. It is twenty years old, has its own smell and the passenger door will not open from inside."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Comprarlo y llevarlo al taller",
+            "en": "Buy it and take it to a garage"
+          },
+          "fx": {
+            "money": -120,
+            "happiness": 2,
+            "appearance": 1,
+            "flags": [
+              "p2_coche_viejo"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Regatear hasta dejar al vecino temblando",
+            "en": "Haggle until the neighbour trembles"
+          },
+          "fx": {
+            "money": -80,
+            "intelligence": 1,
+            "reputation": 1,
+            "flags": [
+              "p2_coche_viejo"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Seguir yendo en bicicleta",
+            "en": "Keep cycling instead"
+          },
+          "fx": {
+            "health": 2,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_companero_sucio",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "work",
+        "humor",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          18,
+          24
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "La montaña de platos",
+        "en": "The dish mountain"
+      },
+      "text": {
+        "es": "El fregadero del piso tiene una torre de platos que ya tiene nombre propio. Todos tus compañeros dicen que no son suyos.",
+        "en": "The kitchen sink has a tower of dishes that already has a name. All your flatmates say they are not theirs."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Fregarlos todos y poner normas",
+            "en": "Wash everything and set house rules"
+          },
+          "fx": {
+            "reputation": 2,
+            "rel_kind": {
+              "friend": 1
+            },
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Dejar los tuyos limpios y los demás que esperen",
+            "en": "Wash yours and leave the rest"
+          },
+          "fx": {
+            "intelligence": 1,
+            "happiness": 1,
+            "rel_kind": {
+              "friend": -1
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Comer fuera hasta que se resuelva",
+            "en": "Eat out until it sorts itself out"
+          },
+          "fx": {
+            "money": -30,
+            "happiness": 1,
+            "rel_kind": {
+              "friend": -2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_doblete_estudios",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "university",
+        "school"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          19,
+          24
+        ],
+        "intelligence_min": 62,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "Dos carreras a la vez",
+        "en": "Two degrees at once"
+      },
+      "text": {
+        "es": "Un profesor te sugiere matriculararte en una segunda titulación «aprovechando el tirón». El horario tiene dos clases que coinciden.",
+        "en": "A lecturer suggests you enroll in a second degree “while you have the momentum”. Two of the classes clash."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Matricularse en las dos",
+            "en": "Enroll in both"
+          },
+          "fx": {
+            "intelligence": 3,
+            "health": -2,
+            "happiness": -1,
+            "money": -40,
+            "flags": [
+              "p2_doble_titulo"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Quedarte con una y hacerla bien",
+            "en": "Keep one and do it well"
+          },
+          "fx": {
+            "intelligence": 2,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir apuntes al que sí se matriculó",
+            "en": "Ask the one who did enroll for notes"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 2
+            },
+            "intelligence": 1,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_paro_juvenil",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "work",
+        "money"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          20,
+          24
+        ],
+        "job_none": true,
+        "chance": 0.5
+      },
+      "title": {
+        "es": "Se acabó la ayuda",
+        "en": "The allowance runs out"
+      },
+      "text": {
+        "es": "El último apoyo de tus padres entra en la cuenta con una nota: «este mes ya buscas tú». Tienes tres entrevistas pendientes de respuesta.",
+        "en": "Your parents’ last transfer lands with a note: “this month you look for work yourself”. You have three interviews awaiting an answer."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Aceptar lo primero que salga",
+            "en": "Take the first thing that comes up"
+          },
+          "fx": {
+            "money": 30,
+            "happiness": 1,
+            "flags": [
+              "p2_primer_trabajo"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Llamar a las tres empresas cada día",
+            "en": "Call all three companies every day"
+          },
+          "fx": {
+            "reputation": 1,
+            "intelligence": 1,
+            "happiness": -1,
+            "flags": [
+              "p2_constancia"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Ponerse a vender cosas de segunda mano",
+            "en": "Start selling second-hand stuff"
+          },
+          "fx": {
+            "money": 20,
+            "intelligence": 1,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_oposicion",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "work",
+        "school"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          21,
+          24
+        ],
+        "intelligence_min": 55,
+        "chance": 0.35
+      },
+      "title": {
+        "es": "La oposición",
+        "en": "The civil service exam"
+      },
+      "text": {
+        "es": "Tu tía te ha dejado unos temarios de una oposición con plaza fija. Son dos mil páginas y una promesa de estabilidad hasta la jubilación.",
+        "en": "Your aunt has left you the syllabus for a civil service exam with a permanent post. Two thousand pages and a promise of stability until retirement."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Encerrarte a estudiar el temario",
+            "en": "Shut yourself in with the syllabus"
+          },
+          "fx": {
+            "intelligence": 3,
+            "happiness": -2,
+            "flags": [
+              "p2_opositor"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Estudiar solo los fines de semana",
+            "en": "Study only at weekends"
+          },
+          "fx": {
+            "intelligence": 1,
+            "happiness": 1,
+            "flags": [
+              "p2_opositor"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Devolverle los temarios a tu tía",
+            "en": "Give the syllabus back to your aunt"
+          },
+          "fx": {
+            "rel_kind": {
+              "parent": -1
+            },
+            "happiness": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_startup_amigo",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "work",
+        "money"
+      ],
+      "rarity": "common",
+      "once": true,
+      "target": "friend",
+      "cond": {
+        "age": [
+          20,
+          24
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "La idea de {name}",
+        "en": "{name}’s idea"
+      },
+      "text": {
+        "es": "{name} te enseña una aplicación para compartir trasteros y dice que es «el próximo pelotazo». Busca socio fundador y alguien que ponga dinero.",
+        "en": "{name} shows you an app for sharing storage lockers and says it is “the next big thing”. They need a co-founder and someone to put in money."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Entrar como socio y poner dinero",
+            "en": "Join as a partner and put in money"
+          },
+          "fx": {
+            "money": -100,
+            "intelligence": 2,
+            "reputation": 2,
+            "happiness": 1,
+            "flags": [
+              "p2_socio_startup"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Ayudar con la web gratis",
+            "en": "Help with the website for free"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 3
+            },
+            "intelligence": 1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Decirle que eso ya existe",
+            "en": "Tell them it already exists"
+          },
+          "fx": {
+            "intelligence": 1,
+            "rel_kind": {
+              "friend": -1
+            },
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_freelance",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "work",
+        "money"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          19,
+          24
+        ],
+        "intelligence_min": 52,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "Tu primer cliente freelance",
+        "en": "Your first freelance client"
+      },
+      "text": {
+        "es": "Un conocido te pide un trabajo urgente «para ayer». No hay contrato, el presupuesto es una cifra dicha en voz baja y el pago sería «cuando salga el proyecto».",
+        "en": "An acquaintance asks for urgent work “for yesterday”. There is no contract, the budget is a number muttered quietly and payment is “when the project ships”."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Aceptar y trabajar de noche",
+            "en": "Accept and work nights"
+          },
+          "fx": {
+            "money": 50,
+            "intelligence": 1,
+            "health": -1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir la mitad por adelantado",
+            "en": "Ask for half up front"
+          },
+          "fx": {
+            "money": 30,
+            "reputation": 1,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Rechazarlo y hacerte una web de portafolio",
+            "en": "Decline and build a portfolio site"
+          },
+          "fx": {
+            "intelligence": 2,
+            "appearance": 1,
+            "reputation": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_cripto_joven",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "work",
+        "money",
+        "absurd"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          19,
+          24
+        ],
+        "money_min": 300,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "La moneda del perro astronauta",
+        "en": "The astronaut dog coin"
+      },
+      "text": {
+        "es": "En un foro alguien jura que una moneda llamada «PerroAstronauta» va a multiplicarse por cien. El gráfico sube como una pared y huele a estafa.",
+        "en": "On a forum someone swears a coin called “AstroDoge” will go up a hundredfold. The chart climbs like a wall and smells like a scam."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Meter la mitad de tus ahorros",
+            "en": "Put in half your savings"
+          },
+          "fx": {
+            "money": -100,
+            "happiness": 2,
+            "intelligence": -1,
+            "flags": [
+              "p2_cripto"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Meter solo lo que puedes perder",
+            "en": "Put in only what you can lose"
+          },
+          "fx": {
+            "money": -30,
+            "intelligence": 1,
+            "flags": [
+              "p2_cripto"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Leer la letra pequeña y cerrar la pestaña",
+            "en": "Read the fine print and close the tab"
+          },
+          "fx": {
+            "intelligence": 2,
+            "money": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_apuesta_deportiva",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "work",
+        "money",
+        "health"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          18,
+          24
+        ],
+        "chance": 0.4
+      },
+      "title": {
+        "es": "La apuesta fácil",
+        "en": "The easy bet"
+      },
+      "text": {
+        "es": "Un anuncio promete un bono de bienvenida por apostar al partido del domingo. El pronóstico parece obvio y la cuota es tentadora.",
+        "en": "An ad promises a welcome bonus for betting on Sunday’s match. The prediction looks obvious and the odds are tempting."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Apostar el bono y algo más",
+            "en": "Bet the bonus and a bit more"
+          },
+          "fx": {
+            "money": -40,
+            "happiness": 1,
+            "addiction": 4,
+            "flags": [
+              "p2_apuestas"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Apostar solo el bono",
+            "en": "Bet only the bonus"
+          },
+          "fx": {
+            "money": -10,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Cerrar el anuncio y ver el partido con amigos",
+            "en": "Close the ad and watch with friends"
+          },
+          "fx": {
+            "happiness": 2,
+            "rel_kind": {
+              "friend": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_viaje_mochilero",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "work",
+        "family",
+        "fame"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          19,
+          24
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "Interrail con el grupo",
+        "en": "Interrail with the group"
+      },
+      "text": {
+        "es": "Tus amigos proponen un mes de trenes con una tarjeta de descuento y un presupuesto de cien monedas. Hay que dormir en trenes nocturnos.",
+        "en": "Your friends propose a month of trains with a discount card and a budget of a hundred coins. It means sleeping on night trains."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Comprar el billete y salir de viaje",
+            "en": "Buy the ticket and go"
+          },
+          "fx": {
+            "money": -80,
+            "happiness": 4,
+            "intelligence": 2,
+            "rel_kind": {
+              "friend": 3
+            },
+            "flags": [
+              "p2_interrail"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Hacerlo en autobús por menos dinero",
+            "en": "Do it by coach for less"
+          },
+          "fx": {
+            "money": -40,
+            "happiness": 2,
+            "health": -1,
+            "rel_kind": {
+              "friend": 2
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Quedarte trabajando el mes",
+            "en": "Stay and work the month"
+          },
+          "fx": {
+            "money": 40,
+            "happiness": -1,
+            "rel_kind": {
+              "friend": -1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_festival_verano",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "work",
+        "fame",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          18,
+          24
+        ],
+        "chance": 0.5
+      },
+      "title": {
+        "es": "Festival de verano",
+        "en": "Summer festival"
+      },
+      "text": {
+        "es": "El cartel trae tres bandas que te gustan y una que no conoces. La entrada general cuesta casi lo de comer todo el mes.",
+        "en": "The line-up has three bands you like and one you do not know. A general ticket costs almost a whole month of food."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Comprar la entrada y acampar",
+            "en": "Buy the ticket and camp"
+          },
+          "fx": {
+            "money": -70,
+            "happiness": 4,
+            "health": -1,
+            "fame": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Trabajar de acomodador para entrar gratis",
+            "en": "Work as an usher to get in free"
+          },
+          "fx": {
+            "money": 20,
+            "happiness": 2,
+            "reputation": 1,
+            "rel_kind": {
+              "friend": 1
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Escuchar el directo desde fuera",
+            "en": "Listen from outside the fence"
+          },
+          "fx": {
+            "happiness": 2,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_primer_credito",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "work",
+        "money"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          20,
+          24
+        ],
+        "job_any": true,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "La tarjeta de crédito",
+        "en": "The credit card"
+      },
+      "text": {
+        "es": "El banco te offre una tarjeta con «cuota cero» y un límite que supera tu sueldo de tres meses. El comercial tiene mucha prisa.",
+        "en": "The bank offers you a card with “no fee” and a limit higher than three months of your salary. The salesperson is in a hurry."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Aceptarla y pagar justo a tiempo",
+            "en": "Take it and always pay on time"
+          },
+          "fx": {
+            "intelligence": 1,
+            "reputation": 1,
+            "flags": [
+              "p2_tarjeta"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Usarla para comprar cosas que no necesitas",
+            "en": "Use it to buy things you do not need"
+          },
+          "fx": {
+            "happiness": 2,
+            "money": -60,
+            "flags": [
+              "p2_tarjeta"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Decir que no y ahorrar para lo que quieras",
+            "en": "Say no and save instead"
+          },
+          "fx": {
+            "money": 30,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_gimnasio_abono",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "work",
+        "health",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          18,
+          24
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "La cuota del gimnasio",
+        "en": "The gym membership"
+      },
+      "text": {
+        "es": "En enero el gimnasio de la esquina vende un abono anual con matrícula gratis. En febrero suele haber dos personas usando la cinta.",
+        "en": "In January the gym round the corner sells an annual pass with no joining fee. By February there are usually two people on the treadmill."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Apuntarte y ir tres veces por semana",
+            "en": "Join and go three times a week"
+          },
+          "fx": {
+            "health": 3,
+            "appearance": 1,
+            "money": -40,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Apuntarte y olvidarte del abono",
+            "en": "Join and forget the pass"
+          },
+          "fx": {
+            "money": -40,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Correr por el parque de gratis",
+            "en": "Run in the park for free"
+          },
+          "fx": {
+            "health": 2,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_terapia_joven",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "work",
+        "health"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          18,
+          24
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "La consulta del psicólogo",
+        "en": "The therapist’s office"
+      },
+      "text": {
+        "es": "Llevas meses con el ánimo por los suelos y un familiar te ha pasado el teléfono de un psicólogo que atiende por las tardes.",
+        "en": "Your mood has been low for months and a relative has given you the number of a therapist who has evening appointments."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Pedir cita y hablar de todo",
+            "en": "Book a session and talk it all through"
+          },
+          "fx": {
+            "happiness": 4,
+            "health": 1,
+            "money": -40,
+            "flags": [
+              "p2_terapia"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Probar una sola sesión",
+            "en": "Try a single session"
+          },
+          "fx": {
+            "happiness": 2,
+            "money": -15
+          }
+        },
+        {
+          "label": {
+            "es": "Aplazarlo hasta que se pase solo",
+            "en": "Put it off until it passes"
+          },
+          "fx": {
+            "happiness": -2,
+            "intelligence": 1
+          }
+        }
+      ],
+      "weight": 140
+    },
+    {
+      "id": "p2_reunion_instituto",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "work",
+        "love",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "target": "friend",
+      "cond": {
+        "age": [
+          22,
+          24
+        ],
+        "chance": 0.4
+      },
+      "title": {
+        "es": "Cena de exalumnos",
+        "en": "School reunion dinner"
+      },
+      "text": {
+        "es": "{name} organiza una cena con los del instituto. Todo el mundo pregunta a qué te dedicas y la mitad no escucha la respuesta.",
+        "en": "{name} is organising a dinner with the old school crowd. Everyone asks what you do and half of them do not listen to the answer."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Ir y contar tus planes con sinceridad",
+            "en": "Go and tell your plans honestly"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 3
+            },
+            "happiness": 2,
+            "reputation": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Ir y exagerar un poco tu puesto",
+            "en": "Go and exaggerate your job a little"
+          },
+          "fx": {
+            "reputation": 2,
+            "happiness": 1,
+            "rel_kind": {
+              "friend": -1
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "No ir y ver las fotos al día siguiente",
+            "en": "Skip it and look at the photos next day"
+          },
+          "fx": {
+            "happiness": -1,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_volver_casa_padres",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "work",
+        "family",
+        "money"
+      ],
+      "rarity": "common",
+      "once": true,
+      "target": "parent",
+      "cond": {
+        "age": [
+          22,
+          24
+        ],
+        "chance": 0.4
+      },
+      "title": {
+        "es": "Volver a casa",
+        "en": "Back home"
+      },
+      "text": {
+        "es": "El alquiler se ha comido tus ahorros y {name} te ha ofrecido tu vieja habitación «por un tiempo». Tu madre ya ha cambiado las sábanas.",
+        "en": "Rent has eaten your savings and {name} has offered your old room “for a while”. Your mother has already changed the sheets."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Volver y ayudar en casa",
+            "en": "Move back and help around the house"
+          },
+          "fx": {
+            "money": 40,
+            "rel_kind": {
+              "parent": 3
+            },
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Volver y poner fecha de salida",
+            "en": "Move back with an exit date"
+          },
+          "fx": {
+            "money": 30,
+            "intelligence": 1,
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Aguantar en la ciudad como sea",
+            "en": "Stick it out in the city"
+          },
+          "fx": {
+            "happiness": -2,
+            "money": -30,
+            "reputation": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_foto_graduacion",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "university",
+        "fame",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          21,
+          24
+        ],
+        "edu_min": 4,
+        "chance": 0.6
+      },
+      "title": {
+        "es": "La foto de graduación",
+        "en": "Graduation photo"
+      },
+      "text": {
+        "es": "Te pones una toga que huele a guardarropa y un birrete que no se queda quieto. El fotógrafo pide que saltes todos a la vez.",
+        "en": "You put on a gown that smells of storage and a cap that will not stay still. The photographer asks everyone to jump at once."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Saltar y lanzar el birrete",
+            "en": "Jump and throw the cap"
+          },
+          "fx": {
+            "happiness": 3,
+            "appearance": 1,
+            "fame": 1,
+            "flags": [
+              "p2_graduacion_foto"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Quedarte en primera fila con tus padres",
+            "en": "Stand in the front row with your parents"
+          },
+          "fx": {
+            "rel_kind": {
+              "parent": 3
+            },
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Vender la toga al acabar",
+            "en": "Sell the gown afterwards"
+          },
+          "fx": {
+            "money": 30,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_contrato_basura",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "work",
+        "law"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          18,
+          24
+        ],
+        "job_any": true,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "El contrato en letra pequeña",
+        "en": "The fine print contract"
+      },
+      "text": {
+        "es": "Tu jefe te pide que firmes un contrato nuevo «para temas de la empresa». Tiene doce páginas, ni una palabra sobre tu sueldo y una cláusula sobre «flexibilidad total».",
+        "en": "Your boss asks you to sign a new contract “for company matters”. It has twelve pages, not one word about your salary and a clause about “total flexibility”."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Firmar sin leerlo",
+            "en": "Sign it without reading"
+          },
+          "fx": {
+            "reputation": 1,
+            "happiness": -1,
+            "money": -20
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir una copia y revisarlo en casa",
+            "en": "Ask for a copy and read it at home"
+          },
+          "fx": {
+            "intelligence": 2,
+            "reputation": 1,
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Llevarlo a un sindicato",
+            "en": "Take it to a union"
+          },
+          "fx": {
+            "reputation": 2,
+            "rel_kind": {
+              "friend": 2
+            },
+            "happiness": 1,
+            "flags": [
+              "p2_sindicalista"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2_mudanza_ciudad",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "work",
+        "family"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          21,
+          24
+        ],
+        "job_any": true,
+        "chance": 0.35
+      },
+      "title": {
+        "es": "Oferta en otra ciudad",
+        "en": "A job in another city"
+      },
+      "text": {
+        "es": "Suena el teléfono: te ofrecen un puesto mejor en una ciudad donde no conoces a nadie. Empiezas el lunes y la mudanza sería este fin de semana.",
+        "en": "The phone rings: a better job in a city where you know nobody. You start on Monday and the move would be this weekend."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Hacer las maletas y empezar el lunes",
+            "en": "Pack up and start on Monday"
+          },
+          "fx": {
+            "money": 60,
+            "reputation": 2,
+            "happiness": 1,
+            "rel_kind": {
+              "friend": -2
+            },
+            "flags": [
+              "p2_mudanza_trabajo"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir empezar a distancia un mes",
+            "en": "Ask to start remotely for a month"
+          },
+          "fx": {
+            "intelligence": 2,
+            "money": 40,
+            "rel_kind": {
+              "friend": 1
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Rechazarlo y quedarte cerca de los tuyos",
+            "en": "Decline and stay near your people"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 3
+            },
+            "happiness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

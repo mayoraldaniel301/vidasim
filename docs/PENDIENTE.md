@@ -7,8 +7,7 @@ Lista de lo que falta, en orden. Lo que está hecho se describe en [PLAN.md](PLA
 Escribir eventos propios en `content/events/packN_*.json`, por tandas de 60 a 80, hasta llegar a 400 como mínimo, en este orden:
 
 - [x] Tanda 1: infancia y colegio (64 eventos, `pack1_infancia.json`).
-- [ ] Tanda 2: adolescencia.
-- [ ] Tanda 3: universidad y primer trabajo.
+- [x] Tanda 2: adolescencia y juventud (35 + 34 eventos, `pack2_adolescencia.json`).
 - [ ] Tanda 4: trabajo y carrera.
 - [ ] Tanda 5: familia y relaciones.
 - [ ] Tanda 6: dinero y casa.
