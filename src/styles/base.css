@@ -654,6 +654,15 @@ input[type='text']:disabled {
   pointer-events: none;
   transition: opacity var(--dur-mid) ease, transform var(--dur-mid) var(--ease-out);
 }
+@media (max-width: 900px) {
+  .toast {
+    bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  .btn-sm {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 .toast.is-visible {
   opacity: 1;
   transform: translate(-50%, 0);
