@@ -159,6 +159,7 @@
 }
 .event-card {
   position: relative;
+  scroll-margin-top: 104px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 22px;
@@ -893,7 +894,7 @@
   border-color: color-mix(in srgb, var(--gold) 55%, var(--line));
 }
 .ribbon-card.is-locked {
-  opacity: 0.62;
+  border-style: dashed;
 }
 .ribbon-ic {
   display: inline-grid;

@@ -169,7 +169,7 @@ export function drawShareCard(canvas: HTMLCanvasElement, view: View, ribbonIds: 
     [t('summary.cause'), view.death ? t('cause.' + view.death.cause) : '—'],
     [t('summary.netWorth'), money(view.net_worth, view.country, lang)],
     [t('summary.children'), view.summary ? num(view.summary.children, lang) : '—'],
-    [t('summary.score'), view.summary ? num(view.summary.score, lang) : '—'],
+    [t('summary.scoreLabel'), view.summary ? num(view.summary.score, lang) : '—'],
   ];
   rows.forEach(([label, value], i) => {
     const y = 790 + i * 84;

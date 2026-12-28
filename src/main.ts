@@ -281,8 +281,14 @@ function afterRender(): void {
       lastPendingUid = pid;
       if (pid) {
         const card = document.getElementById('eventCard');
-        card?.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
-        card?.focus({ preventScroll: true });
+        if (card) {
+          const r = card.getBoundingClientRect();
+          const headerH = document.querySelector('.game-top')?.getBoundingClientRect().height ?? 0;
+          if (r.top < headerH + 8 || r.bottom > window.innerHeight - 8) {
+            card.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
+          }
+          card.focus({ preventScroll: true });
+        }
       }
     }
   }

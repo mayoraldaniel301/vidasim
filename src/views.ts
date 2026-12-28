@@ -55,7 +55,7 @@ function topbar(title: string, sub = ''): string {
   return `<header class="topbar">
     <button class="brand-btn" data-act="go" data-route="home" aria-label="${esc(t('nav.home'))}">${logoMark(34)}${wordmark('sm')}</button>
     <div class="topbar-title"><h1>${esc(title)}</h1>${sub ? `<p>${esc(sub)}</p>` : ''}</div>
-    <button class="btn btn-ghost btn-sm" data-act="go" data-route="home">${icon('arrowLeft', 18)}<span>${esc(t('nav.home'))}</span></button>
+    <button class="btn btn-ghost btn-sm" data-act="go" data-route="home" aria-label="${esc(t('nav.home'))}">${icon('arrowLeft', 18)}<span>${esc(t('nav.home'))}</span></button>
   </header>`;
 }
 
@@ -157,30 +157,35 @@ function diaryLine(e: DiaryEntry, v: View): { ic: string; title: string; detail:
   return { ic, title, detail: '' };
 }
 
-function diaryItem(e: DiaryEntry, v: View, prevAge: number | null): string {
+function diaryItem(e: DiaryEntry, v: View): string {
   const line = diaryLine(e, v);
-  const yearRow =
-    prevAge !== e.age
-      ? `<div class="feed-year"><span class="year-stamp">${e.age}</span><span class="year-meta">${esc(t('game.yearRow', { year: e.year, age: e.age }))}</span></div>`
-      : '';
-  return `${yearRow}<li class="feed-item kind-${e.kind}" data-uid="${e.uid}">
+  return `<div class="feed-item kind-${e.kind}" data-uid="${e.uid}">
     <span class="feed-icon" aria-hidden="true">${icon(line.ic, 16)}</span>
     <div class="feed-body">
       <p class="feed-title">${esc(line.title)}</p>
       ${line.detail ? `<p class="feed-detail">${esc(line.detail)}</p>` : ''}
     </div>
-  </li>`;
+  </div>`;
 }
 
 function diaryFeed(v: View): string {
-  let prevAge: number | null = null;
-  const items = v.diary.map((e) => {
-    const html = diaryItem(e, v, prevAge);
-    prevAge = e.age;
-    return html;
-  });
+  const groups: { first: DiaryEntry; html: string[] }[] = [];
+  for (const e of v.diary) {
+    const html = diaryItem(e, v);
+    const last = groups[groups.length - 1];
+    if (!last || last.first.age !== e.age) groups.push({ first: e, html: [html] });
+    else last.html.push(html);
+  }
+  const body = groups
+    .map(
+      (g) => `<li class="feed-group">
+        <div class="feed-year"><span class="year-stamp">${g.first.age}</span><span class="year-meta">${esc(t('game.yearRow', { year: g.first.year, age: g.first.age }))}</span></div>
+        ${g.html.join('')}
+      </li>`,
+    )
+    .join('');
   return `<div class="feed" id="feed" tabindex="0" aria-label="${esc(t('a11y.feed'))}">
-    ${items.length === 0 ? `<p class="empty">${esc(t('game.feedEmpty'))}</p>` : `<ul class="feed-list">${items.join('')}</ul>`}
+    ${groups.length === 0 ? `<p class="empty">${esc(t('game.feedEmpty'))}</p>` : `<ul class="feed-list">${body}</ul>`}
   </div>`;
 }
 
@@ -209,7 +214,7 @@ function eventCard(v: View): string {
         )
         .join('')}
     </div>
-    <p class="event-hint">${esc(t('game.chooseHint'))}</p>
+    <p class="event-hint">${esc(t('game.chooseHint'))} <span class="kbd-hint">${esc(t('game.chooseKeys'))}</span></p>
   </article>`;
 }
 
@@ -626,10 +631,10 @@ export function renderSavesOverlay(s: AppState): string {
   const confirm = s.confirmDelete ? s.saves.find((x) => x.id === s.confirmDelete) : null;
   return `<div class="overlay" data-act="close-saves-backdrop">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="savesTitle">
-      <header class="modal-head">
+      <div class="modal-head">
         <h2 id="savesTitle">${esc(t('saves.title'))}</h2>
         <button type="button" class="icon-btn" data-act="close-saves" aria-label="${esc(t('a11y.close'))}">${icon('x', 20)}</button>
-      </header>
+      </div>
       <p class="panel-foot">${esc(t('saves.subtitle'))}</p>
       ${s.saves.length === 0
         ? `<p class="empty">${esc(t('saves.empty'))}</p>`
@@ -658,7 +663,7 @@ export function renderCreate(s: AppState): string {
     ${topbar(t('create.title'), t('create.subtitle'))}
     <main id="main" class="create-main">
       <form id="createForm" class="card create-card" novalidate>
-        ${ch ? `<p class="note note-accent">${icon('trophy', 18)} ${esc(t('create.challengeNote', { name: t('challenge.' + ch.id + '.name') }))}</p>` : ''}
+        ${ch ? `<p class="note note-accent">${icon('trophy', 18)} ${esc(t(ch.family !== null ? 'create.challengeNoteFamily' : 'create.challengeNote', { name: t('challenge.' + ch.id + '.name') }))}</p>` : ''}
         ${d.daily ? `<p class="note note-accent">${icon('clock', 18)} ${esc(t('create.dailyNote', { date: prettyDate(d.daily, lang) }))}</p>` : ''}
         <div class="field">
           <label for="nameInput">${esc(t('create.name'))}</label>
@@ -701,7 +706,7 @@ export function renderCreate(s: AppState): string {
           <div class="seg seg-wrap" role="group" aria-label="${esc(t('create.family'))}">
             ${famOptions.map((o) => `<button type="button" class="seg-btn" data-act="create-family" data-v="${o.v}" aria-pressed="${familyFixed ? true : o.v === 'r' ? d.family === null : d.family === Number(o.v)}" ${familyFixed ? 'disabled' : ''}>${esc(o.label)}</button>`).join('')}
           </div>
-          <p class="panel-foot">${esc(t('create.lifeExp'))}: ${esc(t('create.econ'))} ${['1', '2', '3', '4', '5'][countryInfo(d.country).econ]}/5</p>
+          <p class="panel-foot">${esc(t('create.lifeExp'))}: ${esc(String(countryInfo(d.country).lifeExp).replace('.', lang === 'es' ? ',' : '.'))}</p>
         </fieldset>
 
         <div class="field">
@@ -746,16 +751,17 @@ export function renderGame(s: AppState): string {
 
   return `<div class="game-shell">
     <header class="game-top">
+      <h1 class="sr-only">${esc(v.name)} ${esc(v.surname)} · ${esc(ageText(v.age))}</h1>
       <button class="brand-btn" data-act="go" data-route="home" aria-label="${esc(t('nav.home'))}">${logoMark(34)}${wordmark('sm')}</button>
       <div class="game-top-mid">
         <span class="top-chip">${esc(t('game.yearRow', { year: v.year, age: v.age }))}</span>
         ${v.challenge ? `<span class="chip chip-accent">${icon('trophy', 14)} ${esc(t('challenge.' + v.challenge + '.name'))}</span>` : ''}
       </div>
-      <nav class="top-nav" aria-label="${esc(t('a11y.menu'))}">
-        <button class="btn btn-ghost btn-sm" data-act="go" data-route="home">${icon('home', 18)}<span>${esc(t('nav.home'))}</span></button>
-        <button class="btn btn-ghost btn-sm" data-act="go" data-route="challenges">${icon('trophy', 18)}<span class="hide-sm">${esc(t('nav.challenges'))}</span></button>
-        <button class="btn btn-ghost btn-sm" data-act="open-saves">${icon('users', 18)}<span class="hide-sm">${esc(t('saves.title'))}</span></button>
-        <button class="btn btn-ghost btn-sm" data-act="go" data-route="settings">${icon('settings', 18)}<span class="hide-sm">${esc(t('nav.settings'))}</span></button>
+      <nav class="top-nav" aria-label="${esc(t('a11y.topMenu'))}">
+        <button class="btn btn-ghost btn-sm" data-act="go" data-route="home" aria-label="${esc(t('nav.home'))}">${icon('home', 18)}<span>${esc(t('nav.home'))}</span></button>
+        <button class="btn btn-ghost btn-sm" data-act="go" data-route="challenges" aria-label="${esc(t('nav.challenges'))}">${icon('trophy', 18)}<span class="hide-sm">${esc(t('nav.challenges'))}</span></button>
+        <button class="btn btn-ghost btn-sm" data-act="open-saves" aria-label="${esc(t('saves.title'))}">${icon('users', 18)}<span class="hide-sm">${esc(t('saves.title'))}</span></button>
+        <button class="btn btn-ghost btn-sm" data-act="go" data-route="settings" aria-label="${esc(t('nav.settings'))}">${icon('settings', 18)}<span class="hide-sm">${esc(t('nav.settings'))}</span></button>
       </nav>
     </header>
 
@@ -765,7 +771,7 @@ export function renderGame(s: AppState): string {
         <p class="autosave-note">${icon('check', 14)} ${esc(t('toast.saved'))} <span class="kbd-hint"><kbd>${esc(t('key.space'))}</kbd> / <kbd>${esc(t('key.enter'))}</kbd> ${esc(t('game.tickHint'))} · <kbd>${esc(t('key.digits'))}</kbd> ${esc(t('game.decision'))}</span></p>
       </aside>
 
-      <section class="col-center" aria-label="${esc(t('game.feed'))}">
+      <section class="col-center" aria-label="${esc(t('a11y.gameMain'))}">
         <div class="age-card card ${pe ? 'has-event' : ''}">
           <div class="age-left">
             <span class="age-stamp" aria-hidden="true"><span class="age-num">${v.age}</span><span class="age-unit">${esc(t('game.age', { n: '' }).trim())}</span></span>
@@ -790,7 +796,7 @@ export function renderGame(s: AppState): string {
         </section>
       </section>
 
-      <aside class="col-right" aria-label="${esc(t('a11y.menu'))}">
+      <aside class="col-right" aria-label="${esc(t('a11y.actions'))}">
         ${activitiesPanel(v, s)}
         ${studiesPanel(v, s)}
         ${workPanel(v, s)}
@@ -799,7 +805,7 @@ export function renderGame(s: AppState): string {
       </aside>
     </main>
 
-    <nav class="bottom-nav" aria-label="${esc(t('a11y.menu'))}">
+    <nav class="bottom-nav" aria-label="${esc(t('a11y.sections'))}">
       <button type="button" class="bn-btn ${s.sheet === null ? 'is-active' : ''}" data-act="open-sheet" data-sheet="" aria-pressed="${s.sheet === null}">${icon('book', 20)}<span>${esc(lang === 'es' ? 'Vida' : 'Life')}</span></button>
       <button type="button" class="bn-btn ${s.sheet === 'activities' ? 'is-active' : ''}" data-act="open-sheet" data-sheet="activities" aria-pressed="${s.sheet === 'activities'}">${icon('sparkle', 20)}<span>${esc(lang === 'es' ? 'Hacer' : 'Do')}</span></button>
       <button type="button" class="bn-btn ${s.sheet === 'people' ? 'is-active' : ''}" data-act="open-sheet" data-sheet="people" aria-pressed="${s.sheet === 'people'}">${icon('users', 20)}<span>${esc(lang === 'es' ? 'Gente' : 'People')}</span></button>
@@ -810,10 +816,10 @@ export function renderGame(s: AppState): string {
     ${s.sheet !== null
       ? `<div class="sheet-backdrop" data-act="close-sheet-backdrop">
           <section class="sheet" role="dialog" aria-modal="true" aria-label="${esc(t('a11y.menu'))}">
-            <header class="sheet-head">
+            <div class="sheet-head">
               <span class="sheet-grab" aria-hidden="true"></span>
               <button type="button" class="icon-btn" data-act="close-sheet" aria-label="${esc(t('a11y.close'))}">${icon('x', 20)}</button>
-            </header>
+            </div>
             <div class="sheet-body">${sheetPanel}</div>
           </section>
         </div>`
@@ -1021,7 +1027,9 @@ export function renderApp(s: AppState): string {
       html = renderSettings(s);
       break;
   }
-  return html + renderSavesOverlay(s);
+  const overlay = renderSavesOverlay(s);
+  if (!overlay) return html;
+  return `<div inert aria-hidden="true">${html}</div>${overlay}`;
 }
 
 export { ACTIVITIES };
