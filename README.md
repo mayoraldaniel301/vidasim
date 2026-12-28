@@ -4,6 +4,8 @@ Simulador de vida por texto: una vida, un botón, muchas decisiones. Motor deter
 
 **Demo:** https://mayoraldaniel301.github.io/vidasim/
 
+![vidasim en acción](docs/promo-vidasim.gif)
+
 > Estado: versión inicial jugable. Faltan contenido y pruebas (ver [docs/PENDIENTE.md](docs/PENDIENTE.md)). El plan completo está en [docs/PLAN.md](docs/PLAN.md).
 
 ## Qué se puede hacer ya
