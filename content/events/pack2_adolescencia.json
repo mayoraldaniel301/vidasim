@@ -2070,7 +2070,7 @@
         },
         {
           "label": {
-            "es": "Ir una vez para provar",
+            "es": "Ir una vez para probar",
             "en": "Go once to try it"
           },
           "fx": {
@@ -3995,7 +3995,7 @@
         "en": "Interrail with the group"
       },
       "text": {
-        "es": "Tus amigos proponen un mes de trenes con una tarjeta de descuento y un presupuesto de cien monedas. Hay que dormir en trenes nocturnos.",
+        "es": "Tus amigos proponen un mes de trenes con una tarjeta de descuento y un presupuesto ajustado. Hay que dormir en trenes nocturnos.",
         "en": "Your friends propose a month of trains with a discount card and a budget of a hundred coins. It means sleeping on night trains."
       },
       "options": [

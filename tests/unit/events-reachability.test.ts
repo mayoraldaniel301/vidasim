@@ -76,16 +76,19 @@ describe('alcanzabilidad de los eventos', () => {
       for (const c of careers) if (!valid.has(c)) bad.push(`${ev.id}: ${c}`);
     }
     expect(bad, bad.join(', ')).toEqual([]);
-  });
+  }, 60_000);
 
   it('todos los eventos se disparan al menos una vez en una simulación amplia', () => {
-    // 500 vidas con país y familia al azar; 300 con retos activos.
+    // 350 vidas al azar; 200 con retos activos; 250 que prefieren las opciones con operaciones
+    // (casarse, tener hijos, divorciarse, rehabilitarse) para que el contenido familiar salga.
     const challenges = ['poor_to_president', 'centenarian', 'famous_25', 'selfmade', 'phd', 'survivor'];
-    const a = runSimulation(500, 'reach-a', () => ({}), 'activa', events, { collectRibbons: false });
-    const b = runSimulation(300, 'reach-b', (i) => ({ challenge: challenges[i % challenges.length], family_level: i % 5 }), 'activa', events, { collectRibbons: false });
+    const a = runSimulation(350, 'reach-a', () => ({}), 'activa', events, { collectRibbons: false });
+    const b = runSimulation(200, 'reach-b', (i) => ({ challenge: challenges[i % challenges.length], family_level: i % 5 }), 'activa', events, { collectRibbons: false });
+    const c = runSimulation(250, 'reach-c', () => ({}), 'activa', events, { collectRibbons: false, preferOps: true });
     const seen = new Map<string, number>();
     for (const [id, n] of a.firedCount) seen.set(id, (seen.get(id) ?? 0) + n);
     for (const [id, n] of b.firedCount) seen.set(id, (seen.get(id) ?? 0) + n);
+    for (const [id, n] of c.firedCount) seen.set(id, (seen.get(id) ?? 0) + n);
     const missing = events.filter((e) => !seen.has(e.id)).map((e) => e.id);
     expect(missing, `eventos que no salen en 800 vidas: ${missing.join(', ')}`).toEqual([]);
   }, 180_000);

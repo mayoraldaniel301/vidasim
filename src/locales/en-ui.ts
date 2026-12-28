@@ -14,6 +14,7 @@ export const enUi: Record<string, string> = {
   'a11y.actions': 'Game actions',
   'a11y.sections': 'Sections',
   'a11y.gameMain': 'Life and choices',
+  'a11y.stats': 'Character statistics',
 
   'home.kicker': 'Text life simulator',
   'home.title': 'One life. One button. No manual.',

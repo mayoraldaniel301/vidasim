@@ -1085,7 +1085,7 @@ impl Game {
     }
 
     fn last_career_level(&self) -> u8 {
-        self.s.flags.iter().find_map(|f| f.strip_prefix("joblevel_").map(|s| s.parse::<u8>().unwrap_or(0))).unwrap_or(0)
+        self.s.flags.iter().filter_map(|f| f.strip_prefix("joblevel_").and_then(|s| s.parse::<u8>().ok())).max().unwrap_or(0)
     }
 
     // ------------------------------------------------------------------ eventos

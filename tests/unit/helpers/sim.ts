@@ -11,7 +11,7 @@ export const ROOT = fileURLToPath(new URL('../../..', import.meta.url));
 export const EVENTS_DIR = join(ROOT, 'content/events');
 
 /** Objetivo mínimo de eventos de la tanda actual. Se sube al cerrar cada tanda. */
-export const MIN_EVENTS_NOW = 203;
+export const MIN_EVENTS_NOW = 272;
 /** Decisiones mínimas por 70 años que exige la tanda actual. Sube hasta 25 al completar todas las etapas. */
 export const MIN_DECISIONS_NOW = 22;
 
@@ -100,6 +100,20 @@ export interface LifeResult {
 
 export interface PlayOpts {
   collectRibbons?: boolean;
+  /** Elige primero las opciones que tienen operaciones (casarse, tener hijos, divorciarse, rehab, etc.). */
+  preferOps?: boolean;
+  /** Compra casa, coche y negocio e invierte una parte del dinero cuando puede. */
+  spend?: boolean;
+  /** Permite matricularse en el doctorado (la política normal no lo intenta). */
+  allowDoctorate?: boolean;
+  /** Busca trabajo también sin titulación universitaria (policía, bombero, cocinero…). */
+  nonGradJob?: boolean;
+  /** Deja estudiar también los ciclos de nivel 3 (cocina, policía, bomberos, estética). */
+  allowVocational?: boolean;
+  /** Al morir, continúa con un hijo vivo esta cantidad de veces (legado). */
+  legacy?: number;
+  /** Busca primero esta profesión si es accesible con los estudios que tiene. */
+  career?: string;
 }
 
 interface Phase {
@@ -133,7 +147,7 @@ export function playLife(
   playOpts: PlayOpts = {},
 ): LifeResult {
   const byId = new Map(events.map((e) => [e.id, e]));
-  const e = new Engine(seed, JSON.stringify(options));
+  let e = new Engine(seed, JSON.stringify(options));
   const rand = makeRng(`${seed}-decisiones`);
   const fired: string[] = [];
   const ribbons = new Set<string>();
@@ -153,6 +167,8 @@ export function playLife(
     view = parseView(e);
   };
 
+  const generations = 1 + (playOpts.legacy ?? 0);
+  for (let gen = 1; gen <= generations; gen++) {
   let guard = 0;
   while (ph.alive && guard < 130) {
     guard += 1;
@@ -170,7 +186,13 @@ export function playLife(
         const p = ph.pending[0];
         const ev = byId.get(p.event_id);
         const n = ev ? ev.options.length : 1;
-        const pick = Math.floor(rand() * n);
+        let pick = Math.floor(rand() * n);
+        if (playOpts.preferOps && ev) {
+          const withOps = ev.options
+            .map((o, i) => (Array.isArray(o.fx?.ops) && (o.fx.ops as unknown[]).length > 0 ? i : -1))
+            .filter((i) => i >= 0);
+          if (withOps.length > 0) pick = withOps[Math.floor(rand() * withOps.length)];
+        }
         call(e.choose(pick), `elegir ${p.event_id}`);
         decisions += 1;
         fired.push(p.event_id);
@@ -215,19 +237,24 @@ export function playLife(
           if (g) {
             const pid = g.slice('grad_'.length);
             const prog = v.programs.find((p) => p.id === pid);
-            if (prog && prog.level >= 4) grad = pid;
+            if (prog && prog.level >= 3) grad = pid;
             gradChecked = true;
           }
         }
         if (age >= 18 && !v.education.enroll && !v.job) {
-          if (grad) {
+          if (grad && (!playOpts.allowDoctorate || age > 30)) {
             if (!target) {
               const accessible = v.careers.filter(
                 (c) =>
                   v.education.level >= c.req_edu &&
                   (c.req_program === grad || (!v.careers.some((x) => x.req_program === grad) && !c.req_program)),
               );
-              if (accessible.length > 0) target = accessible[Math.floor(rand() * accessible.length)].id;
+              if (accessible.length > 0) {
+                target =
+                  playOpts.career && accessible.some((c) => c.id === playOpts.career)
+                    ? playOpts.career
+                    : accessible[Math.floor(rand() * accessible.length)].id;
+              }
             }
             if (target) {
               try {
@@ -238,11 +265,12 @@ export function playLife(
                 /* todavía no le contratan */
               }
             }
-          } else if (age <= 30) {
+          } else if (age <= 30 && !playOpts.nonGradJob) {
             const programs = v.programs.filter(
               (p) =>
-                p.id !== 'doctorate' &&
-                p.level >= 4 &&
+                (playOpts.allowDoctorate === true || p.id !== 'doctorate') &&
+                (p.level >= 4 || (playOpts.allowVocational === true && p.level >= 3)) &&
+                p.level > v.education.level &&
                 v.education.level >= p.req_edu &&
                 v.stats.intelligence >= p.req_int &&
                 v.stats.health >= p.req_health,
@@ -255,6 +283,31 @@ export function playLife(
                 /* requisitos no cumplidos */
               }
             }
+          } else if (playOpts.nonGradJob) {
+            if (!target) {
+              const acc = v.careers.filter((c) => c.req_edu <= v.education.level && !c.req_program);
+              if (acc.length > 0) target = acc[Math.floor(rand() * acc.length)].id;
+            }
+            if (target) {
+              try {
+                const r = call(e.start_interview(target), 'entrevista');
+                const qs = r.questions as number[];
+                call(e.answer_interview(qs.map((q) => BEST_ANSWERS[q] ?? 0).join(',')), 'respuestas');
+              } catch {
+                /* todavía no le contratan */
+              }
+            }
+          }
+        }
+        if (playOpts.spend) {
+          try { call(e.buy('house'), 'buy'); } catch { /* sin dinero */ }
+          try { call(e.buy('car'), 'buy'); } catch { /* sin dinero */ }
+          try { call(e.buy('business_large'), 'buy'); } catch { /* sin dinero */ }
+          try { call(e.buy('business_small'), 'buy'); } catch { /* sin dinero */ }
+          const v3 = parseView(e);
+          if (v3.money > 100000) {
+            try { call(e.invest('stocks', 25), 'invest'); } catch { /* nada */ }
+            try { call(e.invest('crypto', 20), 'invest'); } catch { /* nada */ }
           }
         }
         ph = status(e);
@@ -273,6 +326,22 @@ export function playLife(
     collect();
     for (const r of evaluateRibbons(finalView, true)) ribbons.add(r);
   }
+  if (gen < generations && finalView.can_legacy) {
+    const kid = finalView.people.find((p) => p.kind === 'child' && p.alive);
+    if (kid) {
+      try {
+        e = e.legacy(kid.id);
+        ph = status(e);
+        view = null;
+        grad = null;
+        target = null;
+        gradChecked = false;
+        continue;
+      } catch {
+        /* sin legado */
+      }
+    }
+  }
   const summary = finalView.summary;
   return {
     seed,
@@ -284,6 +353,8 @@ export function playLife(
     career: summary?.career ?? finalView.job?.career ?? null,
     cause: finalView.death?.cause ?? null,
   };
+  }
+  throw new Error('playLife: no llegó a jugarse ninguna generación');
 }
 
 export interface SimSummary {

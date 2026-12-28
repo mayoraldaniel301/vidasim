@@ -390,7 +390,7 @@
       },
       "options": [
         { "label": { "es": "Pasársela de nuevo", "en": "Pass it back" }, "fx": { "rel_kind": { "any": 4 }, "happiness": 1 } },
-        { "label": { "es": "Chutar tú solo", "en": "Shoot yourself" }, "fx": { "happiness": 2, "appearance": 1, "rel_kind": { "any": -2 } } },
+        { "label": { "es": "Chutar tú solo", "en": "Shoot at goal yourself" }, "fx": { "happiness": 2, "appearance": 1, "rel_kind": { "any": -2 } } },
         { "label": { "es": "Hacerte árbitro del partido", "en": "Referee the game instead" }, "fx": { "reputation": 1, "rel_kind": { "any": -1 }, "intelligence": 1 } }
       ]
     },

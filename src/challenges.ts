@@ -25,7 +25,10 @@ export function challengeDef(id: string | null | undefined): ChallengeDef | unde
 export function challengeGoalMet(id: string, v: View): boolean {
   switch (id) {
     case 'poor_to_president':
-      return v.family_level === 0 && v.job?.career === 'politician' && v.job.level >= v.job.max_level;
+      return v.family_level === 0 && (
+        (v.job?.career === 'politician' && v.job.level >= v.job.max_level) ||
+        (v.summary?.career === 'politician' && v.summary.career_level >= 6)
+      );
     case 'centenarian':
       return v.age >= 100;
     case 'famous_25':

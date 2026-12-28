@@ -14,6 +14,7 @@ export const esUi: Record<string, string> = {
   'a11y.actions': 'Acciones de la partida',
   'a11y.sections': 'Secciones',
   'a11y.gameMain': 'Vida y decisiones',
+  'a11y.stats': 'Estadísticas del personaje',
 
   'home.kicker': 'Simulador de vida por texto',
   'home.title': 'Una vida. Un botón. Cero instrucciones.',

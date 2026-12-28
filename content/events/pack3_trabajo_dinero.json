@@ -2294,7 +2294,7 @@
           45
         ],
         "money_min": 4000,
-        "chance": 0.5
+        "chance": 0.55
       },
       "title": {
         "es": "La primera hipoteca",
@@ -2342,7 +2342,8 @@
             "happiness": -1
           }
         }
-      ]
+      ],
+      "weight": 140
     },
     {
       "id": "p3_piso_pequeno",
@@ -4078,7 +4079,7 @@
         "flags": [
           "p3_hipoteca_variable"
         ],
-        "chance": 0.45
+        "chance": 0.65
       },
       "title": {
         "es": "Revisión de la hipoteca variable",
@@ -4124,7 +4125,8 @@
             "money": -50
           }
         }
-      ]
+      ],
+      "weight": 170
     },
     {
       "id": "p3_inflacion_compra",

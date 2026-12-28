@@ -1,0 +1,4721 @@
+{
+  "schema": 1,
+  "pack": "familia, relaciones y salud",
+  "events": [
+    {
+      "id": "p4_primera_cita_seria",
+      "stage": [
+        "youth",
+        "adult"
+      ],
+      "tags": [
+        "love",
+        "family"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 2,
+      "cond": {
+        "age": [
+          20,
+          40
+        ],
+        "has_partner": false,
+        "chance": 0.55
+      },
+      "title": {
+        "es": "Alguien que te gusta de verdad",
+        "en": "Someone you really like"
+      },
+      "text": {
+        "es": "Llevas semanas quedando con una persona que te hace reír hasta en los semáforos. Hoy te propone que os toméis en serio lo vuestro.",
+        "en": "You have been meeting someone for weeks who makes you laugh even at traffic lights. Today they suggest you take things seriously."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Decir que sí y empezar a salir en serio",
+            "en": "Say yes and start dating properly"
+          },
+          "fx": {
+            "happiness": 4,
+            "ops": [
+              "partner"
+            ],
+            "rel_kind": {
+              "any": 2
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Proponer seguir como amigos",
+            "en": "Suggest staying friends"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 4
+            },
+            "happiness": 1,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Decir que necesitas pensarlo",
+            "en": "Say you need time to think"
+          },
+          "fx": {
+            "happiness": -1,
+            "intelligence": 1
+          }
+        }
+      ],
+      "weight": 180
+    },
+    {
+      "id": "p4_boda_improvisada",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "love",
+        "family"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cond": {
+        "age": [
+          23,
+          45
+        ],
+        "has_partner": true,
+        "married": false,
+        "chance": 0.65
+      },
+      "title": {
+        "es": "¿Y si nos casamos?",
+        "en": "What if we got married?"
+      },
+      "text": {
+        "es": "En la cena de un martes cualquiera, tu pareja dice que su prima se casa en junio y que ella también tiene ganas. No hay anillo, pero hay una servilleta con una lista.",
+        "en": "At dinner on an ordinary Tuesday, your partner says their cousin is getting married in June and that they would like it too. There is no ring, but there is a serviette with a list."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Casarse en el ayuntamiento el mes que viene",
+            "en": "Marry at the town hall next month"
+          },
+          "fx": {
+            "money": -30,
+            "happiness": 4,
+            "rel_kind": {
+              "spouse": 8
+            },
+            "ops": [
+              "marry"
+            ],
+            "flags": [
+              "p4_boda_civil"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Irse a vivir juntos sin papeles",
+            "en": "Move in together without papers"
+          },
+          "fx": {
+            "money": 20,
+            "happiness": 2,
+            "rel_kind": {
+              "partner": 4
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir un año para decidirlo",
+            "en": "Ask for a year to decide"
+          },
+          "fx": {
+            "happiness": -1,
+            "rel_kind": {
+              "partner": -3
+            },
+            "intelligence": 1
+          }
+        }
+      ],
+      "cooldown": 2,
+      "weight": 200
+    },
+    {
+      "id": "p4_boda_playa",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "love",
+        "money",
+        "family"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          25,
+          45
+        ],
+        "has_partner": true,
+        "married": false,
+        "money_min": 1500,
+        "chance": 0.35
+      },
+      "title": {
+        "es": "La boda en la playa",
+        "en": "The beach wedding"
+      },
+      "text": {
+        "es": "Habéis visto un sitio con arena y guirnaldas a dos horas de casa. El presupuesto cabe si no invitáis a nadie que no conozcáis, y la familia tiene opiniones.",
+        "en": "You have seen a place with sand and bunting two hours from home. The budget works if you do not invite anyone you do not know, and the family has opinions."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Boda en la playa con todo el mundo",
+            "en": "Beach wedding with everyone"
+          },
+          "fx": {
+            "money": -160,
+            "happiness": 5,
+            "appearance": 2,
+            "rel_kind": {
+              "spouse": 12
+            },
+            "ops": [
+              "marry"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Ceremonia pequeña y comida en casa",
+            "en": "Small ceremony and lunch at home"
+          },
+          "fx": {
+            "money": -40,
+            "happiness": 3,
+            "rel_kind": {
+              "spouse": 6
+            },
+            "ops": [
+              "marry"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Un viaje en pareja y posponer la boda",
+            "en": "A trip as a couple and postpone the wedding"
+          },
+          "fx": {
+            "money": -60,
+            "happiness": 3,
+            "rel_kind": {
+              "partner": 6
+            }
+          }
+        }
+      ],
+      "weight": 150
+    },
+    {
+      "id": "p4_convivencia_prueba",
+      "stage": [
+        "youth",
+        "adult"
+      ],
+      "tags": [
+        "love",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          21,
+          32
+        ],
+        "has_partner": false,
+        "chance": 0.5
+      },
+      "title": {
+        "es": "Probar a vivir juntos",
+        "en": "Trying to live together"
+      },
+      "text": {
+        "es": "Una amiga busca piso y otra persona insiste en que os mudéis juntos. Tú aún recuerdas la nevera de tu última convivencia.",
+        "en": "A friend is looking for a flat and someone else insists you move in together. You still remember the fridge from your last shared place."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Mudaros juntos y repartir armarios",
+            "en": "Move in together and split the wardrobes"
+          },
+          "fx": {
+            "money": -30,
+            "happiness": 3,
+            "ops": [
+              "partner"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Compartir piso con tu amiga",
+            "en": "Share a flat with your friend"
+          },
+          "fx": {
+            "money": -10,
+            "rel_kind": {
+              "friend": 4
+            },
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Seguir cada uno en su casa",
+            "en": "Stay in your own homes"
+          },
+          "fx": {
+            "happiness": 1,
+            "intelligence": 1,
+            "money": 15
+          }
+        }
+      ],
+      "weight": 150
+    },
+    {
+      "id": "p4_primer_hijo",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "family",
+        "love"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cond": {
+        "age": [
+          24,
+          46
+        ],
+        "has_partner": true,
+        "has_children": false,
+        "chance": 0.85
+      },
+      "title": {
+        "es": "¿Y un hijo?",
+        "en": "What about a child?"
+      },
+      "text": {
+        "es": "Tu pareja ha dejado un test sobre la mesa del baño. No hay música de violines: hay una conversación pendiente y una cuenta corriente que mirar.",
+        "en": "Your partner has left a test on the bathroom table. There are no violins: there is a conversation to have and a bank balance to check."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Tirar adelante con la idea de tenerlo",
+            "en": "Go ahead and have the child"
+          },
+          "fx": {
+            "money": -40,
+            "happiness": 4,
+            "rel_kind": {
+              "partner": 4
+            },
+            "ops": [
+              "child"
+            ],
+            "flags": [
+              "p4_primer_hijo"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Esperar un par de años",
+            "en": "Wait a couple of years"
+          },
+          "fx": {
+            "money": 25,
+            "intelligence": 1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Sentaros a hablarlo sin prisa",
+            "en": "Sit down and talk it through"
+          },
+          "fx": {
+            "rel_kind": {
+              "partner": 6
+            },
+            "intelligence": 1
+          }
+        }
+      ],
+      "cooldown": 2,
+      "weight": 200
+    },
+    {
+      "id": "p4_segundo_hijo",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "family",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cond": {
+        "age": [
+          28,
+          46
+        ],
+        "children_min": 1,
+        "has_partner": true,
+        "chance": 0.9
+      },
+      "title": {
+        "es": "¿Otro hijo?",
+        "en": "Another child?"
+      },
+      "text": {
+        "es": "La casa ya tiene ritmo de familia y la nevera está llena de dibujos. Tu pareja saca el tema de tener otro hijo mientras mira una habitación que se ha quedado libre.",
+        "en": "The house already runs at family pace and the fridge is covered in drawings. Your partner brings up having another child while looking at a room that has freed up."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Tener otro hijo",
+            "en": "Have another child"
+          },
+          "fx": {
+            "money": -50,
+            "happiness": 3,
+            "rel_kind": {
+              "partner": 3
+            },
+            "ops": [
+              "child"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Centrarte en los que ya tienes",
+            "en": "Focus on the ones you have"
+          },
+          "fx": {
+            "money": 30,
+            "happiness": 2,
+            "rel_kind": {
+              "child": 4
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Adoptar un perro en su lugar",
+            "en": "Get a dog instead"
+          },
+          "fx": {
+            "money": -25,
+            "happiness": 2,
+            "rel_kind": {
+              "child": 2
+            }
+          }
+        }
+      ],
+      "cooldown": 1,
+      "weight": 200
+    },
+    {
+      "id": "p4_tercer_hijo",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "family",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cond": {
+        "age": [
+          28,
+          52
+        ],
+        "children_min": 2,
+        "has_partner": true,
+        "chance": 0.9
+      },
+      "title": {
+        "es": "¿Otro más?",
+        "en": "One more?"
+      },
+      "text": {
+        "es": "Con la casa ya llena de niños, la lavadora no descansa y el coche va justo. Tu pareja menciona «la familia numerosa» como quien propone una inversión.",
+        "en": "With the house already full of children, the washing machine never rests and the car is tight. Your partner mentions “a big family” like someone proposing an investment."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Ir a por el tercero",
+            "en": "Go for the third"
+          },
+          "fx": {
+            "money": -70,
+            "happiness": 2,
+            "health": -1,
+            "rel_kind": {
+              "partner": 2
+            },
+            "ops": [
+              "child"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Convertir la habitación en despacho",
+            "en": "Turn the room into a study"
+          },
+          "fx": {
+            "happiness": 2,
+            "intelligence": 2,
+            "money": 20
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir opinión a los abuelos",
+            "en": "Ask the grandparents what they think"
+          },
+          "fx": {
+            "rel_kind": {
+              "parent": 3
+            },
+            "intelligence": 1,
+            "happiness": 1
+          }
+        }
+      ],
+      "cooldown": 1,
+      "weight": 200
+    },
+    {
+      "id": "p4_cuarto_hijo",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "family",
+        "money",
+        "humor"
+      ],
+      "rarity": "rare",
+      "once": false,
+      "cond": {
+        "age": [
+          30,
+          54
+        ],
+        "children_min": 3,
+        "has_partner": true,
+        "chance": 0.9
+      },
+      "title": {
+        "es": "La furgoneta",
+        "en": "The van"
+      },
+      "text": {
+        "es": "El coche ya no cabe: tres sillas, una nevera portátil y el perro. Y tu pareja suelta que, ya que hay plaza, «cuatro no es tanto».",
+        "en": "The car no longer fits: three seats, a cooler bag and the dog. And your partner remarks that, since there is room, “four is not that many”."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Tener el cuarto y comprar la furgoneta",
+            "en": "Have the fourth and buy the van"
+          },
+          "fx": {
+            "money": -90,
+            "happiness": 1,
+            "health": -2,
+            "ops": [
+              "child"
+            ],
+            "flags": [
+              "p4_furgoneta"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Comprar la furgoneta igualmente",
+            "en": "Buy the van anyway"
+          },
+          "fx": {
+            "money": -60,
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Parar aquí y respirar",
+            "en": "Stop here and breathe"
+          },
+          "fx": {
+            "health": 2,
+            "happiness": 2
+          }
+        }
+      ],
+      "cooldown": 1,
+      "weight": 200
+    },
+    {
+      "id": "p4_embarazo_tarde",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "family",
+        "love"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          34,
+          44
+        ],
+        "has_partner": true,
+        "has_children": false,
+        "chance": 0.5
+      },
+      "title": {
+        "es": "Una noticia a destiempo",
+        "en": "News at an odd time"
+      },
+      "text": {
+        "es": "A los cuarenta años no esperabas esta conversación. Tu pareja está sentada en el borde de la cama y tú repasas en silencio todo lo que cambiaría.",
+        "en": "At forty you were not expecting this conversation. Your partner is sitting on the edge of the bed and you silently run through everything that would change."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Aceptarlo con ilusión",
+            "en": "Embrace it with joy"
+          },
+          "fx": {
+            "money": -50,
+            "happiness": 5,
+            "rel_kind": {
+              "partner": 5
+            },
+            "ops": [
+              "child"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir consejo médico y tomarlo con calma",
+            "en": "Get medical advice and take it calmly"
+          },
+          "fx": {
+            "intelligence": 2,
+            "happiness": 1,
+            "ops": [
+              "child"
+            ],
+            "money": -20
+          }
+        },
+        {
+          "label": {
+            "es": "Decidir que no es el momento",
+            "en": "Decide it is not the time"
+          },
+          "fx": {
+            "happiness": -2,
+            "rel_kind": {
+              "partner": -4
+            },
+            "intelligence": 1
+          }
+        }
+      ],
+      "weight": 140
+    },
+    {
+      "id": "p4_adopcion",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "family",
+        "love"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          30,
+          50
+        ],
+        "has_partner": true,
+        "money_min": 800,
+        "chance": 0.5
+      },
+      "title": {
+        "es": "La carpeta de la adopción",
+        "en": "The adoption folder"
+      },
+      "text": {
+        "es": "El curso de preparación termina en junio y la trabajadora social pide una decisión pronto. Hay una habitación vacía y mucha paciencia por delante.",
+        "en": "The preparation course ends in June and the social worker wants a decision soon. There is an empty room and a lot of patience ahead."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Seguir adelante con la adopción",
+            "en": "Go ahead with the adoption"
+          },
+          "fx": {
+            "money": -80,
+            "happiness": 5,
+            "rel_kind": {
+              "partner": 4
+            },
+            "ops": [
+              "child"
+            ],
+            "flags": [
+              "p4_adopcion"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Hacerte familia de acogida",
+            "en": "Become a foster family"
+          },
+          "fx": {
+            "money": -20,
+            "happiness": 3,
+            "reputation": 2,
+            "flags": [
+              "p4_acogida"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Aparcarlo un tiempo",
+            "en": "Put it aside for now"
+          },
+          "fx": {
+            "intelligence": 1,
+            "money": 20
+          }
+        }
+      ],
+      "weight": 140
+    },
+    {
+      "id": "p4_crisis_matrimonio",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "love",
+        "family",
+        "drama"
+      ],
+      "rarity": "rare",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          28,
+          60
+        ],
+        "married": true,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "Solo habláis de facturas",
+        "en": "You only talk about bills"
+      },
+      "text": {
+        "es": "Lleváis meses hablando de la cesta de la ropa y de quién saca la basura. Un domingo, uno de los dos dice en voz alta lo que ambos pensabais.",
+        "en": "For months you have talked about the laundry basket and who takes out the rubbish. One Sunday, one of you says out loud what you were both thinking."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Buscar terapia de pareja",
+            "en": "Look for couples therapy"
+          },
+          "fx": {
+            "money": -50,
+            "rel_kind": {
+              "spouse": 10
+            },
+            "happiness": 2,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Separarse de forma civilizada",
+            "en": "Separate civilly"
+          },
+          "fx": {
+            "happiness": -4,
+            "intelligence": 1,
+            "ops": [
+              "divorce"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Daros un tiempo cada uno por su lado",
+            "en": "Take some time apart"
+          },
+          "fx": {
+            "happiness": -1,
+            "rel_kind": {
+              "spouse": -5
+            },
+            "health": 1
+          }
+        }
+      ],
+      "weight": 150
+    },
+    {
+      "id": "p4_divorcio_papeles",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "love",
+        "drama",
+        "law"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          28,
+          58
+        ],
+        "married": true,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "Los papeles del divorcio",
+        "en": "The divorce papers"
+      },
+      "text": {
+        "es": "Tu pareja ha hablado con un abogado y deja los papeles encima de la mesa. No grita, no llora: pregunta si quieres que siga viviendo en la casa.",
+        "en": "Your partner has spoken to a lawyer and leaves the papers on the table. They do not shout or cry: they ask if you want to keep living in the house."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Firmar y buscar piso",
+            "en": "Sign and look for a flat"
+          },
+          "fx": {
+            "happiness": -3,
+            "money": -40,
+            "ops": [
+              "divorce"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir una última conversación",
+            "en": "Ask for one last conversation"
+          },
+          "fx": {
+            "rel_kind": {
+              "spouse": 6
+            },
+            "happiness": -1,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Negociar quién se queda con la casa",
+            "en": "Negotiate who keeps the house"
+          },
+          "fx": {
+            "money": -20,
+            "happiness": -1,
+            "intelligence": 2,
+            "ops": [
+              "divorce"
+            ]
+          }
+        }
+      ],
+      "weight": 130
+    },
+    {
+      "id": "p4_celos_telefono",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "love",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "target": "partner",
+      "cond": {
+        "age": [
+          22,
+          52
+        ],
+        "has_partner": true,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "El móvil boca abajo",
+        "en": "The phone face down"
+      },
+      "text": {
+        "es": "{name} sonríe leyendo un mensaje y pone el móvil boca abajo cuando entras. No dices nada, pero el silencio se queda en la cocina.",
+        "en": "{name} smiles at a message and turns the phone face down when you come in. You say nothing, but the silence stays in the kitchen."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Preguntar con calma qué pasa",
+            "en": "Ask calmly what is going on"
+          },
+          "fx": {
+            "rel_kind": {
+              "partner": 25
+            },
+            "happiness": 1,
+            "flags": [
+              "p4_confianza"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Mirar el móvil a escondidas",
+            "en": "Check the phone secretly"
+          },
+          "fx": {
+            "rel_kind": {
+              "partner": -12
+            },
+            "happiness": -2,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Hacer como si no lo hubieras visto",
+            "en": "Pretend you did not see it"
+          },
+          "fx": {
+            "happiness": -1,
+            "health": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_suegra_temporada",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "family",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "target": "partner",
+      "cond": {
+        "age": [
+          24,
+          55
+        ],
+        "has_partner": true,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "Mi suegra se queda una temporada",
+        "en": "My mother-in-law is staying a while"
+      },
+      "text": {
+        "es": "La madre de {name} ha venido «unos días» con tres maletas y una sartén de su cocina. Ya ha cambiado los sofás de sitio.",
+        "en": "{name}’s mother has come for “a few days” with three suitcases and one of her frying pans. She has already moved the sofas."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Prepararle bien la habitación de invitados",
+            "en": "Set up the guest room nicely"
+          },
+          "fx": {
+            "money": -30,
+            "rel_kind": {
+              "partner": 5
+            },
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Poner de forma amable una fecha de salida",
+            "en": "Kindly agree on a leaving date"
+          },
+          "fx": {
+            "intelligence": 2,
+            "rel_kind": {
+              "partner": -2
+            },
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Apuntarte a más turnos en el trabajo",
+            "en": "Sign up for more shifts at work"
+          },
+          "fx": {
+            "money": 20,
+            "reputation": 1,
+            "rel_kind": {
+              "partner": -3
+            },
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_aniversario_olvidado",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "love",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          26,
+          62
+        ],
+        "married": true,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "El aniversario olvidado",
+        "en": "The forgotten anniversary"
+      },
+      "text": {
+        "es": "Tu cónyuge aparece con una tarta y tú levantas la vista de la serie. En el calendario de la nevera hay un corazón dibujado que lleva ahí todo el año.",
+        "en": "Your spouse walks in with a cake and you look up from your show. On the fridge calendar there is a drawn heart that has been there all year."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Salir a comprar flores y encargar una cena",
+            "en": "Run out for flowers and order dinner"
+          },
+          "fx": {
+            "money": -40,
+            "rel_kind": {
+              "spouse": 10
+            },
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Confesarlo y cocinar tú la cena",
+            "en": "Admit it and cook dinner yourself"
+          },
+          "fx": {
+            "rel_kind": {
+              "spouse": 20
+            },
+            "intelligence": 1,
+            "flags": [
+              "p4_cena_aniversario"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Fingir que tu regalo llega tarde",
+            "en": "Pretend your gift is arriving late"
+          },
+          "fx": {
+            "money": -25,
+            "rel_kind": {
+              "spouse": 3
+            },
+            "happiness": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_padres_mayores",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "family",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "target": "parent",
+      "cond": {
+        "age": [
+          30,
+          62
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "La casa de tus padres",
+        "en": "Your parents’ house"
+      },
+      "text": {
+        "es": "{name} ha empezado a olvidar apagar el gas y a repetir la misma historia tres veces. Hoy te enseña una carta del ayuntamiento sobre una residencia.",
+        "en": "{name} has started forgetting to turn off the gas and repeating the same story three times. Today they show you a letter from the council about a care home."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Llevarte a {name} a vivir contigo",
+            "en": "Move {name} in with you"
+          },
+          "fx": {
+            "money": -40,
+            "rel_kind": {
+              "parent": 12
+            },
+            "happiness": 2,
+            "health": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Buscar ayuda a domicilio",
+            "en": "Arrange home help"
+          },
+          "fx": {
+            "money": -70,
+            "rel_kind": {
+              "parent": 6
+            },
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Seguir llamando cada domingo",
+            "en": "Keep calling every Sunday"
+          },
+          "fx": {
+            "rel_kind": {
+              "parent": -4
+            },
+            "happiness": -1,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_padre_ingreso",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "family",
+        "health",
+        "drama"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "target": "parent",
+      "cond": {
+        "age": [
+          35,
+          65
+        ],
+        "chance": 0.3
+      },
+      "title": {
+        "es": "Una habitación de hospital",
+        "en": "A hospital room"
+      },
+      "text": {
+        "es": "Tu padre está ingresado y el médico habla de «días complicados». En el trabajo hay una entrega importante y en tu casa nadie sabe bien qué hacer.",
+        "en": "Your father is in hospital and the doctor talks about “a few difficult days”. There is an important deadline at work and nobody at home quite knows what to do."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Pedir permiso y quedarte a su lado",
+            "en": "Take leave and stay by his side"
+          },
+          "fx": {
+            "money": -30,
+            "rel_kind": {
+              "parent": 20
+            },
+            "happiness": -1,
+            "reputation": 1,
+            "health": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Organizar turnos con tus hermanos",
+            "en": "Set up shifts with your siblings"
+          },
+          "fx": {
+            "intelligence": 2,
+            "rel_kind": {
+              "parent": 10,
+              "sibling": 5
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Seguir con tu vida y visitar cuando puedas",
+            "en": "Carry on and visit when you can"
+          },
+          "fx": {
+            "happiness": -2,
+            "rel_kind": {
+              "parent": -6
+            },
+            "money": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_hermano_mudanza",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "family",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "target": "sibling",
+      "cond": {
+        "age": [
+          25,
+          60
+        ],
+        "chance": 0.4
+      },
+      "title": {
+        "es": "La mudanza de tu hermano",
+        "en": "Your sibling’s moving day"
+      },
+      "text": {
+        "es": "{name} se muda a un tercero sin ascensor y ha contado contigo para subir la mesa de comedor. El mensaje termina con tres emojis de brazos fuertes.",
+        "en": "{name} is moving to a third floor with no lift and is counting on you to carry the dining table. The message ends with three flexed-arm emojis."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Ir a ayudar todo el fin de semana",
+            "en": "Help out all weekend"
+          },
+          "fx": {
+            "rel_kind": {
+              "sibling": 10
+            },
+            "health": -1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Pagar una empresa de mudanzas",
+            "en": "Pay a removals firm"
+          },
+          "fx": {
+            "money": -50,
+            "rel_kind": {
+              "sibling": 5
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Poner la excusa de la espalda",
+            "en": "Use your back as an excuse"
+          },
+          "fx": {
+            "rel_kind": {
+              "sibling": -4
+            },
+            "happiness": 1,
+            "health": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_amigo_apoyo",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "love",
+        "family",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "target": "friend",
+      "cond": {
+        "age": [
+          25,
+          62
+        ],
+        "chance": 0.4
+      },
+      "title": {
+        "es": "Tu amigo pierde el trabajo",
+        "en": "Your friend loses their job"
+      },
+      "text": {
+        "es": "{name} te llama desde el coche y habla sin parar de lo que ha dicho el jefe. Al final se queda callado, esperando que digas algo.",
+        "en": "{name} calls from the car and talks non-stop about what the boss said. At the end they fall quiet, waiting for you to say something."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Escuchar sin dar consejos",
+            "en": "Listen without giving advice"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 30
+            },
+            "happiness": 2,
+            "flags": [
+              "p4_amigo_apoyo"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Ayudarle a repasar el currículum",
+            "en": "Help them polish their CV"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 8
+            },
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Darle una charla motivacional",
+            "en": "Give them a pep talk"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": -3
+            },
+            "happiness": 1,
+            "reputation": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_amigo_enfermo",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "health",
+        "drama",
+        "family"
+      ],
+      "rarity": "rare",
+      "once": false,
+      "cooldown": 8,
+      "target": "friend",
+      "cond": {
+        "age": [
+          30,
+          72
+        ],
+        "chance": 0.3
+      },
+      "title": {
+        "es": "Tu amigo está en el hospital",
+        "en": "Your friend is in hospital"
+      },
+      "text": {
+        "es": "A {name} le han encontrado algo que hay que operar. Pide que no avises a nadie del grupo porque no quiere mensajes de ánimo en cadena.",
+        "en": "They have found something in {name} that needs surgery. They ask you not to tell the group chat because they do not want a chain of encouragement messages."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Visitarle cada tarde que puedas",
+            "en": "Visit every afternoon you can"
+          },
+          "fx": {
+            "money": -20,
+            "rel_kind": {
+              "friend": 20
+            },
+            "happiness": -1,
+            "health": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Organizar una colecta con sus amigos",
+            "en": "Organise a whip-round among their friends"
+          },
+          "fx": {
+            "money": -30,
+            "reputation": 3,
+            "rel_kind": {
+              "friend": 14
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Escribirle una carta para que la lea en la habitación",
+            "en": "Write a letter for them to read in the room"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 12
+            },
+            "happiness": 1,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_discusion_familiar",
+      "stage": [
+        "youth",
+        "adult"
+      ],
+      "tags": [
+        "family",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 3,
+      "target": "parent",
+      "cond": {
+        "age": [
+          15,
+          48
+        ],
+        "chance": 0.5
+      },
+      "title": {
+        "es": "La bronca familiar",
+        "en": "The family row"
+      },
+      "text": {
+        "es": "{name} no entiende tus decisiones y tú no entiendes por qué sigue dándote sermones. En la cocina se dice más de lo que ninguno de los dos quería oír.",
+        "en": "{name} does not understand your choices and you do not understand why the lectures keep coming. In the kitchen, more gets said than either of you wanted to hear."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Gritar y marcharte dando un portazo",
+            "en": "Shout and storm out, slamming the door"
+          },
+          "fx": {
+            "rel_kind": {
+              "parent": -30
+            },
+            "happiness": -2,
+            "flags": [
+              "p4_roce_padre"
+            ],
+            "chain": [
+              {
+                "id": "p4_ruptura_familiar",
+                "chance": 0.65
+              }
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Explicar tu postura con calma",
+            "en": "Explain your side calmly"
+          },
+          "fx": {
+            "rel_kind": {
+              "parent": 5
+            },
+            "intelligence": 1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Escribirle una carta al día siguiente",
+            "en": "Write a letter the next day"
+          },
+          "fx": {
+            "rel_kind": {
+              "parent": 8
+            },
+            "happiness": 1,
+            "intelligence": 1
+          }
+        }
+      ],
+      "weight": 170
+    },
+    {
+      "id": "p4_madre_llamada",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "family",
+        "love"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "target": "parent",
+      "cond": {
+        "age": [
+          22,
+          62
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "La llamada de casa",
+        "en": "The call from home"
+      },
+      "text": {
+        "es": "{name} llama a la hora de la siesta solo para saber cómo estás. Ya te ha contado que ha plantado tomates y que en tu barrio ha llovido.",
+        "en": "{name} calls during the afternoon nap just to see how you are. They have already told you about their tomatoes and that it has rained in your neighbourhood."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Contarle tu semana con detalle",
+            "en": "Tell them about your week in detail"
+          },
+          "fx": {
+            "rel_kind": {
+              "parent": 28
+            },
+            "happiness": 2,
+            "flags": [
+              "p4_llamada_larga"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Quedar el domingo para comer",
+            "en": "Arrange Sunday lunch"
+          },
+          "fx": {
+            "rel_kind": {
+              "parent": 10
+            },
+            "money": -10,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Decir que estás liado y colgar pronto",
+            "en": "Say you are busy and hang up quickly"
+          },
+          "fx": {
+            "rel_kind": {
+              "parent": -5
+            },
+            "intelligence": 1,
+            "happiness": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_hijo_berrinche",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "family",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 3,
+      "cond": {
+        "age": [
+          26,
+          50
+        ],
+        "children_min": 1,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "El berrinche del supermercado",
+        "en": "The supermarket meltdown"
+      },
+      "text": {
+        "es": "En la caja, tu hijo se tira al suelo porque quiere un yogur con dibujos. Detrás de ti hay cuatro personas mirando y una cajera que ya lo ha visto todo.",
+        "en": "At the checkout your child throws themselves on the floor over a yoghurt with cartoons on it. Behind you four people are watching and a cashier who has seen it all."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Mantener la calma y explicar por qué no",
+            "en": "Stay calm and explain why not"
+          },
+          "fx": {
+            "rel_kind": {
+              "child": 4
+            },
+            "intelligence": 1,
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Ceder y comprar el yogur",
+            "en": "Give in and buy the yoghurt"
+          },
+          "fx": {
+            "money": -20,
+            "rel_kind": {
+              "child": 6
+            },
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Cogerlo en brazos y salir",
+            "en": "Pick them up and walk out"
+          },
+          "fx": {
+            "health": -1,
+            "rel_kind": {
+              "child": 2
+            },
+            "reputation": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_hijo_notas",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "family",
+        "school"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          32,
+          58
+        ],
+        "children_min": 1,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "El boletín de notas",
+        "en": "The school report"
+      },
+      "text": {
+        "es": "El boletín trae un suspenso en matemáticas y una nota que dice «participa poco». Tu hijo lo deja encima de la mesa y se va a su cuarto sin cenar.",
+        "en": "The report brings one fail in maths and a comment saying “could take part more”. Your child leaves it on the table and goes to their room without dinner."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Buscar un profesor de apoyo",
+            "en": "Find a tutor"
+          },
+          "fx": {
+            "money": -40,
+            "rel_kind": {
+              "child": 6
+            },
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Castigar sin pantallas una semana",
+            "en": "No screens for a week"
+          },
+          "fx": {
+            "rel_kind": {
+              "child": -5
+            },
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Preguntarle qué le pasa",
+            "en": "Ask what is going on"
+          },
+          "fx": {
+            "rel_kind": {
+              "child": 12
+            },
+            "happiness": 2,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_hijo_piercing",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "family",
+        "humor",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          36,
+          60
+        ],
+        "children_min": 1,
+        "chance": 0.35
+      },
+      "title": {
+        "es": "Un piercing en la ceja",
+        "en": "An eyebrow piercing"
+      },
+      "text": {
+        "es": "Tu hijo llega a casa con un aro en la ceja y la cara de quien espera una bronca. En tu cabeza suena la voz de tu propia madre y te da por reír.",
+        "en": "Your child comes home with a ring in their eyebrow and the face of someone expecting a row. You hear your own mother’s voice, and you laugh instead."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Reírte y pedir verlo de cerca",
+            "en": "Laugh and ask for a closer look"
+          },
+          "fx": {
+            "rel_kind": {
+              "child": 8
+            },
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Montar un drama",
+            "en": "Make a drama out of it"
+          },
+          "fx": {
+            "rel_kind": {
+              "child": -10
+            },
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Negociar: se queda si aprueba todo",
+            "en": "Negotiate: it stays if all grades pass"
+          },
+          "fx": {
+            "rel_kind": {
+              "child": 3
+            },
+            "intelligence": 1,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_nido_vacio",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "family",
+        "love"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          48,
+          64
+        ],
+        "children_min": 1,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "La habitación vacía",
+        "en": "The empty room"
+      },
+      "text": {
+        "es": "Tu hijo pequeño se ha ido a vivir con su pareja y su cuarto huele a armario cerrado. La casa está en silencio y nadie se pelea por el baño.",
+        "en": "Your youngest has moved in with their partner and their room smells of a closed wardrobe. The house is quiet and nobody fights over the bathroom."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Convertir el cuarto en taller",
+            "en": "Turn the room into a workshop"
+          },
+          "fx": {
+            "happiness": 2,
+            "intelligence": 2,
+            "appearance": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Llamar a tu hijo todas las noches",
+            "en": "Call your child every night"
+          },
+          "fx": {
+            "rel_kind": {
+              "child": 10
+            },
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Adoptar un perro",
+            "en": "Adopt a dog"
+          },
+          "fx": {
+            "money": -40,
+            "happiness": 4,
+            "health": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_luna_de_miel",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "love",
+        "money"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          25,
+          55
+        ],
+        "married": true,
+        "money_min": 1000,
+        "chance": 0.5
+      },
+      "title": {
+        "es": "La luna de miel pendiente",
+        "en": "The postponed honeymoon"
+      },
+      "text": {
+        "es": "Teníais pendiente el viaje de novios y la agencia ha colgado una oferta de última hora. Tu cónyuge ya ha buscado horarios de vuelos en la tablet.",
+        "en": "Your honeymoon has been pending and the travel agency has just posted a last-minute deal. Your spouse has already looked up flight times on the tablet."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Viaje de dos semanas lejos",
+            "en": "A two-week trip far away"
+          },
+          "fx": {
+            "money": -150,
+            "happiness": 5,
+            "appearance": 1,
+            "rel_kind": {
+              "spouse": 25
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Escapada corta a la costa",
+            "en": "A short escape to the coast"
+          },
+          "fx": {
+            "money": -50,
+            "happiness": 3,
+            "rel_kind": {
+              "spouse": 12
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Quedarse en casa durmiendo a pierna suelta",
+            "en": "Stay home and sleep in"
+          },
+          "fx": {
+            "happiness": 4,
+            "health": 2,
+            "rel_kind": {
+              "spouse": 6
+            }
+          }
+        }
+      ],
+      "weight": 150
+    },
+    {
+      "id": "p4_mascota_conejo",
+      "stage": [
+        "school",
+        "adult"
+      ],
+      "tags": [
+        "family",
+        "absurd",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          8,
+          62
+        ],
+        "chance": 0.3
+      },
+      "title": {
+        "es": "Un conejo en la escalera",
+        "en": "A rabbit on the stairs"
+      },
+      "text": {
+        "es": "Al abrir la puerta del portal hay un conejo blanco sentado en el primer escalón, con una zanahoria a medio morder. Nadie del edificio sabe de quién es.",
+        "en": "When you open the building door there is a white rabbit sitting on the first step with a half-eaten carrot. Nobody in the building knows whose it is."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Buscar a su dueño por el barrio",
+            "en": "Look for its owner around the neighbourhood"
+          },
+          "fx": {
+            "reputation": 2,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Adoptarlo y llamarlo «Lunes»",
+            "en": "Adopt it and name it “Monday”"
+          },
+          "fx": {
+            "money": -20,
+            "happiness": 4,
+            "flags": [
+              "p4_conejo"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Construirle una caseta en el patio",
+            "en": "Build it a hutch in the yard"
+          },
+          "fx": {
+            "intelligence": 1,
+            "appearance": 1,
+            "happiness": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_navidad_suegra",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "family",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          25,
+          65
+        ],
+        "married": true,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "La cena de Navidad",
+        "en": "Christmas dinner"
+      },
+      "text": {
+        "es": "Este año la cena de Navidad se celebra en tu casa. Tu suegra ha traído su receta de siempre y tú tienes una cocina pequeña y un horno de una sola bandeja.",
+        "en": "This year Christmas dinner is at your place. Your mother-in-law has brought her usual recipe and you have a small kitchen and an oven with one tray."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Encargarte de toda la cena",
+            "en": "Take charge of the whole dinner"
+          },
+          "fx": {
+            "money": -50,
+            "rel_kind": {
+              "spouse": 6,
+              "parent": 5
+            },
+            "health": -1,
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Repartir tareas por escrito",
+            "en": "Split the tasks in writing"
+          },
+          "fx": {
+            "intelligence": 2,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Apuntarte al turno de noche de ese día",
+            "en": "Sign up for the night shift that day"
+          },
+          "fx": {
+            "money": 25,
+            "rel_kind": {
+              "spouse": -4
+            },
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_pareja_teletrabajo",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "love",
+        "work",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          25,
+          55
+        ],
+        "has_partner": true,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "Los dos con reunión a la vez",
+        "en": "Both in a meeting at once"
+      },
+      "text": {
+        "es": "Los dos trabajáis desde casa y a las diez tenéis reunión. Solo hay una mesa y un salón, y tu pareja acaba de encender el micro sin avisar.",
+        "en": "You both work from home and both have a ten o’clock meeting. There is one table and one living room, and your partner has just turned on their mic without warning."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Turnos para usar el salón",
+            "en": "Take turns using the living room"
+          },
+          "fx": {
+            "intelligence": 1,
+            "happiness": 1,
+            "rel_kind": {
+              "partner": 4
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Trabajar desde una cafetería",
+            "en": "Work from a café"
+          },
+          "fx": {
+            "money": -20,
+            "happiness": 2,
+            "rel_kind": {
+              "partner": 2
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Seguir con el micro abierto y aguantar",
+            "en": "Keep your mic on and put up with it"
+          },
+          "fx": {
+            "reputation": -1,
+            "happiness": 1,
+            "rel_kind": {
+              "partner": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_arbol_genealogico",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "family",
+        "school"
+      ],
+      "rarity": "common",
+      "once": true,
+      "target": "parent",
+      "cond": {
+        "age": [
+          25,
+          70
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "Las fotos viejas",
+        "en": "The old photos"
+      },
+      "text": {
+        "es": "{name} abre una caja de zapatos llena de fotos sin fecha y empieza a nombrar gente que tú no sabes quién es. Al fondo hay un retrato de un bisabuelo con bigote.",
+        "en": "{name} opens a shoebox full of undated photos and starts naming people you have never heard of. At the bottom there is a portrait of a great-grandfather with a moustache."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Apuntar nombres y fechas en un cuaderno",
+            "en": "Write down names and dates in a notebook"
+          },
+          "fx": {
+            "intelligence": 3,
+            "rel_kind": {
+              "parent": 10
+            },
+            "flags": [
+              "p4_arbol"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Subirlas a una web y buscar primos",
+            "en": "Upload them to a website and look for cousins"
+          },
+          "fx": {
+            "intelligence": 1,
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Escuchar las historias sin apuntar nada",
+            "en": "Listen to the stories without writing anything"
+          },
+          "fx": {
+            "rel_kind": {
+              "parent": 6
+            },
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_canguro_abuelos",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "family",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "target": "parent",
+      "cond": {
+        "age": [
+          28,
+          52
+        ],
+        "children_min": 1,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "Abuelos canguro",
+        "en": "Grandparent babysitters"
+      },
+      "text": {
+        "es": "{name} se ofrece a cuidar de los niños el sábado. Antes de que termines de dar las gracias, ya está preguntando si pueden ver la tele hasta tarde.",
+        "en": "{name} offers to look after the children on Saturday. Before you finish saying thanks, they are already asking whether the kids can stay up late watching TV."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Aceptar y salir al cine en pareja",
+            "en": "Accept and go to the cinema as a couple"
+          },
+          "fx": {
+            "money": -30,
+            "happiness": 3,
+            "rel_kind": {
+              "parent": 5,
+              "child": 2
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Proponer hacer algo los cuatro juntos",
+            "en": "Propose an outing for all four"
+          },
+          "fx": {
+            "rel_kind": {
+              "parent": 6,
+              "child": 4
+            },
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Llamar cuatro veces por hora",
+            "en": "Call four times an hour"
+          },
+          "fx": {
+            "rel_kind": {
+              "parent": -2
+            },
+            "happiness": 1,
+            "intelligence": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_amigo_discurso",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "love",
+        "humor",
+        "family"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 6,
+      "target": "friend",
+      "cond": {
+        "age": [
+          24,
+          55
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "El discurso de la boda",
+        "en": "The wedding speech"
+      },
+      "text": {
+        "es": "{name} te ha pedido que hables en su boda y te ha mandado una nota con «cosas que no deben mencionarse». La lista ocupa media hoja por las dos caras.",
+        "en": "{name} has asked you to speak at their wedding and sent a note with “things not to mention”. The list fills half a sheet on both sides."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Preparar un discurso con fotos antiguas",
+            "en": "Prepare a speech with old photos"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 12
+            },
+            "happiness": 2,
+            "reputation": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Contar la anécdota prohibida",
+            "en": "Tell the banned anecdote"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": -6
+            },
+            "happiness": 3,
+            "reputation": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Improvisar y emocionarte",
+            "en": "Wing it and get emotional"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 8
+            },
+            "happiness": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_hermano_secreto",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "family",
+        "absurd",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "target": "sibling",
+      "cond": {
+        "age": [
+          25,
+          62
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "El paquete de tu hermano",
+        "en": "Your sibling’s parcel"
+      },
+      "text": {
+        "es": "{name} te deja una caja cerrada con cinta de embalar y dice que la guardes «un tiempo». No dice cuánto tiempo ni qué suena cuando la mueves.",
+        "en": "{name} leaves you a taped-up box and asks you to keep it “for a while”. They do not say how long or what rattles when you move it."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Guardarla sin preguntar",
+            "en": "Store it without asking"
+          },
+          "fx": {
+            "rel_kind": {
+              "sibling": 4
+            },
+            "happiness": 1,
+            "intelligence": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Preguntar qué hay dentro",
+            "en": "Ask what is inside"
+          },
+          "fx": {
+            "rel_kind": {
+              "sibling": 1
+            },
+            "intelligence": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Levantar una esquina con un cuchillo",
+            "en": "Lift one corner with a knife"
+          },
+          "fx": {
+            "rel_kind": {
+              "sibling": -8
+            },
+            "happiness": 2,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_gripe_terrible",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "health",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 3,
+      "cond": {
+        "age": [
+          25,
+          70
+        ],
+        "chance": 0.5
+      },
+      "title": {
+        "es": "La gripe de febrero",
+        "en": "February flu"
+      },
+      "text": {
+        "es": "Empiezas a estornudar en la cola del banco y a mediodía ya tienes fiebre. Mañana toca una reunión importante y en casa no queda ni un pañuelo.",
+        "en": "You start sneezing in the bank queue and by noon you have a fever. A big meeting is tomorrow and there is not a single tissue left at home."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Quedarte en cama y llamar a tu jefe",
+            "en": "Stay in bed and call your boss"
+          },
+          "fx": {
+            "health": 3,
+            "money": -20,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Ir a trabajar con fiebre",
+            "en": "Go to work with a fever"
+          },
+          "fx": {
+            "reputation": 1,
+            "health": -3,
+            "money": 10
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir a alguien que te traiga sopa",
+            "en": "Ask someone to bring you soup"
+          },
+          "fx": {
+            "rel_kind": {
+              "any": 4
+            },
+            "health": 2,
+            "happiness": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_dolor_espalda",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "health",
+        "work"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          26,
+          65
+        ],
+        "job_any": true,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "La espalda dice basta",
+        "en": "Your back says enough"
+      },
+      "text": {
+        "es": "Al levantarte de la silla notas un pincho en la zona baja de la espalda. Llevas años diciendo que es la postura y años sin cambiar de silla.",
+        "en": "As you get up from your chair you feel a stab in your lower back. For years you have blamed your posture and for years you have not changed your chair."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Pedir cita con un fisioterapeuta",
+            "en": "Book a physiotherapist"
+          },
+          "fx": {
+            "money": -40,
+            "health": 4
+          }
+        },
+        {
+          "label": {
+            "es": "Comprar pastillas y seguir tirando",
+            "en": "Buy pills and push on"
+          },
+          "fx": {
+            "money": -15,
+            "health": 1,
+            "addiction": 6
+          }
+        },
+        {
+          "label": {
+            "es": "Comprar una silla decente",
+            "en": "Buy a decent chair"
+          },
+          "fx": {
+            "money": -60,
+            "health": 3,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_dentista_evitar",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "health",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          25,
+          70
+        ],
+        "chance": 0.4
+      },
+      "title": {
+        "es": "La muela que se mueve",
+        "en": "The wobbly molar"
+      },
+      "text": {
+        "es": "Llevas dos años sin pisar una consulta dental y esta mañana, al morder una aceituna, una muela te avisa. El dentista del barrio atiende los martes.",
+        "en": "You have not set foot in a dental clinic for two years, and this morning, biting into an olive, a molar sends you a warning. The local dentist takes patients on Tuesdays."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Pedir cita para el martes",
+            "en": "Book for Tuesday"
+          },
+          "fx": {
+            "money": -50,
+            "health": 3
+          }
+        },
+        {
+          "label": {
+            "es": "Aguantar con paracetamol",
+            "en": "Manage with painkillers"
+          },
+          "fx": {
+            "money": -5,
+            "health": -2,
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Aceptar el arreglo de un conocido",
+            "en": "Take a friend-of-a-friend’s fix"
+          },
+          "fx": {
+            "money": -20,
+            "health": -1,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_analitica_anual",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "health",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 3,
+      "cond": {
+        "age": [
+          28,
+          70
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "El sobre de los análisis",
+        "en": "The test results envelope"
+      },
+      "text": {
+        "es": "El centro de salud te ha mandado un sobre con los resultados de la analítica. Lleva tres días en la entrada, debajo de las cartas del banco.",
+        "en": "The health centre has sent an envelope with your blood test results. It has been sitting in the hall for three days, under the bank letters."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Abrirlo y leerlo entero",
+            "en": "Open it and read it all"
+          },
+          "fx": {
+            "money": -30,
+            "health": 2,
+            "intelligence": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Abrirlo, mirar por encima y guardarlo",
+            "en": "Open it, skim it and put it away"
+          },
+          "fx": {
+            "money": -30,
+            "health": 1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Dejarlo para el año que viene",
+            "en": "Leave it for next year"
+          },
+          "fx": {
+            "happiness": 1,
+            "health": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_abandono_gimnasio",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "health",
+        "humor",
+        "money"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          25,
+          65
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "El gimnasio al que no vas",
+        "en": "The gym you never go to"
+      },
+      "text": {
+        "es": "Pagas cada mes un gimnasio al que no has ido desde marzo. Hoy te llaman para ofrecerte una renovación con descuento y una toalla de regalo.",
+        "en": "Every month you pay for a gym you have not visited since March. Today they call to offer a discounted renewal and a free towel."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Ir esta semana y recuperar la costumbre",
+            "en": "Go this week and get back into it"
+          },
+          "fx": {
+            "money": -20,
+            "health": 3,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Darte de baja y caminar por el barrio",
+            "en": "Cancel and walk around the neighbourhood"
+          },
+          "fx": {
+            "money": 25,
+            "health": 2,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Renovar y probar una clase nueva",
+            "en": "Renew and try a new class"
+          },
+          "fx": {
+            "money": -30,
+            "appearance": 2,
+            "health": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_empezar_a_correr",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "health"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          25,
+          60
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "Zapatillas nuevas",
+        "en": "New running shoes"
+      },
+      "text": {
+        "es": "Has decidido que el año empieza corriendo. Las zapatillas nuevas ya están en el recibidor, mirándote con cara de reproche cada vez que pasas.",
+        "en": "You have decided the year starts with running. The new shoes are already in the hallway, looking at you with reproach every time you walk past."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Salir tres veces por semana, pase lo que pase",
+            "en": "Go out three times a week, no matter what"
+          },
+          "fx": {
+            "health": 5,
+            "happiness": 2,
+            "appearance": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Apuntarte a una carrera popular",
+            "en": "Sign up for a local race"
+          },
+          "fx": {
+            "money": -20,
+            "health": 4,
+            "reputation": 1,
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Salir una vez y usarlas para el jardín",
+            "en": "Go once and use them for gardening"
+          },
+          "fx": {
+            "money": -30,
+            "happiness": 1,
+            "health": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_dejar_tabaco",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "health"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 6,
+      "cond": {
+        "age": [
+          25,
+          68
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "El último paquete",
+        "en": "The last pack"
+      },
+      "text": {
+        "es": "Llevas toda la mañana con el último cigarrillo sin encender en la mano. El paquete está arrugado y en la farmacia hay un cartel sobre un programa para dejarlo.",
+        "en": "All morning you have held your last unlit cigarette. The pack is crumpled and the pharmacy has a poster about a programme to quit."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Tirar el paquete a la papelera ya",
+            "en": "Throw the pack in the bin right now"
+          },
+          "fx": {
+            "health": 4,
+            "happiness": -1,
+            "flags": [
+              "p4_tabaco_dejado"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir cita en el programa de la farmacia",
+            "en": "Book into the pharmacy programme"
+          },
+          "fx": {
+            "money": -40,
+            "health": 3,
+            "happiness": 1,
+            "flags": [
+              "p4_ayuda_buscada"
+            ],
+            "chain": [
+              {
+                "id": "p4_ayuda_adiccion",
+                "chance": 0.7
+              }
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Encenderlo y dejarlo para el lunes",
+            "en": "Light it and leave it for Monday"
+          },
+          "fx": {
+            "health": -2,
+            "happiness": 1,
+            "addiction": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_copa_de_mas",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "health",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          25,
+          68
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "La última ronda",
+        "en": "One last round"
+      },
+      "text": {
+        "es": "En el cumpleaños de un compañero la mesa ya está llena de vasos y alguien hace el gesto de pedir otra ronda. Mañana trabajas a primera hora.",
+        "en": "At a colleague’s birthday the table is already full of glasses and someone gestures to order another round. You start work early tomorrow."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Pedir agua y marcharte a una hora decente",
+            "en": "Order water and leave at a decent hour"
+          },
+          "fx": {
+            "health": 2,
+            "money": 10,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Quedarte a la última ronda",
+            "en": "Stay for one last round"
+          },
+          "fx": {
+            "addiction": 6,
+            "happiness": 3,
+            "health": -2
+          }
+        },
+        {
+          "label": {
+            "es": "Quedarte y dormir en el sofá de alguien",
+            "en": "Stay and sleep on someone’s sofa"
+          },
+          "fx": {
+            "health": -1,
+            "happiness": 2,
+            "rel_kind": {
+              "any": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_insomnio",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "health",
+        "work"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          25,
+          68
+        ],
+        "job_any": true,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "Las tres de la mañana",
+        "en": "Three in the morning"
+      },
+      "text": {
+        "es": "Otra vez son las tres y sigues mirando el techo. Mañana tienes que rendir y tu cabeza ha decidido repasar la lista de la compra y una conversación de hace cinco años.",
+        "en": "It is three o’clock again and you are staring at the ceiling. You have to perform tomorrow and your brain has decided to review the shopping list and an argument from five years ago."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Dejar el móvil fuera del cuarto",
+            "en": "Leave your phone outside the bedroom"
+          },
+          "fx": {
+            "health": 3,
+            "intelligence": 1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Infusiones y contar ovejas",
+            "en": "Herbal tea and counting sheep"
+          },
+          "fx": {
+            "health": 2,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Poner la tele a las tres de la mañana",
+            "en": "Turn on the TV at three in the morning"
+          },
+          "fx": {
+            "health": -2,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_burnout",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "health",
+        "work",
+        "drama"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          30,
+          62
+        ],
+        "job_any": true,
+        "chance": 0.35
+      },
+      "title": {
+        "es": "Llegar a casa sin recordar el camino",
+        "en": "Getting home without remembering the way"
+      },
+      "text": {
+        "es": "Llevas meses empezando la semana ya cansado. El domingo por la tarde te duele la cabeza solo de pensar en el lunes, y hoy te has quedado mirando la pantalla sin verla.",
+        "en": "For months you have started the week already tired. On Sunday afternoon your head aches at the thought of Monday, and today you stared at your screen without seeing it."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Pedir unos días de baja y descansar",
+            "en": "Take sick leave and rest"
+          },
+          "fx": {
+            "money": -30,
+            "health": 5,
+            "happiness": 3,
+            "reputation": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Hablar con tu jefe de la carga de trabajo",
+            "en": "Talk to your boss about the workload"
+          },
+          "fx": {
+            "intelligence": 2,
+            "health": 2,
+            "reputation": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Aguantar y esperar a las vacaciones",
+            "en": "Hold on until the holidays"
+          },
+          "fx": {
+            "money": 30,
+            "health": -4,
+            "happiness": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_psicologo",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "health",
+        "drama"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          22,
+          68
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "Pedir cita con un psicólogo",
+        "en": "Booking a psychologist"
+      },
+      "text": {
+        "es": "Se te acumulan las malas noches y las discusiones contigo mismo en el coche. Una amiga te pasa el número de un psicólogo y te dice que tardan dos semanas.",
+        "en": "Bad nights and arguments with yourself in the car are piling up. A friend gives you a psychologist’s number and says the wait is two weeks."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Llamar y pedir la primera cita",
+            "en": "Call and book the first appointment"
+          },
+          "fx": {
+            "money": -50,
+            "health": 3,
+            "happiness": 4,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Hablar primero con un amigo de confianza",
+            "en": "Talk to a trusted friend first"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 8
+            },
+            "happiness": 2,
+            "health": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Dejarlo pasar un tiempo más",
+            "en": "Leave it a while longer"
+          },
+          "fx": {
+            "happiness": -1,
+            "health": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_dieta_estricta",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "health",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          25,
+          68
+        ],
+        "chance": 0.4
+      },
+      "title": {
+        "es": "Lunes de dieta",
+        "en": "Diet Monday"
+      },
+      "text": {
+        "es": "Has decidido que este lunes empieza la dieta definitiva. A las once de la mañana hay en la oficina una caja de rosquillas que nadie ha abierto aún.",
+        "en": "You have decided this Monday starts the definitive diet. At eleven in the office there is a box of doughnuts nobody has opened yet."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Seguir la dieta un mes entero",
+            "en": "Stick to the diet for a full month"
+          },
+          "fx": {
+            "health": 4,
+            "appearance": 1,
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Probar una dieta más flexible",
+            "en": "Try a more flexible diet"
+          },
+          "fx": {
+            "health": 3,
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Abrir la caja de rosquillas",
+            "en": "Open the doughnut box"
+          },
+          "fx": {
+            "happiness": 3,
+            "health": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_resaca_juvenil",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "health",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 3,
+      "cond": {
+        "age": [
+          18,
+          26
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "El día después",
+        "en": "The morning after"
+      },
+      "text": {
+        "es": "Te despiertas con la boca seca y una camiseta que no es tuya. En el grupo de mensajes hay cuarenta notificaciones y una foto tuya cantando en una barra.",
+        "en": "You wake up with a dry mouth and a T-shirt that is not yours. The group chat has forty notifications and a photo of you singing on a bar."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Desayunar fuerte y volver a casa a pie",
+            "en": "Eat a big breakfast and walk home"
+          },
+          "fx": {
+            "health": 1,
+            "happiness": 1,
+            "money": -10
+          }
+        },
+        {
+          "label": {
+            "es": "Beber agua y salir a andar con calma",
+            "en": "Drink water and go for a slow walk"
+          },
+          "fx": {
+            "health": 2,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Curar la resaca con otra copa",
+            "en": "Cure the hangover with another drink"
+          },
+          "fx": {
+            "addiction": 5,
+            "health": -2,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_alergia_primavera",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "health",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 3,
+      "cond": {
+        "age": [
+          25,
+          68
+        ],
+        "chance": 0.4
+      },
+      "title": {
+        "es": "La primavera te declara la guerra",
+        "en": "Spring declares war on you"
+      },
+      "text": {
+        "es": "En cuanto empiezan a abrirse las flores, tus ojos lloran y estornudas cinco veces seguidas. En el parque todo el mundo parece disfrutar menos que tú.",
+        "en": "As soon as the flowers open, your eyes water and you sneeze five times in a row. In the park everyone seems to be enjoying it less than you."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Comprar antihistamínico",
+            "en": "Buy antihistamines"
+          },
+          "fx": {
+            "money": -15,
+            "health": 2,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Aguantar con pañuelos",
+            "en": "Put up with it and a packet of tissues"
+          },
+          "fx": {
+            "health": -1,
+            "happiness": -1,
+            "money": 5
+          }
+        },
+        {
+          "label": {
+            "es": "Hacerte las pruebas de alergia",
+            "en": "Get allergy testing"
+          },
+          "fx": {
+            "money": -40,
+            "health": 1,
+            "intelligence": 2,
+            "flags": [
+              "p4_alergia"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_gafas_nuevas",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "health",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          30,
+          70
+        ],
+        "chance": 0.4
+      },
+      "title": {
+        "es": "Alarga el brazo",
+        "en": "Arm’s length"
+      },
+      "text": {
+        "es": "Para leer la etiqueta del detergente ya tienes que estirar el brazo y entrecerrar los ojos. En la oficina te han preguntado dos veces si te pasa algo.",
+        "en": "To read the detergent label you now have to stretch your arm and squint. At work two people have asked if you are feeling alright."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Graduarte la vista y elegir montura",
+            "en": "Get your eyes tested and pick frames"
+          },
+          "fx": {
+            "money": -60,
+            "health": 2,
+            "intelligence": 2,
+            "appearance": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Comprar gafas de lectura baratas",
+            "en": "Buy cheap reading glasses"
+          },
+          "fx": {
+            "money": -15,
+            "intelligence": 1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Acercar todo mucho a la cara",
+            "en": "Hold everything very close to your face"
+          },
+          "fx": {
+            "health": -1,
+            "intelligence": -1,
+            "money": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_esguince_futbol",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "health",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          25,
+          58
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "El partido de los jueves",
+        "en": "Thursday football"
+      },
+      "text": {
+        "es": "En el partido entre amigos fuerzas un quiebro que hacías a los veinte y el tobillo hace un ruido que todos oyen desde la otra portería.",
+        "en": "In the friends’ match you try a feint you used to do at twenty and your ankle makes a sound everyone hears from the far goal."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Hielo, reposo y ver el partido desde el banco",
+            "en": "Ice, rest and watch from the bench"
+          },
+          "fx": {
+            "health": 2,
+            "happiness": -1,
+            "money": 10
+          }
+        },
+        {
+          "label": {
+            "es": "Vendarte y seguir jugando",
+            "en": "Tape it up and keep playing"
+          },
+          "fx": {
+            "health": -3,
+            "happiness": 2,
+            "reputation": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Ir a urgencias por si acaso",
+            "en": "Go to A&E just in case"
+          },
+          "fx": {
+            "money": -40,
+            "health": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_apendicitis_susto",
+      "stage": [
+        "youth",
+        "adult"
+      ],
+      "tags": [
+        "health",
+        "drama"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          16,
+          55
+        ],
+        "chance": 0.25
+      },
+      "title": {
+        "es": "Un dolor que no se va",
+        "en": "A pain that will not go"
+      },
+      "text": {
+        "es": "Empezó como una molestia en el estómago y ahora te duele al caminar. No es la cena de ayer y lo sabes: tienes la mano apoyada en el costado derecho.",
+        "en": "It started as a mild stomach ache and now it hurts to walk. It is not yesterday’s dinner and you know it: your hand is pressed against your right side."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Ir a urgencias de inmediato",
+            "en": "Go to A&E straight away"
+          },
+          "fx": {
+            "money": -40,
+            "health": 1,
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Esperar en casa a ver si pasa",
+            "en": "Wait at home to see if it passes"
+          },
+          "fx": {
+            "health": -5,
+            "death_risk": 0.02,
+            "money": 10
+          }
+        },
+        {
+          "label": {
+            "es": "Llamar a tu familia y que te lleven",
+            "en": "Call your family to take you"
+          },
+          "fx": {
+            "rel_kind": {
+              "parent": 5
+            },
+            "health": -1,
+            "money": -20
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_reconocimiento_empresa",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "health",
+        "work",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 3,
+      "cond": {
+        "age": [
+          26,
+          62
+        ],
+        "job_any": true,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "Reconocimiento médico de empresa",
+        "en": "Company medical check"
+      },
+      "text": {
+        "es": "La empresa obliga a una revisión médica anual en una consulta con silla de plástico. El médico te pregunta cuántas horas duermes y tú contestas «lo normal».",
+        "en": "The company requires an annual medical check in a clinic with plastic chairs. The doctor asks how many hours you sleep and you answer “the usual”."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Pedir los resultados y corregir algún hábito",
+            "en": "Ask for the results and fix one habit"
+          },
+          "fx": {
+            "health": 3,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Firmar y volver a la oficina",
+            "en": "Sign and head back to the office"
+          },
+          "fx": {
+            "happiness": 1,
+            "money": 10
+          }
+        },
+        {
+          "label": {
+            "es": "Contarle todo al médico",
+            "en": "Tell the doctor everything"
+          },
+          "fx": {
+            "health": 3,
+            "money": -20,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_donar_sangre",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "health",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          25,
+          68
+        ],
+        "chance": 0.3
+      },
+      "title": {
+        "es": "El autobús de donación",
+        "en": "The blood donation bus"
+      },
+      "text": {
+        "es": "Un autobús blanco aparca en la plaza y una enfermera con chaleco te mira desde la puerta. Dentro hay una camilla, un bocadillo esperando y una camiseta de regalo.",
+        "en": "A white bus parks in the square and a nurse in a vest looks at you from the door. Inside there is a stretcher, a sandwich waiting and a free T-shirt."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Donar con calma y tomarte el bocadillo",
+            "en": "Donate calmly and eat the sandwich"
+          },
+          "fx": {
+            "health": 2,
+            "reputation": 3,
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Donar por el bocadillo y salir corriendo",
+            "en": "Donate for the sandwich and rush off"
+          },
+          "fx": {
+            "health": -1,
+            "happiness": 1,
+            "money": -5
+          }
+        },
+        {
+          "label": {
+            "es": "Pasar de largo",
+            "en": "Walk right past"
+          },
+          "fx": {
+            "intelligence": 1,
+            "happiness": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_susto_amigo",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "health",
+        "drama",
+        "family"
+      ],
+      "rarity": "rare",
+      "once": false,
+      "cooldown": 6,
+      "target": "friend",
+      "cond": {
+        "age": [
+          28,
+          70
+        ],
+        "chance": 0.3
+      },
+      "title": {
+        "es": "{name} se marea en la terraza",
+        "en": "{name} faints on the terrace"
+      },
+      "text": {
+        "es": "{name} se lleva la mano al pecho y se pone blanco en mitad de una terraza llena. El camarero se queda quieto con la bandeja en el aire.",
+        "en": "{name} puts a hand to their chest and turns pale in the middle of a busy terrace. The waiter freezes with the tray in mid-air."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Llamar a emergencias y quedarte con él",
+            "en": "Call emergency services and stay with him"
+          },
+          "fx": {
+            "money": -10,
+            "intelligence": 2,
+            "rel_kind": {
+              "friend": 15
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Llevarlo tú mismo en coche al centro de salud",
+            "en": "Drive him to the health centre yourself"
+          },
+          "fx": {
+            "health": -1,
+            "reputation": 1,
+            "rel_kind": {
+              "friend": 8
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Darle agua y esperar a que se recupere",
+            "en": "Give him water and wait for him to recover"
+          },
+          "fx": {
+            "health": -1,
+            "rel_kind": {
+              "friend": -5
+            },
+            "happiness": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_seguro_medico",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "health",
+        "money"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          28,
+          60
+        ],
+        "money_min": 1000,
+        "chance": 0.35
+      },
+      "title": {
+        "es": "Seguro médico o lista de espera",
+        "en": "Health insurance or waiting list"
+      },
+      "text": {
+        "es": "Te ofrecen un seguro privado con una cuota mensual que cabe en tu sueldo. El centro de salud público está bien, pero para algunas pruebas dan cita en seis meses.",
+        "en": "You are offered private health insurance with a monthly fee that fits your salary. The public health centre is fine, but some tests come with a six-month wait."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Contratar el seguro",
+            "en": "Take out the insurance"
+          },
+          "fx": {
+            "money": -60,
+            "health": 3,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Quedarte con la sanidad pública y ahorrar",
+            "en": "Stick with public health and save"
+          },
+          "fx": {
+            "money": 25,
+            "health": 1,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Contratar una póliza familiar",
+            "en": "Take out a family policy"
+          },
+          "fx": {
+            "money": -40,
+            "health": 2,
+            "rel_kind": {
+              "any": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_fisioterapia",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "health"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          25,
+          68
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "Diez sesiones de fisioterapia",
+        "en": "Ten physio sessions"
+      },
+      "text": {
+        "es": "El fisioterapeuta te manda diez sesiones y una lista de ejercicios para hacer en casa. La primera cita te deja como nuevo y la lista tiene letra pequeña.",
+        "en": "The physiotherapist prescribes ten sessions and a home exercise list. The first appointment makes you feel brand new and the list is in very small print."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Ir a todas las sesiones",
+            "en": "Go to every session"
+          },
+          "fx": {
+            "money": -50,
+            "health": 5
+          }
+        },
+        {
+          "label": {
+            "es": "Ir a la primera y hacer el resto en casa",
+            "en": "Go once and do the rest at home"
+          },
+          "fx": {
+            "money": -15,
+            "health": 2,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Buscar los ejercicios en internet",
+            "en": "Look up exercises online"
+          },
+          "fx": {
+            "health": -1,
+            "intelligence": 1,
+            "money": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_curso_meditacion",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "health",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          25,
+          68
+        ],
+        "chance": 0.3
+      },
+      "title": {
+        "es": "Curso de meditación",
+        "en": "Meditation course"
+      },
+      "text": {
+        "es": "Un cartel en la farmacia anuncia un curso de meditación de seis semanas. La primera clase es en una sala con cojines y una campana que suena más fuerte de lo necesario.",
+        "en": "A poster in the pharmacy advertises a six-week meditation course. The first class is in a room with cushions and a bell that rings louder than necessary."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Hacer el curso entero",
+            "en": "Do the whole course"
+          },
+          "fx": {
+            "money": -30,
+            "health": 2,
+            "happiness": 4
+          }
+        },
+        {
+          "label": {
+            "es": "Probar una sola sesión",
+            "en": "Try a single session"
+          },
+          "fx": {
+            "money": -10,
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Meditar en la parada del autobús",
+            "en": "Meditate at the bus stop"
+          },
+          "fx": {
+            "happiness": 2,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_operacion_rodilla",
+      "stage": [
+        "adult",
+        "retired"
+      ],
+      "tags": [
+        "health",
+        "drama"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          45,
+          72
+        ],
+        "chance": 0.3
+      },
+      "title": {
+        "es": "La rodilla que cruje",
+        "en": "The creaking knee"
+      },
+      "text": {
+        "es": "Subir las escaleras de casa ya es una decisión. El traumatólogo mira la radiografía y dice que hay dos caminos: operar o aprender a vivir con ello.",
+        "en": "Climbing your own stairs is now a decision. The orthopaedic doctor looks at the X-ray and says there are two paths: surgery or learning to live with it."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Operarte y hacer la rehabilitación entera",
+            "en": "Have surgery and do the full rehab"
+          },
+          "fx": {
+            "money": -60,
+            "health": 5,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Convivir con el dolor",
+            "en": "Live with the pain"
+          },
+          "fx": {
+            "health": -2,
+            "happiness": -1,
+            "money": 20
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir una segunda opinión",
+            "en": "Get a second opinion"
+          },
+          "fx": {
+            "money": -30,
+            "intelligence": 2,
+            "health": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_audifono",
+      "stage": [
+        "adult",
+        "retired"
+      ],
+      "tags": [
+        "health",
+        "humor",
+        "oldage"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          62,
+          85
+        ],
+        "chance": 0.4
+      },
+      "title": {
+        "es": "¿Qué dices?",
+        "en": "What was that?"
+      },
+      "text": {
+        "es": "Tu familia lleva tiempo repitiendo las frases dos veces y subiendo el volumen de la tele. Hoy te han regalado una caja con un audífono y una cita en la audioteca.",
+        "en": "Your family has been repeating sentences twice and turning the TV up for a while. Today they gave you a box with a hearing aid and an appointment at the hearing clinic."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Ir a la cita y probarte el audífono",
+            "en": "Go to the appointment and try the hearing aid"
+          },
+          "fx": {
+            "money": -80,
+            "health": 2,
+            "happiness": 2,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Subir el volumen de la tele",
+            "en": "Turn the TV up louder"
+          },
+          "fx": {
+            "health": -1,
+            "happiness": 1,
+            "rel_kind": {
+              "any": -3
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Aprender a leer los labios",
+            "en": "Learn to read lips"
+          },
+          "fx": {
+            "intelligence": 2,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_vista_cansada",
+      "stage": [
+        "adult",
+        "retired"
+      ],
+      "tags": [
+        "health",
+        "oldage"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          50,
+          78
+        ],
+        "chance": 0.4
+      },
+      "title": {
+        "es": "Las letras del periódico",
+        "en": "Newspaper print"
+      },
+      "text": {
+        "es": "Lees el periódico con los brazos estirados y aun así confundes las cifras. El oculista te habla de unas gafas nuevas y tú piensas en el precio.",
+        "en": "You read the paper with your arms stretched out and still mix up the figures. The optician talks about new glasses and you think about the price."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Hacerte la revisión completa",
+            "en": "Get the full eye check"
+          },
+          "fx": {
+            "money": -40,
+            "health": 2,
+            "appearance": 1,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Comprar gotas para la vista cansada",
+            "en": "Buy eye drops for tired eyes"
+          },
+          "fx": {
+            "money": -15,
+            "health": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Ir más despacio y leer menos",
+            "en": "Slow down and read less"
+          },
+          "fx": {
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_chequeo_setenta",
+      "stage": [
+        "retired"
+      ],
+      "tags": [
+        "health",
+        "oldage"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 3,
+      "cond": {
+        "age": [
+          68,
+          88
+        ],
+        "health_min": 65,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "La revisión de cada año",
+        "en": "The yearly check-up"
+      },
+      "text": {
+        "es": "Cada primavera el centro de salud te cita para la revisión. La enfermera te toma la tensión y te pregunta si haces ejercicio; tú contestas que «lo que puedo».",
+        "en": "Every spring the health centre books you in for a check. The nurse takes your blood pressure and asks if you exercise; you say “what I can”."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Hacer todo el chequeo y seguir los consejos",
+            "en": "Do the full check and follow the advice"
+          },
+          "fx": {
+            "money": -30,
+            "health": 6,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Quedarte solo con lo que te duele",
+            "en": "Only get checked where it hurts"
+          },
+          "fx": {
+            "health": 1,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Cancelar porque no tienes nada",
+            "en": "Cancel because nothing is wrong"
+          },
+          "fx": {
+            "money": 15,
+            "health": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_buena_forma",
+      "stage": [
+        "adult",
+        "retired"
+      ],
+      "tags": [
+        "health",
+        "oldage"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 3,
+      "cond": {
+        "age": [
+          55,
+          80
+        ],
+        "health_min": 82,
+        "chance": 0.5
+      },
+      "title": {
+        "es": "Mejor que muchos de treinta",
+        "en": "Better than many thirty-year-olds"
+      },
+      "text": {
+        "es": "El médico te mira la analítica y luego a ti, y dice que estás mejor que muchas personas de treinta años. Te pide que no lo presumas demasiado.",
+        "en": "The doctor looks at your test results, then at you, and says you are in better shape than many thirty-year-olds. He asks you not to boast too much."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Mantener la rutina de ejercicio",
+            "en": "Keep up the exercise routine"
+          },
+          "fx": {
+            "health": 8,
+            "appearance": 1,
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Empezar pesas con un monitor",
+            "en": "Start weights with a trainer"
+          },
+          "fx": {
+            "money": -30,
+            "health": 6,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Celebrarlo con una comilona",
+            "en": "Celebrate with a big meal"
+          },
+          "fx": {
+            "happiness": 2,
+            "health": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_baile_salud",
+      "stage": [
+        "retired"
+      ],
+      "tags": [
+        "health",
+        "oldage",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 3,
+      "cond": {
+        "age": [
+          65,
+          90
+        ],
+        "chance": 0.5
+      },
+      "title": {
+        "es": "Baile de los martes",
+        "en": "Tuesday dancing"
+      },
+      "text": {
+        "es": "En el centro de mayores han montado un grupo de baile los martes por la tarde. La primera vez que vas, una señora te coloca las manos en la postura correcta.",
+        "en": "The senior centre has started a dance group on Tuesday afternoons. The first time you go, a lady puts your hands in the right position."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Apuntarte a las clases",
+            "en": "Sign up for the classes"
+          },
+          "fx": {
+            "money": -10,
+            "health": 5,
+            "happiness": 3,
+            "rel_kind": {
+              "friend": 4
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Ir a mirar y tomar un café",
+            "en": "Go and watch with a coffee"
+          },
+          "fx": {
+            "happiness": 2,
+            "health": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Quedarte en casa",
+            "en": "Stay home"
+          },
+          "fx": {
+            "health": -1,
+            "happiness": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_caminata_diaria",
+      "stage": [
+        "retired"
+      ],
+      "tags": [
+        "health",
+        "oldage"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 3,
+      "cond": {
+        "age": [
+          65,
+          90
+        ],
+        "health_min": 50,
+        "chance": 0.5
+      },
+      "title": {
+        "es": "El paseo de después del café",
+        "en": "The after-coffee walk"
+      },
+      "text": {
+        "es": "Todos los días, después del café, tienes una hora sin nada que hacer. El médico dice que caminar media hora le vendría bien a tus rodillas y a tu cabeza.",
+        "en": "Every day, after coffee, you have an hour with nothing to do. The doctor says a half-hour walk would do your knees and your head some good."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Sumarte al grupo de caminata del barrio",
+            "en": "Join the neighbourhood walking group"
+          },
+          "fx": {
+            "health": 5,
+            "happiness": 2,
+            "rel_kind": {
+              "friend": 3
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Salir solo hasta el pan",
+            "en": "Walk out alone for the bread"
+          },
+          "fx": {
+            "health": 2,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Quedarte en el sofá con la manta",
+            "en": "Stay on the sofa under the blanket"
+          },
+          "fx": {
+            "health": -2,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_amigo_fuma",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "health",
+        "family",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "target": "friend",
+      "cond": {
+        "age": [
+          30,
+          68
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "{name} tose todo el rato",
+        "en": "{name} keeps coughing"
+      },
+      "text": {
+        "es": "{name} lleva un mes tosiendo en cada conversación y dice que es «del aire acondicionado». Tú le has visto el paquete de tabaco encima de la mesa.",
+        "en": "{name} has been coughing through every conversation for a month and blames “the air conditioning”. You have seen the cigarette pack on the table."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Insistir en que pida cita al médico",
+            "en": "Insist on them booking a doctor’s appointment"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 6
+            },
+            "happiness": 1,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Acompañarle tú a la consulta",
+            "en": "Go with them to the appointment"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 12
+            },
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "No meterte en su vida",
+            "en": "Stay out of their business"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": -3
+            },
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_pastillas_espalda",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "health",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 6,
+      "cond": {
+        "age": [
+          28,
+          65
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "La caja de pastillas",
+        "en": "The pill box"
+      },
+      "text": {
+        "es": "Después de varias semanas de dolor, el médico te receta unas pastillas que lo quitan entero. La caja dice «tomar solo cuando sea necesario» y tú decides cuándo es necesario.",
+        "en": "After weeks of pain, the doctor prescribes pills that take it all away. The box says “take only when needed” and you decide when it is needed."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Tomarlas como dice la caja",
+            "en": "Take them as the box says"
+          },
+          "fx": {
+            "health": 1,
+            "addiction": 14,
+            "flags": [
+              "p4_pastillas",
+              "p4_ayuda_buscada"
+            ],
+            "chain": [
+              {
+                "id": "p4_ayuda_adiccion",
+                "chance": 0.6
+              }
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Tomar la mitad y aguantar el dolor",
+            "en": "Take half and put up with the pain"
+          },
+          "fx": {
+            "health": -1,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Tirarlas y buscar otras soluciones",
+            "en": "Throw them out and look for other ways"
+          },
+          "fx": {
+            "health": 1,
+            "money": -20,
+            "intelligence": 1,
+            "flags": [
+              "p4_dolor_cronico"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_ayuda_adiccion",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "health",
+        "drama"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          25,
+          70
+        ],
+        "flags": [
+          "p4_ayuda_buscada"
+        ],
+        "chance": 0.8
+      },
+      "title": {
+        "es": "La primera consulta",
+        "en": "The first appointment"
+      },
+      "text": {
+        "es": "En la consulta te preguntan cuánto tomas y desde cuándo. No te juzgan, pero te dan una hoja con un plan y tu nombre escrito arriba.",
+        "en": "At the appointment they ask how much you take and since when. They do not judge you, but they hand you a sheet with a plan and your name written at the top."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Seguir el programa completo",
+            "en": "Follow the whole programme"
+          },
+          "fx": {
+            "money": -30,
+            "health": 3,
+            "happiness": 2,
+            "ops": [
+              "rehab"
+            ],
+            "flags": [
+              "p4_rehab"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Ir a terapia de grupo",
+            "en": "Join a group therapy session"
+          },
+          "fx": {
+            "money": -20,
+            "addiction": -10,
+            "happiness": 2,
+            "rel_kind": {
+              "friend": 3
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir apoyo a tu familia",
+            "en": "Ask your family for support"
+          },
+          "fx": {
+            "addiction": -6,
+            "rel_kind": {
+              "any": 5
+            },
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_ritual_belleza",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "health",
+        "fame",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 3,
+      "cond": {
+        "age": [
+          20,
+          60
+        ],
+        "appearance_min": 75,
+        "chance": 0.5
+      },
+      "title": {
+        "es": "La rutina de belleza",
+        "en": "The beauty routine"
+      },
+      "text": {
+        "es": "Una amiga te regala una caja con siete tarros pequeños y un orden de uso que ni ella recuerda. En el espejo del baño cabe justo uno medio vacío.",
+        "en": "A friend gives you a box with seven tiny jars and an order of use even she does not remember. The bathroom mirror has room for exactly one half-empty one."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Seguir la rutina completa todas las noches",
+            "en": "Follow the full routine every night"
+          },
+          "fx": {
+            "money": -30,
+            "appearance": 8,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Quedarte solo con lo básico",
+            "en": "Keep only the basics"
+          },
+          "fx": {
+            "money": -10,
+            "appearance": 4,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Dejarlo todo y aceptar tus arrugas",
+            "en": "Drop it all and embrace your wrinkles"
+          },
+          "fx": {
+            "appearance": -1,
+            "happiness": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_ruptura_familiar",
+      "stage": [
+        "youth",
+        "adult"
+      ],
+      "tags": [
+        "family",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "weight": 170,
+      "target": "parent",
+      "cond": {
+        "age": [
+          16,
+          55
+        ],
+        "flags": [
+          "p4_roce_padre"
+        ],
+        "chance": 0.6
+      },
+      "title": {
+        "es": "Meses sin hablar",
+        "en": "Months without speaking"
+      },
+      "text": {
+        "es": "Desde la última discusión no has llamado a {name} y {name} tampoco a ti. Tu móvil tiene su número en la primera pantalla y tú lo saltas cada vez que vas a marcar.",
+        "en": "Since the last row you have not called {name}, and {name} has not called you. Their number is on the first screen of your phone and you skip past it every time you go to dial."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Dejar que pase más tiempo",
+            "en": "Let more time pass"
+          },
+          "fx": {
+            "rel_kind": {
+              "parent": -30
+            },
+            "happiness": -1,
+            "flags": [
+              "p4_roce_padre"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Llamar y quedar para hablar",
+            "en": "Call and arrange to talk"
+          },
+          "fx": {
+            "rel_kind": {
+              "parent": 25
+            },
+            "happiness": 2,
+            "unflags": [
+              "p4_roce_padre"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Mandar un mensaje corto por su cumpleaños",
+            "en": "Send a short birthday message"
+          },
+          "fx": {
+            "rel_kind": {
+              "parent": 8
+            },
+            "happiness": 1
+          }
+        }
+      ]
+    }
+  ]
+}

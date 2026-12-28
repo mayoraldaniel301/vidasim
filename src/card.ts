@@ -30,6 +30,38 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
   ctx.closePath();
 }
 
+function lifeEpitaph(view: View, lang: 'es' | 'en'): string {
+  const country = countryInfo(view.country).name[lang];
+  const job = jobTitle(view);
+  const nw = money(view.net_worth, view.country, lang);
+  const kids = view.summary?.children ?? 0;
+  if (lang === 'en') {
+    const careerPart = job ? `worked as ${job}` : 'lived on their own terms';
+    const kidsPart = kids > 0 ? `, raised ${kids} ${kids === 1 ? 'child' : 'children'}` : '';
+    return `Lived ${view.age} years in ${country}, ${careerPart}${kidsPart}, and left ${nw}.`;
+  }
+  const careerPart = job ? `llegó a ${job}` : 'vivió a su manera';
+  const kidsPart = kids > 0 ? `, tuvo ${kids} ${kids === 1 ? 'hijo' : 'hijos'}` : '';
+  return `Vivió ${view.age} años en ${country}, ${careerPart}${kidsPart} y dejó ${nw}.`;
+}
+
+function wrapText(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
+  const words = text.split(' ');
+  const lines: string[] = [];
+  let line = '';
+  for (const w of words) {
+    const test = line ? `${line} ${w}` : w;
+    if (ctx.measureText(test).width > maxWidth && line) {
+      lines.push(line);
+      line = w;
+    } else {
+      line = test;
+    }
+  }
+  if (line) lines.push(line);
+  return lines.slice(0, 3);
+}
+
 function fitText(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string {
   if (ctx.measureText(text).width <= maxWidth) return text;
   let out = text;
@@ -150,13 +182,27 @@ export function drawShareCard(canvas: HTMLCanvasElement, view: View, ribbonIds: 
   ctx.fillText(t('game.age', { n: '' }).trim(), 0, 88);
   ctx.restore();
 
+  // epitafio / resumen en la cabecera del ticket
+  ctx.fillStyle = p.ink;
+  ctx.font = `500 32px ${body}`;
+  ctx.textBaseline = 'alphabetic';
+  const epitaphLines = wrapText(ctx, lifeEpitaph(view, lang), 860);
+  epitaphLines.forEach((line, idx) => {
+    ctx.fillText(line, 108, 236 + idx * 44);
+  });
+
   // nombre y oficio
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = p.ink;
-  ctx.font = `600 64px ${display}`;
   const fullName = `${view.name} ${view.surname}`.trim();
-  ctx.fillText(fitText(ctx, fullName, 500), 456, 552);
+  let nameSize = 62;
+  ctx.font = `600 ${nameSize}px ${display}`;
+  while (nameSize > 42 && ctx.measureText(fullName).width > 510) {
+    nameSize -= 4;
+    ctx.font = `600 ${nameSize}px ${display}`;
+  }
+  ctx.fillText(fullName, 456, 552);
   ctx.fillStyle = p.muted;
   ctx.font = `500 31px ${body}`;
   const job = jobTitle(view) || t('summary.noJob');
