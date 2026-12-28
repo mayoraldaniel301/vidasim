@@ -13,7 +13,7 @@ export const EVENTS_DIR = join(ROOT, 'content/events');
 /** Objetivo mínimo de eventos de la tanda actual. Se sube al cerrar cada tanda. */
 export const MIN_EVENTS_NOW = 272;
 /** Decisiones mínimas por 70 años que exige la tanda actual. Sube hasta 25 al completar todas las etapas. */
-export const MIN_DECISIONS_NOW = 22;
+export const MIN_DECISIONS_NOW = 25;
 
 export const BEST_ANSWERS: Record<number, number> = { 0: 0, 1: 1, 2: 1, 3: 0, 4: 2 };
 
