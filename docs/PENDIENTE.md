@@ -12,14 +12,14 @@ Los temas se agrupan en 4 paquetes más de ~68 eventos cada uno:
 - [x] Tanda 2: adolescencia y juventud (35 + 34 eventos, `pack2_adolescencia.json`).
 - [x] Tanda 3: trabajo y carrera + dinero y casa (34 + 34 eventos, `pack3_trabajo_dinero.json`).
 - [x] Tanda 4: familia y relaciones + salud (35 + 34 eventos, `pack4_familia_salud.json`).
-- [ ] Tanda 5: ley y riesgo + fama y hobbies (~68 eventos, `pack5_ley_fama.json`). Debe alimentar los logros de fama y apariencia (`superstar`, `famous_25`, `ch_famous_25`, `beauty`, `icon`).
-- [ ] Tanda 6: vejez y muerte (~68 eventos, `pack6_vejez_muerte.json`). Debe alimentar la longevidad (`centenarian`, `ch_centenarian`, `ch_survivor`).
+- [x] Tanda 5: ley y riesgo + fama y hobbies (34 + 34 eventos, `pack5_ley_fama.json`). Alimenta los logros de fama y apariencia (`superstar`, `famous_25`, `ch_famous_25`, `beauty`, `icon`), ya comprobados.
+- [ ] Tanda 6: vejez y muerte (~68 eventos, `pack6_vejez_muerte.json`). Debe alimentar la longevidad (`centenarian`, `ch_centenarian`) y dar decisiones en la jubilación.
 
 Tras cada tanda (hecho en la tanda 1 salvo lo indicado):
 
 - [x] Validar con `node scripts/validate-events.mjs` (el `--all` se deja para el final, cuando haya 400).
 - [x] Test de esquema y de alcanzabilidad (estática en `cargo test` y dinámica en 800 vidas con Vitest).
-- [x] Simulación de 500 vidas en `npm run test:unit`; el resultado se guarda en `docs/CONTENIDO.md`. El objetivo de 25 decisiones por 70 años ya se cumple (56,8 en la tanda 4); `MIN_EVENTS_NOW` es 272 y `MIN_DECISIONS_NOW` es 25.
+- [x] Simulación de 500 vidas en `npm run test:unit`; el resultado se guarda en `docs/CONTENIDO.md`. El objetivo de 25 decisiones por 70 años ya se cumple (56,8 en la tanda 4); `MIN_EVENTS_NOW` es 341 y `MIN_DECISIONS_NOW` es 25.
 - [x] Revisión de los logros que no salen: `docs/LOGROS.md` y `tests/unit/achievements.test.ts` (políticas que gastan, estudian doctorado y ciclos, eligen operaciones y juegan el legado).
 - [ ] Subir `MIN_EVENTS` de `crates/engine/tests/engine.rs` cuando existan 400 eventos.
 

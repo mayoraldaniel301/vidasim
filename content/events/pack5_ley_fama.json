@@ -1,0 +1,4445 @@
+{
+  "schema": 1,
+  "pack": "ley, riesgo, fama y hobbies",
+  "events": [
+    {
+      "id": "p5_multa_aparcamiento",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "law",
+        "money",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 3,
+      "cond": {
+        "age": [
+          25,
+          70
+        ],
+        "chance": 0.5
+      },
+      "title": {
+        "es": "La grúa se ha llevado el coche",
+        "en": "The tow truck has taken your car"
+      },
+      "text": {
+        "es": "Has aparcado «cinco minutos» en doble fila y al volver hay un hueco vacío y un papel amarillo en el suelo. La grúa municipal queda a cuarenta minutos andando.",
+        "en": "You parked “for five minutes” on a double yellow and when you come back there is an empty space and a yellow ticket on the ground. The council pound is forty minutes away on foot."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Ir a pagar la multa y recuperar el coche",
+            "en": "Pay the fine and get the car back"
+          },
+          "fx": {
+            "money": -50,
+            "happiness": -1,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Recurrirla con una foto del cartel tapado por un árbol",
+            "en": "Appeal it with a photo of the sign hidden by a tree"
+          },
+          "fx": {
+            "money": -10,
+            "intelligence": 2,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Ir andando y dejar el coche en el depósito una semana",
+            "en": "Walk and leave the car in the pound for a week"
+          },
+          "fx": {
+            "money": -70,
+            "health": 2,
+            "happiness": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_control_alcoholemia",
+      "stage": [
+        "youth",
+        "adult"
+      ],
+      "tags": [
+        "law",
+        "drama",
+        "health"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          20,
+          60
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "Control en la rotonda",
+        "en": "Roadside check on the roundabout"
+      },
+      "text": {
+        "es": "Al salir de la cena de un amigo, la rotonda está cortada con conos y linternas. Un agente te hace señal de que bajes la ventanilla y sople.",
+        "en": "Leaving a friend’s dinner, the roundabout is blocked with cones and torches. An officer signals you to lower your window and blow."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Soplar y asumir el resultado",
+            "en": "Blow and accept the result"
+          },
+          "fx": {
+            "money": -80,
+            "intelligence": 1,
+            "happiness": -2,
+            "flags": [
+              "p5_control_positivo"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Decir la verdad: solo has bebido agua",
+            "en": "Tell the truth: you only drank water"
+          },
+          "fx": {
+            "happiness": 1,
+            "reputation": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Dar positivo y pedir que te lleven a casa andando",
+            "en": "Test positive and ask to walk home"
+          },
+          "fx": {
+            "money": -50,
+            "health": 2,
+            "happiness": -1,
+            "flags": [
+              "p5_control_positivo"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_pelea_bar",
+      "stage": [
+        "youth",
+        "adult"
+      ],
+      "tags": [
+        "law",
+        "drama"
+      ],
+      "rarity": "rare",
+      "once": false,
+      "cooldown": 6,
+      "cond": {
+        "age": [
+          18,
+          45
+        ],
+        "chance": 0.3
+      },
+      "title": {
+        "es": "La discusión de la barra",
+        "en": "The argument at the bar"
+      },
+      "text": {
+        "es": "Un desconocido empuja a tu amigo al pasar y le dice algo sobre su camiseta. La música está alta, todo el bar mira y el camarero ya tiene el teléfono en la mano.",
+        "en": "A stranger shoves your friend as he walks past and says something about his shirt. The music is loud, the whole bar is watching and the barman already has his phone in his hand."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Separarlos y sacar a tu amigo de allí",
+            "en": "Pull them apart and get your friend out"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 8
+            },
+            "health": -1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Meterte en la pelea",
+            "en": "Join the fight"
+          },
+          "fx": {
+            "health": -4,
+            "jail_years": 1,
+            "happiness": -2,
+            "reputation": -2
+          }
+        },
+        {
+          "label": {
+            "es": "Llamar a la policía y esperar fuera",
+            "en": "Call the police and wait outside"
+          },
+          "fx": {
+            "reputation": 1,
+            "intelligence": 1,
+            "happiness": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_cartera_perdida",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "law",
+        "money"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          25,
+          70
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "La cartera en el banco del parque",
+        "en": "The wallet on the park bench"
+      },
+      "text": {
+        "es": "En el banco del parque hay una cartera abierta con documentos, tarjetas y ochenta en billetes. No hay nadie cerca y el dueño lleva dos horas sin aparecer.",
+        "en": "On the park bench there is an open wallet with ID, cards and eighty in notes. Nobody is nearby and the owner has not shown up for two hours."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Llevarla a la comisaría tal cual",
+            "en": "Hand it in at the police station as it is"
+          },
+          "fx": {
+            "reputation": 2,
+            "happiness": 2,
+            "health": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Coger los billetes y dejar los documentos en el buzón",
+            "en": "Take the notes and post the ID back"
+          },
+          "fx": {
+            "money": 60,
+            "happiness": -2,
+            "reputation": -1,
+            "flags": [
+              "p5_cartera_billetes"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Quedarte vigilando hasta que vuelva",
+            "en": "Wait and watch until the owner returns"
+          },
+          "fx": {
+            "rel_kind": {
+              "any": 3
+            },
+            "happiness": 2,
+            "health": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_robo_en_casa",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "law",
+        "drama",
+        "money"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          26,
+          70
+        ],
+        "chance": 0.25
+      },
+      "title": {
+        "es": "La puerta forzada",
+        "en": "The forced door"
+      },
+      "text": {
+        "es": "Vuelves a casa y la cerradura tiene marcas nuevas. Dentro faltan la televisión, un portátil y el reloj de tu padre. Los cajones están abiertos pero el cristal de la ventana no está roto.",
+        "en": "You come home to find fresh marks on the lock. Inside, the TV, a laptop and your father’s watch are gone. The drawers are open but the window glass is not broken."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Llamar a la policía y al seguro",
+            "en": "Call the police and the insurer"
+          },
+          "fx": {
+            "money": -30,
+            "intelligence": 2,
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Poner tú mismo una alarma y cambiar la cerradura",
+            "en": "Fit an alarm and change the lock yourself"
+          },
+          "fx": {
+            "money": -70,
+            "intelligence": 1,
+            "health": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Preguntarle a los vecinos quién ha visto algo",
+            "en": "Ask the neighbours if anyone saw anything"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 2
+            },
+            "intelligence": 1,
+            "happiness": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_estafa_mensaje",
+      "stage": [
+        "adult",
+        "retired"
+      ],
+      "tags": [
+        "law",
+        "humor",
+        "money"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          30,
+          80
+        ],
+        "chance": 0.4
+      },
+      "title": {
+        "es": "El mensaje que no esperabas",
+        "en": "The unexpected message"
+      },
+      "text": {
+        "es": "Recibes un mensaje de un número desconocido: «Mamá, he perdido el móvil, este es mi número nuevo, ¿me puedes hacer una transferencia?». Tú no tienes hijos o no se llaman así.",
+        "en": "You get a message from an unknown number: “Mum, I lost my phone, this is my new number, can you send me a transfer?” You have no children, or none by that name."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Bloquear y avisar a tu familia",
+            "en": "Block it and warn your family"
+          },
+          "fx": {
+            "intelligence": 2,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Hacerte pasar por su madre y seguirle la broma",
+            "en": "Play along and pretend to be their mother"
+          },
+          "fx": {
+            "happiness": 3,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Hacer la transferencia por si acaso",
+            "en": "Send the transfer just in case"
+          },
+          "fx": {
+            "money": -100,
+            "happiness": -2,
+            "intelligence": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_jurado_popular",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "law",
+        "drama"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          28,
+          65
+        ],
+        "chance": 0.25
+      },
+      "title": {
+        "es": "Citación para un jurado",
+        "en": "Jury summons"
+      },
+      "text": {
+        "es": "Una carta con el escudo del Estado te cita como jurado popular. El juicio dura tres semanas, lo paga la administración y en tu trabajo te miran con cara de pocos amigos.",
+        "en": "A letter with the state crest summons you for jury duty. The trial lasts three weeks, the state pays and at work they look at you with little love."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Formar parte del jurado y escuchar todo",
+            "en": "Serve on the jury and listen to everything"
+          },
+          "fx": {
+            "money": 20,
+            "intelligence": 3,
+            "happiness": 1,
+            "reputation": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Alegar motivos para que te eximan",
+            "en": "Claim reasons to be excused"
+          },
+          "fx": {
+            "money": -20,
+            "reputation": -1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir que te cuenten las horas como permiso",
+            "en": "Ask for the hours to count as leave"
+          },
+          "fx": {
+            "intelligence": 2,
+            "reputation": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_sin_factura",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "law",
+        "money",
+        "work"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          26,
+          62
+        ],
+        "job_any": true,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "El trabajo sin factura",
+        "en": "The cash-in-hand job"
+      },
+      "text": {
+        "es": "Un cliente habitual te ofrece pagarte en efectivo si el trabajo no figura en ninguna parte. Dice que así «los dos ganamos» y que todo el mundo lo hace.",
+        "en": "A regular client offers to pay you in cash if the job does not appear anywhere. They say “we both win” this way and that everyone does it."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Aceptar el dinero en efectivo",
+            "en": "Take the cash"
+          },
+          "fx": {
+            "money": 80,
+            "happiness": 1,
+            "flags": [
+              "p5_efectivo_negro"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Emitir una factura y declararlo",
+            "en": "Issue an invoice and declare it"
+          },
+          "fx": {
+            "money": 30,
+            "reputation": 2,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Aceptar pero apuntarlo en un cuaderno por si acaso",
+            "en": "Accept but note it in a book just in case"
+          },
+          "fx": {
+            "money": 60,
+            "intelligence": 1,
+            "flags": [
+              "p5_efectivo_negro"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_trabajo_sin_contrato",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "law",
+        "work",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          22,
+          55
+        ],
+        "job_none": true,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "Sin contrato y con prisa",
+        "en": "No contract, lots of haste"
+      },
+      "text": {
+        "es": "Un almacén te ofrece empezar mañana, cobrando al día y «con el contrato la semana que viene». Son ocho horas de pie y el encargado no se presenta en la nómina.",
+        "en": "A warehouse offers you a start tomorrow, paid daily, with “the contract next week”. It is eight hours on your feet and the manager is not on the payroll."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Empezar y confiar en que llegue el contrato",
+            "en": "Start and trust the contract will come"
+          },
+          "fx": {
+            "money": 40,
+            "health": -2,
+            "happiness": 1,
+            "flags": [
+              "p5_sin_contrato"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir el contrato por escrito antes de empezar",
+            "en": "Ask for the contract in writing first"
+          },
+          "fx": {
+            "reputation": 2,
+            "intelligence": 2,
+            "money": -10
+          }
+        },
+        {
+          "label": {
+            "es": "Denunciar la oferta en la inspección",
+            "en": "Report the offer to the labour inspectorate"
+          },
+          "fx": {
+            "reputation": 2,
+            "happiness": 1,
+            "intelligence": 1,
+            "money": -15
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_apuestas_deportivas",
+      "stage": [
+        "youth",
+        "adult"
+      ],
+      "tags": [
+        "law",
+        "money",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          18,
+          50
+        ],
+        "chance": 0.4
+      },
+      "title": {
+        "es": "La combinada perfecta",
+        "en": "The perfect accumulator"
+      },
+      "text": {
+        "es": "Un amigo te manda su boleto de apuestas con seis partidos y te dice que esta vez «es fijo». Tú ya le has visto perder el equivalente a una cena en el primer partido.",
+        "en": "A friend sends you their betting slip with six matches and says this time it is “a sure thing”. You have already seen him lose the price of a dinner on the first match."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Poner una cantidad pequeña por acompañarle",
+            "en": "Stake a small amount to keep him company"
+          },
+          "fx": {
+            "money": -20,
+            "rel_kind": {
+              "friend": 3
+            },
+            "happiness": 1,
+            "addiction": 4
+          }
+        },
+        {
+          "label": {
+            "es": "No apostar y verlo con palomitas",
+            "en": "Skip the bet and watch with popcorn"
+          },
+          "fx": {
+            "intelligence": 2,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Duplicar la apuesta para recuperar lo perdido",
+            "en": "Double the stake to win back what you lost"
+          },
+          "fx": {
+            "money": -80,
+            "addiction": 10,
+            "happiness": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_noche_casino",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "law",
+        "money",
+        "absurd"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          25,
+          65
+        ],
+        "money_min": 500,
+        "chance": 0.3
+      },
+      "title": {
+        "es": "La noche del casino",
+        "en": "Casino night"
+      },
+      "text": {
+        "es": "En una despedida de soltero os llevan a una sala con alfombra roja y ruido de fichas. Te dan cincuenta para empezar y el crupier dice que la suerte de los novatos es famosa.",
+        "en": "At a stag do they take you to a room with red carpet and the clink of chips. They give you fifty to start and the dealer says beginners’ luck is famous."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Jugar solo los cincuenta y retirarte",
+            "en": "Play only the fifty and stop"
+          },
+          "fx": {
+            "money": -30,
+            "happiness": 2,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Seguir cuando se acabe el dinero de la casa",
+            "en": "Keep going when the house money runs out"
+          },
+          "fx": {
+            "money": -150,
+            "addiction": 8,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Quedarte mirando y aprender el juego",
+            "en": "Watch and learn the game"
+          },
+          "fx": {
+            "intelligence": 2,
+            "happiness": 1,
+            "money": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_cripto_desaparece",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "law",
+        "humor"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          27,
+          60
+        ],
+        "flags": [
+          "p3_cripto_compra"
+        ],
+        "chance": 0.65
+      },
+      "title": {
+        "es": "La plataforma no contesta",
+        "en": "The platform is not answering"
+      },
+      "text": {
+        "es": "La aplicación donde compraste tu moneda lleva tres días con la pantalla en blanco y el correo de soporte devuelve un error. En el grupo de mensajes hablan de «mantener la calma».",
+        "en": "The app where you bought your coin has shown a blank screen for three days and the support email bounces. In the group chat they are talking about “staying calm”."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Esperar sin vender nada",
+            "en": "Wait without selling anything"
+          },
+          "fx": {
+            "happiness": -2,
+            "intelligence": 1,
+            "flags": [
+              "p5_cripto_espera"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Denunciar en la policía el dinero perdido",
+            "en": "Report the lost money to the police"
+          },
+          "fx": {
+            "money": -20,
+            "reputation": 1,
+            "intelligence": 1,
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Comprar más barato cuando vuelva a abrir",
+            "en": "Buy cheaper when it opens again"
+          },
+          "fx": {
+            "money": -60,
+            "addiction": 5,
+            "happiness": -1,
+            "flags": [
+              "p5_cripto_espera"
+            ]
+          }
+        }
+      ],
+      "weight": 140
+    },
+    {
+      "id": "p5_fuego_cocina",
+      "stage": [
+        "adult",
+        "retired"
+      ],
+      "tags": [
+        "health",
+        "drama",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          25,
+          75
+        ],
+        "chance": 0.3
+      },
+      "title": {
+        "es": "Humo en la cocina",
+        "en": "Smoke in the kitchen"
+      },
+      "text": {
+        "es": "Estás friendo algo y de repente la sartén se enciende con una llama que te llega al codo. La campana del humo empieza a pitir y en la cocina no hay ni un extintor.",
+        "en": "You are frying something and suddenly the pan flames up as high as your elbow. The extractor hood starts beeping and there is not a single extinguisher in the kitchen."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Tapar la sartén y cerrar el fuego",
+            "en": "Cover the pan and turn off the heat"
+          },
+          "fx": {
+            "health": -1,
+            "intelligence": 2,
+            "money": -15
+          }
+        },
+        {
+          "label": {
+            "es": "Echar agua encima",
+            "en": "Throw water on it"
+          },
+          "fx": {
+            "health": -4,
+            "money": -60,
+            "happiness": -2
+          }
+        },
+        {
+          "label": {
+            "es": "Salir al pasillo y llamar a los bomberos",
+            "en": "Walk out and call the fire brigade"
+          },
+          "fx": {
+            "money": -20,
+            "reputation": 1,
+            "happiness": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_accidente_bici",
+      "stage": [
+        "youth",
+        "adult"
+      ],
+      "tags": [
+        "health",
+        "law",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          15,
+          60
+        ],
+        "chance": 0.3
+      },
+      "title": {
+        "es": "La puerta que se abre",
+        "en": "The door that opens"
+      },
+      "text": {
+        "es": "Bajas con la bicicleta por el carril y un coche aparcado abre la puerta del conductor delante de ti. No llevas casco porque «son dos calles».",
+        "en": "You cycle down the bike lane and a parked car opens its driver’s door right in front of you. You are not wearing a helmet because “it is only two streets”."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Frenar a fondo y esquivar",
+            "en": "Brake hard and swerve"
+          },
+          "fx": {
+            "health": -1,
+            "intelligence": 1,
+            "money": -20
+          }
+        },
+        {
+          "label": {
+            "es": "Cerrar los ojos e intentar pasar",
+            "en": "Close your eyes and try to get through"
+          },
+          "fx": {
+            "health": -4,
+            "death_risk": 0.01,
+            "money": -40
+          }
+        },
+        {
+          "label": {
+            "es": "Caerte y pedir los datos y el parte",
+            "en": "Fall, swap details and file the report"
+          },
+          "fx": {
+            "health": -2,
+            "money": -15,
+            "reputation": 1,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_caida_escalera",
+      "stage": [
+        "adult",
+        "retired"
+      ],
+      "tags": [
+        "health",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          30,
+          80
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "El escalón traidor",
+        "en": "The treacherous step"
+      },
+      "text": {
+        "es": "Llevando una cesta de la ropa al cuarto de la lavadora, el pie se te va en el penúltimo escalón. Tienes un segundo para decidir cómo caes.",
+        "en": "Carrying a basket of laundry to the washing machine, your foot slips on the second-to-last step. You have one second to decide how to fall."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Soltar la cesta y agarrarte a la barandilla",
+            "en": "Drop the basket and grab the railing"
+          },
+          "fx": {
+            "health": -1,
+            "intelligence": 1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Caer de culo y reírte",
+            "en": "Land on your backside and laugh"
+          },
+          "fx": {
+            "health": -2,
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Ir a urgencias por si acaso",
+            "en": "Go to A&E just in case"
+          },
+          "fx": {
+            "money": -30,
+            "health": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_mordisco_perro",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "health",
+        "law",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          25,
+          70
+        ],
+        "chance": 0.3
+      },
+      "title": {
+        "es": "El perro del portal",
+        "en": "The dog by the building entrance"
+      },
+      "text": {
+        "es": "Un perro suelto te ladra al entrar al portal y, cuando pasas, te muerde en la pantorrilla. El dueño llega corriendo y dice la frase de siempre: «No hace nada».",
+        "en": "A loose dog barks at you entering the building and, as you walk past, bites your calf. The owner runs over and says the usual: “He does not do anything”."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Ir al centro de salud y pedir la cartilla del perro",
+            "en": "Go to the health centre and ask for the dog’s records"
+          },
+          "fx": {
+            "money": -25,
+            "health": -1,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Hablar con el dueño y que pague el vendaje",
+            "en": "Talk to the owner and have him pay for the dressing"
+          },
+          "fx": {
+            "money": 15,
+            "reputation": 1,
+            "health": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Poner una queja en la comunidad",
+            "en": "File a complaint with the residents’ association"
+          },
+          "fx": {
+            "reputation": -1,
+            "intelligence": 1,
+            "happiness": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_intoxicacion_comida",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "health",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          25,
+          70
+        ],
+        "chance": 0.3
+      },
+      "title": {
+        "es": "El bocadillo de la gasolinera",
+        "en": "The petrol station sandwich"
+      },
+      "text": {
+        "es": "De vuelta de un viaje largo compras un bocadillo en una gasolinera. A las tres horas estás en el baño pensando seriamente en la cadena de frío.",
+        "en": "Driving back from a long trip you buy a sandwich at a petrol station. Three hours later you are in the bathroom seriously considering the cold chain."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Beber suero y aguantar en casa",
+            "en": "Drink rehydration salts and stick it out at home"
+          },
+          "fx": {
+            "health": -2,
+            "money": -10,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Ir a urgencias cuando empiezas a ver doble",
+            "en": "Go to A&E when you start seeing double"
+          },
+          "fx": {
+            "money": -40,
+            "health": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Guardar el ticket y quejarte en la gasolinera",
+            "en": "Keep the receipt and complain at the station"
+          },
+          "fx": {
+            "money": 10,
+            "reputation": 1,
+            "health": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_incendio_vecino",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "drama",
+        "fame",
+        "health"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          22,
+          65
+        ],
+        "chance": 0.25
+      },
+      "title": {
+        "es": "Humo en el tercero",
+        "en": "Smoke on the third floor"
+      },
+      "text": {
+        "es": "A la una de la mañana suena la alarma del edificio y en el rellano huele a plástico quemado. La puerta del tercero está cerrada y dentro se oye toser a un anciano.",
+        "en": "At one in the morning the building alarm goes off and the stairwell smells of burning plastic. The third-floor door is closed and inside an old man is coughing."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Llamar a los bomberos y bajar a todos",
+            "en": "Call the fire brigade and get everyone out"
+          },
+          "fx": {
+            "reputation": 3,
+            "fame": 4,
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Echar la puerta abajo tú solo",
+            "en": "Kick the door down yourself"
+          },
+          "fx": {
+            "health": -3,
+            "death_risk": 0.02,
+            "reputation": 4,
+            "fame": 8,
+            "flags": [
+              "p5_heroe_fuego"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Bajar rápido y esperar en la calle",
+            "en": "Get out fast and wait in the street"
+          },
+          "fx": {
+            "health": 1,
+            "happiness": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_rescate_rio",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "drama",
+        "fame",
+        "health"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          18,
+          55
+        ],
+        "chance": 0.2
+      },
+      "title": {
+        "es": "Gritos en el río",
+        "en": "Shouts in the river"
+      },
+      "text": {
+        "es": "En el paseo junto al río ves a un chico que se ha metido en el agua sin saber nadar. La corriente es más rápida de lo que parece y nadie más se mueve.",
+        "en": "Walking by the river you see a kid who has gone into the water without knowing how to swim. The current is faster than it looks and nobody else moves."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Tirarle una rama larga desde la orilla",
+            "en": "Reach out a long branch from the bank"
+          },
+          "fx": {
+            "intelligence": 2,
+            "reputation": 3,
+            "happiness": 3
+          }
+        },
+        {
+          "label": {
+            "es": "Lanzarte al agua a por él",
+            "en": "Jump in after him"
+          },
+          "fx": {
+            "health": -3,
+            "death_risk": 0.03,
+            "reputation": 5,
+            "fame": 10,
+            "flags": [
+              "p5_heroe_rio"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Llamar a emergencias y señalar al chico",
+            "en": "Call emergency services and point at the kid"
+          },
+          "fx": {
+            "intelligence": 1,
+            "reputation": 1,
+            "happiness": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_contrato_letra_pequena",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "law",
+        "money"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          25,
+          65
+        ],
+        "chance": 0.4
+      },
+      "title": {
+        "es": "El contrato de doce páginas",
+        "en": "The twelve-page contract"
+      },
+      "text": {
+        "es": "Un comercial te pasa un contrato de doce páginas con una cláusula de permanencia en la página nueve. Sonríe y te ofrece un bolígrafo con la otra mano.",
+        "en": "A salesperson hands you a twelve-page contract with a lock-in clause on page nine. They smile and hold out a pen with the other hand."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Leerlo entero antes de firmar",
+            "en": "Read the whole thing before signing"
+          },
+          "fx": {
+            "intelligence": 3,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Firmar y pedir una copia para casa",
+            "en": "Sign and ask for a copy to take home"
+          },
+          "fx": {
+            "money": -30,
+            "happiness": 1,
+            "flags": [
+              "p5_contrato_dudoso"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir que te lo expliquen por escrito",
+            "en": "Ask for the terms in writing"
+          },
+          "fx": {
+            "intelligence": 2,
+            "reputation": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_itv_caducada",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "law",
+        "humor",
+        "money"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 3,
+      "cond": {
+        "age": [
+          26,
+          70
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "La pegatina caducada",
+        "en": "The expired sticker"
+      },
+      "text": {
+        "es": "La ITV caducó el mes pasado y tú te acordaste ayer, en el semáforo, al ver el adhesivo del parabrisas. La estación de la carretera abre los sábados hasta las dos.",
+        "en": "The roadworthiness test expired last month and you remembered yesterday, at the traffic lights, looking at the windscreen sticker. The station on the road is open Saturdays until two."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Pedir cita y pasar la revisión",
+            "en": "Book the test and get it done"
+          },
+          "fx": {
+            "money": -40,
+            "intelligence": 1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Ir sin cita y esperar dos horas",
+            "en": "Turn up without an appointment and wait two hours"
+          },
+          "fx": {
+            "money": -40,
+            "health": -1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Dejarlo para el mes que viene",
+            "en": "Leave it for next month"
+          },
+          "fx": {
+            "happiness": 1,
+            "flags": [
+              "p5_itv_caducada"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_cacheo_policial",
+      "stage": [
+        "youth",
+        "adult"
+      ],
+      "tags": [
+        "law",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          16,
+          40
+        ],
+        "chance": 0.3
+      },
+      "title": {
+        "es": "Alto en la esquina",
+        "en": "Stopped on the corner"
+      },
+      "text": {
+        "es": "Volviendo a casa de noche, dos agentes te piden la documentación y te dicen que te apartes hacia la pared. No te han explicado por qué y tienes prisa.",
+        "en": "Walking home at night, two officers ask for your ID and tell you to step against the wall. They have not said why and you are in a hurry."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Colaborar y responder con calma",
+            "en": "Cooperate and answer calmly"
+          },
+          "fx": {
+            "intelligence": 1,
+            "happiness": -1,
+            "health": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Preguntar la razón y pedir sus números",
+            "en": "Ask for the reason and their badge numbers"
+          },
+          "fx": {
+            "reputation": 1,
+            "intelligence": 2,
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Discutir y marcharte",
+            "en": "Argue and walk off"
+          },
+          "fx": {
+            "jail_years": 1,
+            "happiness": -3,
+            "reputation": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_sandwich_sin_pagar",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "law",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          15,
+          24
+        ],
+        "chance": 0.3
+      },
+      "title": {
+        "es": "El sándwich del recreo",
+        "en": "The lunch break sandwich"
+      },
+      "text": {
+        "es": "Con la paga ya gastada y hambre a las once, pasas por la tienda del barrio. El dueño está en el almacén y nadie mira la estantería de los sándwiches.",
+        "en": "With your pocket money spent and hungry at eleven, you pass the corner shop. The owner is in the storeroom and nobody is watching the sandwich shelf."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Cogerlo y salir sin pagar",
+            "en": "Take it and walk out without paying"
+          },
+          "fx": {
+            "health": 1,
+            "happiness": -1,
+            "jail_years": 1,
+            "reputation": -2
+          }
+        },
+        {
+          "label": {
+            "es": "Dejarlo y beber agua de la fuente",
+            "en": "Put it back and drink from the fountain"
+          },
+          "fx": {
+            "happiness": -1,
+            "intelligence": 1,
+            "health": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Decirle al dueño que te apunte el sándwich",
+            "en": "Ask the owner to put it on the tab"
+          },
+          "fx": {
+            "money": -15,
+            "reputation": 1,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_chiringuito_financiero",
+      "stage": [
+        "adult",
+        "retired"
+      ],
+      "tags": [
+        "money",
+        "law",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          35,
+          78
+        ],
+        "money_min": 800,
+        "chance": 0.35
+      },
+      "title": {
+        "es": "El club de inversores del hotel",
+        "en": "The hotel investors’ club"
+      },
+      "text": {
+        "es": "En una charla con café y galletas te ofrecen un negocio «sin riesgo» de placas solares con un diez por ciento garantizado. El ponente tiene una corbata muy cara.",
+        "en": "At a talk with coffee and biscuits they offer you a “risk-free” solar panel scheme with a guaranteed ten per cent. The speaker wears a very expensive tie."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Poner una cantidad pequeña para probar",
+            "en": "Put in a small amount to test it"
+          },
+          "fx": {
+            "money": -100,
+            "flags": [
+              "p5_inversion_riesgo"
+            ],
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir los papeles y consultarlo con alguien",
+            "en": "Ask for the papers and check with someone"
+          },
+          "fx": {
+            "intelligence": 3,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Invertir todos los ahorros",
+            "en": "Invest all your savings"
+          },
+          "fx": {
+            "money": -250,
+            "happiness": -2,
+            "flags": [
+              "p5_inversion_riesgo"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_vuelo_cancelado",
+      "stage": [
+        "adult",
+        "retired"
+      ],
+      "tags": [
+        "law",
+        "humor",
+        "money"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          25,
+          75
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "Vuelo cancelado a las seis",
+        "en": "Six a.m. flight cancelled"
+      },
+      "text": {
+        "es": "En la pantalla del aeropuerto aparece «CANCELADO» en rojo junto a tu vuelo y hay una cola de cincuenta personas en el mostrador. El café cuesta el doble que ayer.",
+        "en": "The airport screen shows “CANCELLED” in red next to your flight and fifty people are queuing at the desk. Coffee costs twice what it did yesterday."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Pedir por escrito la compensación y buscar otro vuelo",
+            "en": "Ask for compensation in writing and find another flight"
+          },
+          "fx": {
+            "money": 30,
+            "intelligence": 2,
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Aceptar el hotel que ofrecen",
+            "en": "Accept the hotel they offer"
+          },
+          "fx": {
+            "money": -20,
+            "happiness": 1,
+            "health": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Discutir a gritos en el mostrador",
+            "en": "Shout at the desk"
+          },
+          "fx": {
+            "reputation": -2,
+            "money": 10,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_demanda_por_comentario",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "law",
+        "fame",
+        "drama"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          25,
+          65
+        ],
+        "chance": 0.25
+      },
+      "title": {
+        "es": "El comentario en la red social",
+        "en": "The social media comment"
+      },
+      "text": {
+        "es": "Un restaurante te responde en público que te va a denunciar por una reseña en la que hablabas de la ensalada «y de algo más». Te llega un correo de un abogado con membrete azul.",
+        "en": "A restaurant replies in public that it will sue you over a review where you mentioned the salad “and something else”. An email arrives from a lawyer with a blue letterhead."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Pedir perdón y borrar la reseña",
+            "en": "Apologise and delete the review"
+          },
+          "fx": {
+            "reputation": -1,
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Contestar con pruebas y asesorarte",
+            "en": "Reply with evidence and get advice"
+          },
+          "fx": {
+            "money": -40,
+            "reputation": 3,
+            "fame": 4,
+            "intelligence": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Seguir escribiendo reseñas de todos los bares",
+            "en": "Keep reviewing every restaurant in town"
+          },
+          "fx": {
+            "reputation": -2,
+            "fame": 8,
+            "happiness": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_perdida_dni",
+      "stage": [
+        "adult",
+        "retired"
+      ],
+      "tags": [
+        "law",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          25,
+          80
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "El DNI no está",
+        "en": "The ID card is not there"
+      },
+      "text": {
+        "es": "A la puerta de la comisaría, al ir a renovar el documento, descubres que no llevas la cartera. Tampoco la llevas en el bolsillo del abrigo ni en la guantera del coche.",
+        "en": "At the police station door, about to renew your ID, you discover your wallet is not on you. Nor is it in your coat pocket or the car’s glove compartment."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Denunciar la pérdida y pedir cita nueva",
+            "en": "Report the loss and book a new appointment"
+          },
+          "fx": {
+            "money": -20,
+            "happiness": -1,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Volver a casa y buscarlo con calma",
+            "en": "Go home and search calmly"
+          },
+          "fx": {
+            "happiness": 1,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Llamar a todos los sitios donde has estado",
+            "en": "Call everywhere you have been"
+          },
+          "fx": {
+            "money": -5,
+            "rel_kind": {
+              "any": 2
+            },
+            "health": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_testigo_testamento",
+      "stage": [
+        "adult",
+        "retired"
+      ],
+      "tags": [
+        "law",
+        "family",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          30,
+          75
+        ],
+        "chance": 0.3
+      },
+      "title": {
+        "es": "Firmar como testigo",
+        "en": "Signing as a witness"
+      },
+      "text": {
+        "es": "Un vecino te pide que firmes como testigo en su testamento. Te lo explica delante de su hijo mayor, que mira el papel sin decir nada y aprieta los dientes.",
+        "en": "A neighbour asks you to witness his will. He explains it in front of his eldest son, who looks at the paper without a word and clenches his jaw."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Firmar con calma y guardar silencio",
+            "en": "Sign calmly and keep quiet"
+          },
+          "fx": {
+            "reputation": 1,
+            "intelligence": 1,
+            "rel_kind": {
+              "any": 2
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Decir que mejor no seas testigo",
+            "en": "Say you would rather not be a witness"
+          },
+          "fx": {
+            "happiness": 1,
+            "intelligence": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Firmar y preguntar quién recibe la casa",
+            "en": "Sign and ask who gets the house"
+          },
+          "fx": {
+            "rel_kind": {
+              "any": -3
+            },
+            "happiness": 1,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_multa_basura",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "law",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          25,
+          70
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "La basura fuera de hora",
+        "en": "Rubbish outside the hours"
+      },
+      "text": {
+        "es": "Has dejado la bolsa de basura junto al contenedor porque estaba lleno. Al día siguiente hay una pegatina con multa en tu portal y tu nombre en la lista.",
+        "en": "You left the rubbish bag next to the container because it was full. The next day there is a fine sticker in your hallway and your name on a list."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Pagar la multa y no repetirlo",
+            "en": "Pay the fine and not do it again"
+          },
+          "fx": {
+            "money": -30,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Hablar con los vecinos para comprar otro contenedor",
+            "en": "Talk to the neighbours to buy another container"
+          },
+          "fx": {
+            "money": -15,
+            "rel_kind": {
+              "friend": 3
+            },
+            "reputation": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Recurrirla alegando que el contenedor estaba lleno",
+            "en": "Appeal saying the container was full"
+          },
+          "fx": {
+            "intelligence": 2,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_encargo_frontera",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "law",
+        "absurd",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          25,
+          65
+        ],
+        "chance": 0.3
+      },
+      "title": {
+        "es": "El encargo del amigo",
+        "en": "The friend’s favour"
+      },
+      "text": {
+        "es": "Un amigo te pide que le traigas «unas cajas de tabaco y unos quesos» al volver del viaje. Te lo pide con tanta naturalidad que pareces exagerado si dices que no.",
+        "en": "A friend asks you to bring him back “a few cartons of cigarettes and some cheeses” from your trip. He asks so casually that refusing makes you look paranoid."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Traer una caja dentro del límite legal",
+            "en": "Bring one carton within the legal limit"
+          },
+          "fx": {
+            "money": -20,
+            "rel_kind": {
+              "friend": 3
+            },
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Traer las cinco cajas escondidas en la maleta",
+            "en": "Bring five cartons hidden in your suitcase"
+          },
+          "fx": {
+            "money": 40,
+            "jail_years": 1,
+            "rel_kind": {
+              "friend": 5
+            },
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Decir que no y que las compre en la frontera",
+            "en": "Say no and tell him to buy them at the border"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": -3
+            },
+            "intelligence": 2,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_robo_bici",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "law",
+        "money",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          25,
+          70
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "Ya no está la bici",
+        "en": "The bike is gone"
+      },
+      "text": {
+        "es": "Sales de la biblioteca y del aparcamiento solo queda tu candado abierto, tirado en el suelo como una joya sin dueño. La bici tenía diez años y un faro roto.",
+        "en": "You come out of the library and only your open padlock remains in the rack, lying on the ground like an ownerless jewel. The bike was ten years old with a broken light."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Denunciar y comprar una de segunda mano",
+            "en": "Report it and buy a second-hand one"
+          },
+          "fx": {
+            "money": -60,
+            "intelligence": 1,
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Poner un cartel por el barrio y buscar en las webs",
+            "en": "Put up notices and look on second-hand sites"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 2
+            },
+            "intelligence": 1,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_seguro_fraude",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "law",
+        "money",
+        "drama"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          26,
+          68
+        ],
+        "chance": 0.25
+      },
+      "title": {
+        "es": "La gotera del seguro",
+        "en": "The insurance leak"
+      },
+      "text": {
+        "es": "El perito del seguro mira la mancha del techo y luego te mira a ti. Te sugiere que la factura del fontanero «se puede ampliar» y que nadie va a notar la diferencia.",
+        "en": "The insurance assessor looks at the ceiling stain, then at you. He suggests the plumber’s invoice “can be padded” and that nobody will notice the difference."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Aceptar la factura ampliada",
+            "en": "Accept the padded invoice"
+          },
+          "fx": {
+            "money": 60,
+            "happiness": -1,
+            "flags": [
+              "p5_seguro_trucado"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir la cantidad que corresponde",
+            "en": "Ask for the amount you are owed"
+          },
+          "fx": {
+            "money": 20,
+            "reputation": 2,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Informar a la aseguradora",
+            "en": "Report him to the insurer"
+          },
+          "fx": {
+            "reputation": 3,
+            "happiness": 1,
+            "health": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_denuncia_anonima",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "law",
+        "work",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          25,
+          62
+        ],
+        "job_any": true,
+        "chance": 0.3
+      },
+      "title": {
+        "es": "La carta para la inspección",
+        "en": "The letter to the inspectorate"
+      },
+      "text": {
+        "es": "En tu empresa no se paga la prevención y hay dos extintores caducados desde hace años. Un compañero ha escrito una carta y pide firmas para enviarla a la inspección.",
+        "en": "Your company skips safety and two extinguishers have been out of date for years. A colleague has written a letter and is asking for signatures to send it to the inspectorate."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Firmar la carta junto a tus compañeros",
+            "en": "Sign alongside your colleagues"
+          },
+          "fx": {
+            "reputation": 2,
+            "rel_kind": {
+              "friend": 5
+            },
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Firmarla y ofrecerte a enviarla tú",
+            "en": "Sign and offer to send it yourself"
+          },
+          "fx": {
+            "reputation": 3,
+            "money": 20,
+            "happiness": -1,
+            "flags": [
+              "p5_denuncia"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "No firmar y recordar que hay hipoteca",
+            "en": "Do not sign and remember there is a mortgage"
+          },
+          "fx": {
+            "money": 15,
+            "happiness": -1,
+            "rel_kind": {
+              "friend": -2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_soborno_menu",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "law",
+        "drama",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          25,
+          65
+        ],
+        "chance": 0.3
+      },
+      "title": {
+        "es": "La «colaboración» por la multa",
+        "en": "The “contribution” for the fine"
+      },
+      "text": {
+        "es": "Un guardia te para por un intermitente fundido y, después de mirar tu documentación, dice que «hay maneras de arreglarlo sin papeleo». Tiene la libreta abierta y el bolígrafo quieto.",
+        "en": "An officer stops you for a broken indicator and, after checking your documents, says there are “ways to sort it without paperwork”. His notebook is open and his pen is still."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Darle el dinero que insinúa",
+            "en": "Hand over the money he is hinting at"
+          },
+          "fx": {
+            "money": -40,
+            "happiness": -2,
+            "flags": [
+              "p5_soborno"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir la denuncia y la hoja de reclamaciones",
+            "en": "Ask for the fine and the complaint form"
+          },
+          "fx": {
+            "money": -60,
+            "reputation": 2,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Decir que se le ha caído algo al suelo y marcharte",
+            "en": "Tell him he dropped something and walk off"
+          },
+          "fx": {
+            "happiness": 2,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_video_viral",
+      "stage": [
+        "youth",
+        "adult"
+      ],
+      "tags": [
+        "fame",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 3,
+      "weight": 170,
+      "cond": {
+        "age": [
+          16,
+          62
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "El vídeo que se escapa",
+        "en": "The video that gets out"
+      },
+      "text": {
+        "es": "Grabas sin querer un vídeo gracioso en una comida familiar: tu tío, una silla y un flan. Tu prima lo sube antes de que te dé tiempo a decir nada.",
+        "en": "You accidentally film a funny video at a family lunch: your uncle, a chair and a flan. Your cousin posts it before you can say a word."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Dejarlo publicado y compartirlo tú también",
+            "en": "Leave it up and share it too"
+          },
+          "fx": {
+            "fame": 15,
+            "happiness": 2,
+            "reputation": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir que lo borre",
+            "en": "Ask her to delete it"
+          },
+          "fx": {
+            "fame": -1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Grabar una segunda parte con más flanes",
+            "en": "Film a sequel with more flans"
+          },
+          "fx": {
+            "fame": 22,
+            "happiness": 3,
+            "money": -20
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_talento_television",
+      "stage": [
+        "youth",
+        "adult"
+      ],
+      "tags": [
+        "fame",
+        "humor",
+        "drama"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "weight": 150,
+      "cond": {
+        "age": [
+          16,
+          55
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "Casting del concurso de talentos",
+        "en": "Talent show audition"
+      },
+      "text": {
+        "es": "Un programa de la tele busca gente con «algo especial» y tú, entre risas, mandas un vídeo cantando en la ducha. Te llaman para el casting de la semana que viene.",
+        "en": "A TV show is looking for people with “something special” and, laughing, you send a video of yourself singing in the shower. They call you for next week’s audition."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Ir al casting y darlo todo",
+            "en": "Go to the audition and give it everything"
+          },
+          "fx": {
+            "fame": 24,
+            "appearance": 3,
+            "happiness": 3,
+            "reputation": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Ir, aparecer tres segundos y hacer el ridículo",
+            "en": "Go, appear for three seconds and clown around"
+          },
+          "fx": {
+            "fame": 14,
+            "happiness": 4,
+            "reputation": -1
+          }
+        },
+        {
+          "label": {
+            "es": "No ir y borrar el vídeo",
+            "en": "Do not go and delete the video"
+          },
+          "fx": {
+            "happiness": -1,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_radio_local",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "fame",
+        "work"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "weight": 150,
+      "cond": {
+        "age": [
+          22,
+          65
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "La radio del barrio",
+        "en": "Community radio"
+      },
+      "text": {
+        "es": "La emisora local busca a alguien que hable con gracia de su oficio durante diez minutos. Un amigo dio tu nombre y el técnico ya está montando el micrófono.",
+        "en": "The local station needs someone to talk amusingly about their trade for ten minutes. A friend gave your name and the sound engineer is already setting up the microphone."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Hablar de tu trabajo con humor",
+            "en": "Talk about your job with humour"
+          },
+          "fx": {
+            "fame": 11,
+            "happiness": 2,
+            "reputation": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Leer un texto preparado palabra por palabra",
+            "en": "Read a script word for word"
+          },
+          "fx": {
+            "fame": 5,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Ceder el turno a tu amigo",
+            "en": "Give your slot to your friend"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 5
+            },
+            "fame": 2,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_colaboracion_influencer",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "fame",
+        "money",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "weight": 150,
+      "cond": {
+        "age": [
+          18,
+          65
+        ],
+        "fame_min": 30,
+        "chance": 0.5
+      },
+      "title": {
+        "es": "Te llaman para un directo",
+        "en": "Invited to a livestream"
+      },
+      "text": {
+        "es": "Una creadora con muchos seguidores te propone salir en su directo para hacer una actividad contigo. Te avisa de que la mitad del comentario público es cariño y la otra mitad no.",
+        "en": "A creator with lots of followers asks you to join her livestream to do an activity together. She warns you that half the comments are affection and the other half is not."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Aceptar y pasarlo bien delante de la cámara",
+            "en": "Accept and have fun on camera"
+          },
+          "fx": {
+            "fame": 16,
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Aceptar para vender tu producto",
+            "en": "Accept to sell your product"
+          },
+          "fx": {
+            "fame": 11,
+            "money": 70,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Aceptar y responder a todos los comentarios",
+            "en": "Accept and answer every comment"
+          },
+          "fx": {
+            "fame": 13,
+            "health": -1,
+            "happiness": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_portada_revista",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "fame",
+        "money"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "weight": 140,
+      "cond": {
+        "age": [
+          20,
+          60
+        ],
+        "fame_min": 45,
+        "chance": 0.5
+      },
+      "title": {
+        "es": "Una revista te quiere en portada",
+        "en": "A magazine wants you on its cover"
+      },
+      "text": {
+        "es": "Una revista de tirada media quiere hacerte un reportaje y ponerte en la portada con una frase grande. La sesión de fotos es en un estudio con focos que dan calor.",
+        "en": "A mid-circulation magazine wants to do a feature on you and put you on the cover with a big headline. The photo shoot is in a studio with lights that give off heat."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Hacer la portada y contar tu historia",
+            "en": "Do the cover and tell your story"
+          },
+          "fx": {
+            "fame": 15,
+            "appearance": 4,
+            "money": 60,
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir que te cuiden la foto en la edición",
+            "en": "Ask for a retouch on the cover photo"
+          },
+          "fx": {
+            "fame": 10,
+            "appearance": 6,
+            "money": 30
+          }
+        },
+        {
+          "label": {
+            "es": "Rechazarlo porque no te gusta el titular",
+            "en": "Refuse because you dislike the headline"
+          },
+          "fx": {
+            "intelligence": 1,
+            "happiness": 1,
+            "fame": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_escandalo_viral",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "fame",
+        "drama",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "weight": 120,
+      "cond": {
+        "age": [
+          20,
+          65
+        ],
+        "fame_min": 40,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "Un vídeo antiguo tuyo",
+        "en": "An old video of you"
+      },
+      "text": {
+        "es": "Alguien rescata un vídeo de hace diez años en el que haces un comentario que ahora suena fatal. En la red social el asunto está entre los más comentados de la mañana.",
+        "en": "Someone digs up a ten-year-old video where you make a comment that sounds terrible today. On social media it is one of the most discussed topics of the morning."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Disculparte en público y explicar el contexto",
+            "en": "Apologise publicly and explain the context"
+          },
+          "fx": {
+            "fame": 9,
+            "reputation": 2,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Contestar con ironía",
+            "en": "Reply with irony"
+          },
+          "fx": {
+            "fame": 15,
+            "reputation": -3,
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Desconectar de todo una semana",
+            "en": "Disconnect from everything for a week"
+          },
+          "fx": {
+            "fame": -4,
+            "health": 2,
+            "happiness": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_firma_autografos",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "fame",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "weight": 130,
+      "cond": {
+        "age": [
+          22,
+          68
+        ],
+        "fame_min": 55,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "Te reconocen en el supermercado",
+        "en": "Recognised in the supermarket"
+      },
+      "text": {
+        "es": "En la caja del supermercado la chica repone bolsas te mira, abre la boca, la cierra y luego te pide una foto. Detrás hay tres personas más con el móvil en alto.",
+        "en": "At the supermarket checkout the bagger looks at you, open-mouthed, then asks for a photo. Behind her are three more people with phones raised."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Hacerte fotos con todo el que lo pida",
+            "en": "Pose for photos with everyone who asks"
+          },
+          "fx": {
+            "fame": 9,
+            "happiness": 2,
+            "health": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Firmar autógrafos en las bolsas",
+            "en": "Sign the shopping bags"
+          },
+          "fx": {
+            "fame": 12,
+            "happiness": 3,
+            "money": -10
+          }
+        },
+        {
+          "label": {
+            "es": "Decir que no y pagar rápido",
+            "en": "Say no and pay quickly"
+          },
+          "fx": {
+            "fame": 1,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_llamada_television",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "fame",
+        "money"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "weight": 150,
+      "cond": {
+        "age": [
+          22,
+          68
+        ],
+        "fame_min": 65,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "Programa de máxima audiencia",
+        "en": "Prime-time show"
+      },
+      "text": {
+        "es": "Un programa de máxima audiencia te invita a una entrevista de quince minutos en horario de máxima audiencia. Te avisan de que hay preguntas que «pueden incomodar».",
+        "en": "A prime-time show invites you for a fifteen-minute interview. They warn you that some questions “may be uncomfortable”."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Ir y responder con sinceridad",
+            "en": "Go and answer honestly"
+          },
+          "fx": {
+            "fame": 14,
+            "money": 80,
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Ir y contar tu vida con mucho drama",
+            "en": "Go and tell your life story, full of drama"
+          },
+          "fx": {
+            "fame": 18,
+            "money": 100,
+            "reputation": -2
+          }
+        },
+        {
+          "label": {
+            "es": "Ir y no contestar a lo incómodo",
+            "en": "Go and dodge the awkward questions"
+          },
+          "fx": {
+            "fame": 8,
+            "money": 60,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_anuncio_marca",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "fame",
+        "money",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "weight": 130,
+      "cond": {
+        "age": [
+          20,
+          62
+        ],
+        "fame_min": 45,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "Un anuncio de pasta de dientes",
+        "en": "A toothpaste ad"
+      },
+      "text": {
+        "es": "Una marca de pasta de dientes te ofrece salir en su anuncio sonriendo en una cocina muy blanca. El contrato prohíbe que se te vea comprando otra marca.",
+        "en": "A toothpaste brand offers you a spot smiling in a very white kitchen. The contract forbids you from being seen buying another brand."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Firmar el contrato del anuncio",
+            "en": "Sign the ad contract"
+          },
+          "fx": {
+            "money": 110,
+            "fame": 9,
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Negociar más dinero por exclusividad",
+            "en": "Negotiate more money for the exclusivity"
+          },
+          "fx": {
+            "money": 160,
+            "fame": 6,
+            "intelligence": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Rechazarlo porque no sonríes tanto",
+            "en": "Turn it down because you do not smile that much"
+          },
+          "fx": {
+            "happiness": 1,
+            "fame": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_hater_comentario",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "fame",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "weight": 110,
+      "cond": {
+        "age": [
+          20,
+          68
+        ],
+        "fame_min": 25,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "El comentario de siempre",
+        "en": "The usual comment"
+      },
+      "text": {
+        "es": "Bajo una foto tuya aparece un comentario que dice «ni tan especial para tanto lío». Tiene doscientos me gusta y una respuesta de tu tía defendiéndote.",
+        "en": "Under a photo of you a comment reads “not that special for so much fuss”. It has two hundred likes and one reply from your aunt defending you."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Reírte y darle me gusta al comentario",
+            "en": "Laugh and like the comment"
+          },
+          "fx": {
+            "fame": 4,
+            "happiness": 2,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Contestar con otra ironía",
+            "en": "Reply with another ironic line"
+          },
+          "fx": {
+            "fame": 6,
+            "happiness": 1,
+            "reputation": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Darle vueltas toda la noche",
+            "en": "Brood over it all night"
+          },
+          "fx": {
+            "happiness": -2,
+            "health": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_festival_juvenil",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "fame",
+        "love",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 2,
+      "weight": 170,
+      "cond": {
+        "age": [
+          15,
+          24
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "Telonero en el festival",
+        "en": "Warm-up act at the festival"
+      },
+      "text": {
+        "es": "El grupo de tu amigo toca el viernes en un festival y se pone enfermo el cantante. Te sabes todas las canciones y queda una hora para abrir el escenario.",
+        "en": "Your friend’s band plays on Friday at a festival and the singer falls ill. You know every song and the opening slot is in an hour."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Subir al escenario a cantar",
+            "en": "Get up on stage and sing"
+          },
+          "fx": {
+            "fame": 20,
+            "appearance": 2,
+            "happiness": 3,
+            "rel_kind": {
+              "friend": 5
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Grabar un vídeo desde primera fila",
+            "en": "Film from the front row instead"
+          },
+          "fx": {
+            "fame": 8,
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Ayudar en los cables y el sonido",
+            "en": "Help with the cables and sound"
+          },
+          "fx": {
+            "fame": 4,
+            "intelligence": 2,
+            "rel_kind": {
+              "friend": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_baile_viral",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "fame",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 2,
+      "weight": 150,
+      "cond": {
+        "age": [
+          14,
+          24
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "El baile de moda",
+        "en": "The trendy dance"
+      },
+      "text": {
+        "es": "En el recreo todo el mundo graba la misma coreografía para la red social. Tu amigo ya ha montado el móvil sobre una mochila y te hace señas desde el centro del patio.",
+        "en": "At break everyone is filming the same dance for social media. Your friend has already propped his phone on a backpack and waves at you from the middle of the yard."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Ponerte en el centro y bailar",
+            "en": "Get in the middle and dance"
+          },
+          "fx": {
+            "fame": 13,
+            "appearance": 3,
+            "happiness": 3
+          }
+        },
+        {
+          "label": {
+            "es": "Ayudar a grabar desde fuera",
+            "en": "Help film from outside"
+          },
+          "fx": {
+            "fame": 4,
+            "intelligence": 1,
+            "rel_kind": {
+              "friend": 2
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Hacer la coreografía mal a propósito",
+            "en": "Do it badly on purpose"
+          },
+          "fx": {
+            "fame": 10,
+            "happiness": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_torneo_videojuegos",
+      "stage": [
+        "youth",
+        "adult"
+      ],
+      "tags": [
+        "fame",
+        "school",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "weight": 120,
+      "cond": {
+        "age": [
+          16,
+          35
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "Torneo en el centro comercial",
+        "en": "Mall tournament"
+      },
+      "text": {
+        "es": "Un centro comercial organiza un torneo de un videojuego de carreras con una pantalla gigante y un premio en efectivo. Te has apuntado sin decir nada a nadie.",
+        "en": "A shopping centre is running a racing video game tournament on a giant screen with a cash prize. You signed up without telling anyone."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Jugar para ganar",
+            "en": "Play to win"
+          },
+          "fx": {
+            "fame": 10,
+            "money": 30,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Jugar para hacer reír al público",
+            "en": "Play to make the crowd laugh"
+          },
+          "fx": {
+            "fame": 13,
+            "happiness": 3
+          }
+        },
+        {
+          "label": {
+            "es": "Retirarte en la primera ronda",
+            "en": "Drop out in the first round"
+          },
+          "fx": {
+            "happiness": 1,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_cambio_de_look",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "fame",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 3,
+      "weight": 160,
+      "cond": {
+        "age": [
+          20,
+          62
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "Cambio de look",
+        "en": "A new look"
+      },
+      "text": {
+        "es": "La peluquería de la esquina ofrece un cambio de imagen completo. La chica que te atiende tiene ideas muy claras y unas tijeras que brillan demasiado.",
+        "en": "The corner salon offers a full makeover. The stylist has very clear ideas and scissors that shine a little too much."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Decirle que haga lo que quiera",
+            "en": "Tell her to do whatever she wants"
+          },
+          "fx": {
+            "money": -30,
+            "appearance": 9,
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir un cambio suave",
+            "en": "Ask for a subtle change"
+          },
+          "fx": {
+            "money": -20,
+            "appearance": 5,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Solo cortar las puntas",
+            "en": "Just trim the ends"
+          },
+          "fx": {
+            "money": -15,
+            "appearance": 2,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_apuntarse_al_gimnasio",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "fame",
+        "health"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 3,
+      "weight": 160,
+      "cond": {
+        "age": [
+          20,
+          62
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "El gimnasio nuevo del barrio",
+        "en": "The new gym in the neighbourhood"
+      },
+      "text": {
+        "es": "Han abierto un gimnasio en el local donde antes había una ferretería. La primera semana es gratis y el monitor insiste en que con cuatro días por semana «se nota en un mes».",
+        "en": "A gym has opened in the shop that used to be a hardware store. The first week is free and the trainer insists four days a week “shows in a month”."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Ir cuatro días por semana",
+            "en": "Go four days a week"
+          },
+          "fx": {
+            "money": -35,
+            "appearance": 8,
+            "health": 4
+          }
+        },
+        {
+          "label": {
+            "es": "Ir solo los sábados",
+            "en": "Only go on Saturdays"
+          },
+          "fx": {
+            "money": -25,
+            "appearance": 4,
+            "health": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Apuntarte y saltarte la cuota",
+            "en": "Sign up and skip the payment"
+          },
+          "fx": {
+            "appearance": 2,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_peluqueria_radical",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "fame",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 3,
+      "weight": 140,
+      "cond": {
+        "age": [
+          18,
+          58
+        ],
+        "chance": 0.4
+      },
+      "title": {
+        "es": "El color que no te atreves",
+        "en": "The colour you are afraid of"
+      },
+      "text": {
+        "es": "Tu amiga peluquera necesita una modelo para practicar un color que «es tendencia». Te enseña una foto de alguien con el pelo rojo plata y sonríe con malicia.",
+        "en": "Your hairdresser friend needs a model to practise a colour that is “on trend”. She shows you a photo of someone with silver-red hair and grins mischievously."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Aceptar el cambio completo",
+            "en": "Accept the full change"
+          },
+          "fx": {
+            "appearance": 8,
+            "money": -15,
+            "happiness": 3
+          }
+        },
+        {
+          "label": {
+            "es": "Aceptar solo un mechón",
+            "en": "Accept just one streak"
+          },
+          "fx": {
+            "appearance": 4,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Si es gratis, adelante con todo",
+            "en": "If it is free, go all in"
+          },
+          "fx": {
+            "appearance": 5,
+            "reputation": 1,
+            "happiness": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_skincare_casero",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "fame",
+        "humor",
+        "absurd"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 3,
+      "weight": 140,
+      "cond": {
+        "age": [
+          18,
+          58
+        ],
+        "chance": 0.4
+      },
+      "title": {
+        "es": "La receta del aguacate",
+        "en": "The avocado recipe"
+      },
+      "text": {
+        "es": "En internet hay una receta casera para la piel con aguacate, miel y una cucharada de algo que no sabes pronunciar. Tu cuarto de baño parece una frutería.",
+        "en": "Online there is a homemade skin recipe with avocado, honey and a spoonful of something you cannot pronounce. Your bathroom looks like a greengrocer’s."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Probar la mascarilla una vez al mes",
+            "en": "Try the mask once a month"
+          },
+          "fx": {
+            "money": -15,
+            "appearance": 6,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Ponerla todas las noches",
+            "en": "Wear it every night"
+          },
+          "fx": {
+            "money": -40,
+            "appearance": 9,
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Comerte el aguacate directamente",
+            "en": "Just eat the avocado"
+          },
+          "fx": {
+            "money": -5,
+            "health": 2,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_concurso_belleza",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "fame",
+        "money"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "weight": 180,
+      "cond": {
+        "age": [
+          18,
+          55
+        ],
+        "appearance_min": 65,
+        "chance": 0.7
+      },
+      "title": {
+        "es": "Concurso de belleza regional",
+        "en": "Regional beauty pageant"
+      },
+      "text": {
+        "es": "Una amiga te apunta a un concurso regional que se celebra en el casino de la capital. Hay prueba de baño, de entrevista y un jurado con un señor que mira mucho.",
+        "en": "A friend enters you in a regional pageant held at the capital’s casino. There is a swimwear round, an interview round and a jury with one man who stares a lot."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Presentarte y dar el mejor discurso de tu vida",
+            "en": "Enter and give the best speech of your life"
+          },
+          "fx": {
+            "appearance": 9,
+            "fame": 13,
+            "money": 40,
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Presentarte y hacer otra ronda entre risas",
+            "en": "Enter and just enjoy the rounds"
+          },
+          "fx": {
+            "appearance": 5,
+            "fame": 8,
+            "happiness": 3
+          }
+        },
+        {
+          "label": {
+            "es": "Ir solo a acompañar a tu amiga",
+            "en": "Only go along to support your friend"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 5
+            },
+            "appearance": 2,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_sesion_fotos",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "fame",
+        "money"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "weight": 150,
+      "cond": {
+        "age": [
+          18,
+          55
+        ],
+        "appearance_min": 70,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "Te quieren para una sesión de fotos",
+        "en": "Wanted for a photo shoot"
+      },
+      "text": {
+        "es": "Un fotógrafo de publicidad busca caras nuevas para un catálogo de ropa. Te pide posar delante de un fondo gris y pagar tú la primera prueba si sales bien.",
+        "en": "An advertising photographer is looking for new faces for a clothing catalogue. He asks you to pose against a grey backdrop, with you paying for the first test if it goes well."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Ir a la prueba y dejarte llevar",
+            "en": "Go to the test and go with it"
+          },
+          "fx": {
+            "money": 40,
+            "fame": 11,
+            "appearance": 4,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Ir y pedir ver el contrato antes",
+            "en": "Go and ask to see the contract first"
+          },
+          "fx": {
+            "money": 60,
+            "fame": 7,
+            "intelligence": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Ir solo si te dejan llevar tus propias fotos",
+            "en": "Only go if you can bring your own photos"
+          },
+          "fx": {
+            "money": 20,
+            "fame": 8,
+            "appearance": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_cirugia_estetica",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "fame",
+        "health"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "weight": 140,
+      "cond": {
+        "age": [
+          25,
+          55
+        ],
+        "appearance_min": 85,
+        "money_min": 1500,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "La clínica estética",
+        "en": "The cosmetic clinic"
+      },
+      "text": {
+        "es": "Una clínica te ofrece un «retoque» que según ellos quitaría diez años de tu cara. La doctora sonríe con una sonrisa que también parece retocada.",
+        "en": "A clinic offers you a “tweak” that they say would take ten years off your face. The doctor smiles a smile that also looks tweaked."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Operarte con la clínica",
+            "en": "Get the procedure done"
+          },
+          "fx": {
+            "money": -220,
+            "appearance": 10,
+            "health": -1,
+            "fame": 4
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir una segunda opinión médica",
+            "en": "Get a second medical opinion"
+          },
+          "fx": {
+            "money": -40,
+            "intelligence": 2,
+            "appearance": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Decidir que te quieres como estás",
+            "en": "Decide you are fine as you are"
+          },
+          "fx": {
+            "happiness": 2,
+            "appearance": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_papel_en_serie",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "fame",
+        "money",
+        "humor"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "weight": 170,
+      "cond": {
+        "age": [
+          22,
+          65
+        ],
+        "fame_min": 50,
+        "chance": 0.5
+      },
+      "title": {
+        "es": "Un papel pequeño en una serie",
+        "en": "A small role in a series"
+      },
+      "text": {
+        "es": "Una serie nacional busca a alguien famoso para un papel corto: el dueño de un bar que solo aparece en dos capítulos. El rodaje es en otra ciudad y empieza a las cinco.",
+        "en": "A national series wants someone famous for a short role: a bar owner who only appears in two episodes. Filming is in another city and starts at five."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Aceptar el papel y grabar los dos capítulos",
+            "en": "Take the role and shoot both episodes"
+          },
+          "fx": {
+            "fame": 15,
+            "money": 120,
+            "happiness": 2,
+            "health": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Aceptar y pedir más líneas",
+            "en": "Accept and ask for more lines"
+          },
+          "fx": {
+            "fame": 18,
+            "money": 140,
+            "reputation": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Rechazarlo porque el personaje es malo",
+            "en": "Turn it down because the character is bad"
+          },
+          "fx": {
+            "intelligence": 1,
+            "happiness": 1,
+            "fame": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_guitarra_garaje",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "fame",
+        "work",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          20,
+          65
+        ],
+        "chance": 0.4
+      },
+      "title": {
+        "es": "La guitarra del armario",
+        "en": "The guitar in the wardrobe"
+      },
+      "text": {
+        "es": "Desempolvas la guitarra de cuando tenías veinte años y descubres que aún te sabes cuatro canciones. En el bar de abajo buscan grupos para los jueves.",
+        "en": "You dust off the guitar from when you were twenty and find you still know four songs. The bar downstairs is looking for bands on Thursdays."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Presentarte al bar con dos amigos",
+            "en": "Sign up for the bar with two friends"
+          },
+          "fx": {
+            "fame": 7,
+            "rel_kind": {
+              "friend": 5
+            },
+            "happiness": 3,
+            "money": -20
+          }
+        },
+        {
+          "label": {
+            "es": "Practicar en casa sin público",
+            "en": "Practise at home with no audience"
+          },
+          "fx": {
+            "happiness": 3,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Apuntarte a clases de guitarra",
+            "en": "Take guitar lessons"
+          },
+          "fx": {
+            "money": -40,
+            "intelligence": 2,
+            "happiness": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_coleccion_sellos",
+      "stage": [
+        "adult",
+        "retired"
+      ],
+      "tags": [
+        "oldage",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          30,
+          85
+        ],
+        "chance": 0.3
+      },
+      "title": {
+        "es": "El álbum de sellos",
+        "en": "The stamp album"
+      },
+      "text": {
+        "es": "En el mercadillo de los domingos das con un álbum de sellos antiguos que cuesta menos que un café. El vendedor dice que ahí puede haber «una joya» y tú no tienes prisa.",
+        "en": "At the Sunday flea market you find an album of old stamps for less than a coffee. The seller says there might be “a gem” in it and you are in no hurry."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Comprarlo y revisar uno a uno los sellos",
+            "en": "Buy it and check every stamp"
+          },
+          "fx": {
+            "money": -20,
+            "happiness": 3,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Comprarlo y usarlo para cartas",
+            "en": "Buy it and just use them for letters"
+          },
+          "fx": {
+            "money": -10,
+            "happiness": 2,
+            "rel_kind": {
+              "friend": 2
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Solo mirar y charlar con el vendedor",
+            "en": "Just look and chat with the seller"
+          },
+          "fx": {
+            "happiness": 2,
+            "rel_kind": {
+              "friend": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_modelismo_trenes",
+      "stage": [
+        "adult",
+        "retired"
+      ],
+      "tags": [
+        "absurd",
+        "humor",
+        "oldage"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          30,
+          85
+        ],
+        "chance": 0.3
+      },
+      "title": {
+        "es": "La maqueta del salón",
+        "en": "The living room model railway"
+      },
+      "text": {
+        "es": "Tu pareja o tu hija te regalan una caja de trenes en miniatura para tu cumpleaños. En la caja caben una locomotora, seis vagones y una promesa de «esto lo montamos juntos el domingo».",
+        "en": "Your partner or your daughter gives you a box of miniature trains for your birthday. The box holds one locomotive, six carriages and a promise that “we will set it up together on Sunday”."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Montar la maqueta en el salón",
+            "en": "Build the model in the living room"
+          },
+          "fx": {
+            "money": -50,
+            "happiness": 4,
+            "intelligence": 1,
+            "appearance": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Pintar los vagones con mucho detalle",
+            "en": "Paint the carriages with great care"
+          },
+          "fx": {
+            "money": -20,
+            "happiness": 3,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Regalarla al hijo de un vecino",
+            "en": "Give it to a neighbour’s kid"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 4
+            },
+            "happiness": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_fotografia_calle",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "fame",
+        "work"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          20,
+          68
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "Fotos con la cámara vieja",
+        "en": "Photos with the old camera"
+      },
+      "text": {
+        "es": "Sales a pasear con la cámara analógica que estaba en un cajón y empiezas a hacer fotos de portales, gatos y escaparates. Una cafetería te ve una y te pregunta si expones.",
+        "en": "You go out with the film camera from a drawer and start shooting doorways, cats and shop windows. A café sees one and asks if you exhibit."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Colgar una exposición en la cafetería",
+            "en": "Hang an exhibition in the café"
+          },
+          "fx": {
+            "fame": 6,
+            "appearance": 2,
+            "happiness": 3,
+            "money": -20
+          }
+        },
+        {
+          "label": {
+            "es": "Subir las fotos a una web",
+            "en": "Upload the photos to a website"
+          },
+          "fx": {
+            "fame": 5,
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Seguir paseando sin enseñarlas a nadie",
+            "en": "Just keep walking, showing nobody"
+          },
+          "fx": {
+            "happiness": 3,
+            "health": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_ajedrez_club",
+      "stage": [
+        "adult",
+        "retired"
+      ],
+      "tags": [
+        "school",
+        "humor",
+        "fame"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          25,
+          80
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "El club de ajedrez del centro",
+        "en": "The community chess club"
+      },
+      "text": {
+        "es": "El centro cívico abre un club de ajedrez los martes y busca gente. El primero que se sienta frente a ti es un señor de ochenta años que mueve las piezas sin mirar el tablero.",
+        "en": "The community centre is starting a chess club on Tuesdays and needs people. The first to sit opposite you is an eighty-year-old who moves pieces without looking at the board."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Aprender de él y jugar cada martes",
+            "en": "Learn from him and play every Tuesday"
+          },
+          "fx": {
+            "intelligence": 3,
+            "rel_kind": {
+              "friend": 4
+            },
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Apuntarte a un torneo del barrio",
+            "en": "Enter a neighbourhood tournament"
+          },
+          "fx": {
+            "intelligence": 2,
+            "fame": 4,
+            "reputation": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Pasarte a las damas porque pierdes siempre",
+            "en": "Switch to draughts because you always lose"
+          },
+          "fx": {
+            "happiness": 2,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_cocina_para_amigos",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "family",
+        "humor",
+        "love"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          25,
+          70
+        ],
+        "chance": 0.4
+      },
+      "title": {
+        "es": "Cena de cinco en casa",
+        "en": "Dinner for five at home"
+      },
+      "text": {
+        "es": "Has invitado a cuatro amigos a cenar y se te ha ocurrido hacer un plato que nunca has cocinado. La receta tiene veinte pasos y tú has leído los diez primeros.",
+        "en": "You have invited four friends over and decided to cook a dish you have never made. The recipe has twenty steps and you have read the first ten."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Seguir la receta hasta el final",
+            "en": "Follow the recipe all the way"
+          },
+          "fx": {
+            "money": -30,
+            "happiness": 3,
+            "rel_kind": {
+              "friend": 4
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Improvisar con lo que haya en la nevera",
+            "en": "Improvise with whatever is in the fridge"
+          },
+          "fx": {
+            "money": -15,
+            "happiness": 2,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir pizzas en el último minuto",
+            "en": "Order pizzas at the last minute"
+          },
+          "fx": {
+            "money": -40,
+            "happiness": 3,
+            "rel_kind": {
+              "friend": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_huerto_balcon",
+      "stage": [
+        "adult",
+        "retired"
+      ],
+      "tags": [
+        "health",
+        "oldage",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          25,
+          82
+        ],
+        "chance": 0.4
+      },
+      "title": {
+        "es": "Tomates en el balcón",
+        "en": "Tomatoes on the balcony"
+      },
+      "text": {
+        "es": "Compras dos macetas, tierra y unas semillas de tomate para el balcón. A las dos semanas hay cuatro hojas y una paloma que parece interesada.",
+        "en": "You buy two pots, soil and some tomato seeds for the balcony. Two weeks later there are four leaves and a pigeon that looks interested."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Cuidar las plantas cada mañana",
+            "en": "Look after the plants every morning"
+          },
+          "fx": {
+            "money": -15,
+            "health": 2,
+            "happiness": 3
+          }
+        },
+        {
+          "label": {
+            "es": "Poner una red para las palomas",
+            "en": "Put up a net against the pigeons"
+          },
+          "fx": {
+            "money": -10,
+            "intelligence": 1,
+            "happiness": 1,
+            "health": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Comprar los tomates en la frutería",
+            "en": "Just buy the tomatoes at the greengrocer’s"
+          },
+          "fx": {
+            "money": -5,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_lectura_evasion",
+      "stage": [
+        "adult",
+        "retired"
+      ],
+      "tags": [
+        "school",
+        "humor",
+        "oldage"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          18,
+          85
+        ],
+        "chance": 0.4
+      },
+      "title": {
+        "es": "El libro que engancha",
+        "en": "The book that grabs you"
+      },
+      "text": {
+        "es": "Empiezas a leer una novela en la sala de espera del dentista y a los diez minutos se te olvida el dolor de muelas. Al llegar a casa descubres que no es tuya y no sabes quién la dejó.",
+        "en": "You start reading a novel in the dentist’s waiting room and after ten minutes the toothache is gone. Back home you realise it is not yours and you do not know who left it."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Comprar el libro y terminarlo esa semana",
+            "en": "Buy the book and finish it that week"
+          },
+          "fx": {
+            "money": -15,
+            "intelligence": 2,
+            "happiness": 3
+          }
+        },
+        {
+          "label": {
+            "es": "Devolverlo al dentista y pedir el siguiente",
+            "en": "Return it to the dentist and ask for the next one"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 2
+            },
+            "intelligence": 2,
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Leer solo el final y dejarlo",
+            "en": "Read the ending and put it down"
+          },
+          "fx": {
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_aficion_pajaros",
+      "stage": [
+        "adult",
+        "retired"
+      ],
+      "tags": [
+        "oldage",
+        "absurd",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          35,
+          85
+        ],
+        "chance": 0.3
+      },
+      "title": {
+        "es": "El pájaro que no se está quieto",
+        "en": "The bird that will not hold still"
+      },
+      "text": {
+        "es": "Tu cuñado te regala unos prismáticos y una guía de aves para tu cumpleaños. Desde la ventana del salón se ve un nido con dos pájaros que no aparecen en la guía.",
+        "en": "Your brother-in-law gives you binoculars and a bird guide for your birthday. From the living room window you can see a nest with two birds that are not in the guide."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Apuntar cada especie que ves en un cuaderno",
+            "en": "List every species you see in a notebook"
+          },
+          "fx": {
+            "intelligence": 2,
+            "happiness": 3
+          }
+        },
+        {
+          "label": {
+            "es": "Hacer fotos al nido todas las mañanas",
+            "en": "Photograph the nest every morning"
+          },
+          "fx": {
+            "happiness": 2,
+            "appearance": 1,
+            "health": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Guardar los prismáticos en el cajón",
+            "en": "Put the binoculars in a drawer"
+          },
+          "fx": {
+            "happiness": 1,
+            "money": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_baile_salon",
+      "stage": [
+        "adult",
+        "retired"
+      ],
+      "tags": [
+        "love",
+        "health",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          30,
+          80
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "Clases de baile de salón",
+        "en": "Ballroom dance classes"
+      },
+      "text": {
+        "es": "Tu pareja o una amiga propone apuntarse a un curso de baile de salón en el local parroquial. El profesor dice que hace falta «un poco de oído» y tú no estás seguro de tenerlo.",
+        "en": "Your partner or a friend suggests signing up for ballroom dance classes at the parish hall. The teacher says you need “a little ear for music” and you are not sure you have it."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Ir a todas las clases y practicar en casa",
+            "en": "Attend every class and practise at home"
+          },
+          "fx": {
+            "money": -30,
+            "appearance": 3,
+            "happiness": 3,
+            "rel_kind": {
+              "partner": 4
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Ir solo a las clases para no pisar a nadie",
+            "en": "Go alone to avoid stepping on anyone"
+          },
+          "fx": {
+            "money": -25,
+            "appearance": 2,
+            "health": 2,
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Quedarte mirando desde la silla",
+            "en": "Watch from the chair"
+          },
+          "fx": {
+            "happiness": 1,
+            "appearance": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_ceramica_taller",
+      "stage": [
+        "adult",
+        "retired"
+      ],
+      "tags": [
+        "humor",
+        "family"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          25,
+          80
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "El taller de cerámica",
+        "en": "The pottery workshop"
+      },
+      "text": {
+        "es": "En el bajo de tu calle han abierto un taller de cerámica con tornos de pedal y delantales blancos. La primera clase termina con las manos manchadas y un error de barro parecido a un cenicero.",
+        "en": "A pottery workshop has opened on the ground floor of your street with kick wheels and white aprons. The first class ends with dirty hands and a clay mistake that looks like an ashtray."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Apuntarte al curso completo",
+            "en": "Sign up for the full course"
+          },
+          "fx": {
+            "money": -40,
+            "happiness": 3,
+            "appearance": 1,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Regalar tus piezas a la familia",
+            "en": "Give your pieces to the family"
+          },
+          "fx": {
+            "money": -25,
+            "rel_kind": {
+              "any": 4
+            },
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Pintar cerámica ya hecha en casa",
+            "en": "Paint ready-made pottery at home"
+          },
+          "fx": {
+            "money": -10,
+            "happiness": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_rol_online",
+      "stage": [
+        "youth",
+        "adult"
+      ],
+      "tags": [
+        "absurd",
+        "humor",
+        "fame"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          16,
+          50
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "La partida de rol de los viernes",
+        "en": "Friday role-playing game"
+      },
+      "text": {
+        "es": "Un grupo de desconocidos se reúne por videollamada los viernes para jugar a un juego de rol. Tu personaje es un bardo que no sabe tocar nada y el máster te mira con lástima.",
+        "en": "A group of strangers meets every Friday by video call to play a role-playing game. Your character is a bard who cannot play anything and the game master looks at you with pity."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Interpretar al bardo con todas sus consecuencias",
+            "en": "Play the bard to the hilt"
+          },
+          "fx": {
+            "happiness": 3,
+            "rel_kind": {
+              "friend": 4
+            },
+            "fame": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Escribirle un trasfondo serio al personaje",
+            "en": "Write a serious backstory for your character"
+          },
+          "fx": {
+            "intelligence": 2,
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Dejarlo cuando empiezan a discutir por normas",
+            "en": "Quit when they start arguing over rules"
+          },
+          "fx": {
+            "happiness": -1,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5_escribir_novela",
+      "stage": [
+        "adult",
+        "retired"
+      ],
+      "tags": [
+        "fame",
+        "school",
+        "money"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          28,
+          80
+        ],
+        "intelligence_min": 60,
+        "chance": 0.35
+      },
+      "title": {
+        "es": "La novela en el cajón",
+        "en": "The novel in the drawer"
+      },
+      "text": {
+        "es": "Llevas dos años escribiendo una novela por las noches y ya tiene final. Una amiga lectora la termina y te dice que «esto hay que enseñarlo» sin tapar del todo la sonrisa.",
+        "en": "You have spent two years writing a novel at night and it now has an ending. A friend who reads it finishes and says “this should be shown to someone”, not quite hiding her smile."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Enviarla a editoriales",
+            "en": "Send it to publishers"
+          },
+          "fx": {
+            "fame": 13,
+            "money": 30,
+            "happiness": 3
+          }
+        },
+        {
+          "label": {
+            "es": "Publicarla por tu cuenta",
+            "en": "Self-publish it"
+          },
+          "fx": {
+            "money": -40,
+            "fame": 8,
+            "happiness": 2,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Guardarla en el cajón y escribir otra",
+            "en": "Keep it in the drawer and start another"
+          },
+          "fx": {
+            "happiness": 2,
+            "intelligence": 2
+          }
+        }
+      ]
+    }
+  ]
+}

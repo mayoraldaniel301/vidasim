@@ -9,7 +9,7 @@ Estado real a 28 de diciembre de 2026. «Hecho» significa que existe en el repo
 | 2. Decisiones | Eventos en JSON, condiciones, efectos, cadenas, actividades, estudios, trabajo, finanzas, relaciones, legado | Hecho en código | **Solo hay 2 eventos de ejemplo.** El validador y el motor aceptan más paquetes. |
 | 3. Interfaz de escritorio | Tres columnas, diario, botón Cumplir años, teclado, paneles | Hecho | Comprobado con Playwright a 1440 px. |
 | 4. Móvil y tableta | Dos y una columna, navegación inferior, hojas, objetivos táctiles, sin desbordes | Hecho en CSS | Revisado con Playwright a 390 px; falta dispositivo real. |
-| 5. Contenido | 400 o más eventos propios en ES/EN, 60 o más logros, 6 retos, reto diario | En curso | 72 logros, 6 retos y reto diario con ranking local están. **Eventos: 272 de 400** (tandas 1, 2, 3 y 4). |
+| 5. Contenido | 400 o más eventos propios en ES/EN, 60 o más logros, 6 retos, reto diario | En curso | 72 logros, 6 retos y reto diario con ranking local están. **Eventos: 341 de 400** (tandas 1 a 5). |
 | 6. Extras | Guardado con versión y migración, exportar/importar, tarjeta PNG, sonido, vibración, PWA, temas y alto contraste | Hecho en código | PWA genera `sw.js` y manifest; la tarjeta PNG se revisó a ojo en la sesión anterior. |
 | 7. Calidad | Tests unitarios TS, E2E Playwright, axe, capturas 360/390/768/1440/1920 en claro y oscuro, Lighthouse ≥ 90 y accesibilidad 100 | Parcial | Vitest (`npm run test:unit`): esquema, alcanzabilidad, simulación de 500 vidas y logros (13 tests en verde con la tanda 4). Rust: 16 tests en verde. axe pasó a mano con Playwright (18 estados) en la sesión anterior; aún sin E2E, capturas ni Lighthouse. |
 | 8. Documentación | README, plan, pendientes, informe | Hecho | Este documento, `docs/PENDIENTE.md` y `docs/CALIBRACION.md`. |
@@ -45,7 +45,8 @@ El informe con el recuento y la simulación de 500 vidas se regenera en [CONTENI
 | 1. Infancia y colegio | `pack1_infancia.json` | 64 (+2 de ejemplo) | 12,0 decisiones por vida equivalente a 70 años; 66 de 66 eventos salen; 36 de 72 logros en vidas sin decisiones de adulto. Objetivo de 25 aún no alcanzable: solo hay eventos hasta los 11 años. |
 | 2. Adolescencia y juventud | `pack2_adolescencia.json` | 69 (35 de 12–17 años y 34 de 18–24) | 23,6 decisiones por vida equivalente a 70 años; 135 de 135 eventos salen; 39 de 72 logros. Aún faltan las etapas adulta y de jubilación para llegar a 25. Deploy en verde (run `52207820841`). |
 | 3. Trabajo y carrera + dinero y casa | `pack3_trabajo_dinero.json` | 68 (34 de trabajo y carrera y 34 de dinero y casa; etapa adulta) | 50,2 decisiones por vida equivalente a 70 años; 203 de 203 eventos salen; 39 de 72 logros (las decisiones de evento se eligen al azar, por eso los logros que piden una compra o un matrimonio concreto no salen en esta simulación). |
-| 4. Familia y relaciones + salud | `pack4_familia_salud.json` | 69 (35 de familia y relaciones y 34 de salud; incluye boda, hijos, divorcio y adicción) | 56,8 decisiones por vida equivalente a 70 años; 272 de 272 eventos salen en 800 vidas (350 al azar, 200 con retos y 250 que prefieren las opciones con operaciones); 46 de 72 logros en 500 vidas al azar y 64 de 72 con `tests/unit/achievements.test.ts`. Ver [LOGROS.md](LOGROS.md). |
+| 4. Familia y relaciones + salud | `pack4_familia_salud.json` | 70 (35 de familia y relaciones y 35 de salud; incluye boda, hijos, gemelos, divorcio y adicción) | 56,8 decisiones por vida equivalente a 70 años; 272 de 272 eventos salen en 800 vidas (350 al azar, 200 con retos y 250 que prefieren las opciones con operaciones); 46 de 72 logros en 500 vidas al azar y 64 de 72 con `tests/unit/achievements.test.ts`. Ver [LOGROS.md](LOGROS.md). |
+| 5. Ley y riesgo + fama y hobbies | `pack5_ley_fama.json` | 68 (34 de ley y riesgo y 34 de fama, imagen y hobbies) | 54,5 decisiones por vida equivalente a 70 años; 341 de 341 eventos salen en 800 vidas (300 al azar, 200 con retos y 300 que prefieren las opciones con operaciones); 48 de 72 logros en 500 vidas al azar y 70 de 72 con `achievements.test.ts` (68 en el lote general + legado y dinastía). |
 
 Pruebas añadidas en la tanda 1: `tests/unit/events-schema.test.ts`, `tests/unit/events-reachability.test.ts` (estática en Rust y dinámica en 800 vidas) y `tests/unit/simulation.test.ts`. El motor tiene un método `status()` ligero para simular y `serde_json` usa `float_roundtrip` para que guardar y cargar no cambie un decimal.
 
@@ -53,7 +54,7 @@ Nota de despliegue: el run de la tanda 1 falló en «Compilar la interfaz» por 
 
 ## Criterios del encargo que no se cumplen aún
 
-- 400 o más eventos propios: no (hay 272).
+- 400 o más eventos propios: no (hay 341).
 - E2E y axe dentro del repo: no (solo la revisión manual con Playwright de la sesión anterior).
 - Capturas de auditoría en `docs/auditoria/`: no existen.
 - Lighthouse ≥ 90: no medido.

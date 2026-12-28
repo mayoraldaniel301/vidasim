@@ -2947,7 +2947,7 @@
           58
         ],
         "money_min": 2500,
-        "chance": 0.35
+        "chance": 0.45
       },
       "title": {
         "es": "Montar tu propio negocio",
@@ -2999,7 +2999,8 @@
             "money": 20
           }
         }
-      ]
+      ],
+      "weight": 150
     },
     {
       "id": "p3_socio_farol",
@@ -3022,7 +3023,7 @@
         "flags": [
           "p3_negocio_montado"
         ],
-        "chance": 0.6
+        "chance": 0.85
       },
       "title": {
         "es": "El socio que no aparece",
@@ -3075,7 +3076,8 @@
             ]
           }
         }
-      ]
+      ],
+      "weight": 160
     },
     {
       "id": "p3_impuestos_sorpresa",
@@ -3687,7 +3689,7 @@
           55
         ],
         "money_min": 1200,
-        "chance": 0.35
+        "chance": 0.5
       },
       "title": {
         "es": "Todo el mundo habla de cripto",
@@ -3734,7 +3736,8 @@
             "happiness": 1
           }
         }
-      ]
+      ],
+      "weight": 160
     },
     {
       "id": "p3_negocio_vecino",

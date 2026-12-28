@@ -394,7 +394,7 @@
         ],
         "children_min": 1,
         "has_partner": true,
-        "chance": 0.9
+        "chance": 0.95
       },
       "title": {
         "es": "¿Otro hijo?",
@@ -469,7 +469,7 @@
         ],
         "children_min": 2,
         "has_partner": true,
-        "chance": 0.9
+        "chance": 0.95
       },
       "title": {
         "es": "¿Otro más?",
@@ -535,7 +535,7 @@
         "money",
         "humor"
       ],
-      "rarity": "rare",
+      "rarity": "common",
       "once": false,
       "cond": {
         "age": [
@@ -544,7 +544,7 @@
         ],
         "children_min": 3,
         "has_partner": true,
-        "chance": 0.9
+        "chance": 0.95
       },
       "title": {
         "es": "La furgoneta",
@@ -689,15 +689,15 @@
         ],
         "has_partner": true,
         "money_min": 800,
-        "chance": 0.5
+        "chance": 0.6
       },
       "title": {
         "es": "La carpeta de la adopción",
         "en": "The adoption folder"
       },
       "text": {
-        "es": "El curso de preparación termina en junio y la trabajadora social pide una decisión pronto. Hay una habitación vacía y mucha paciencia por delante.",
-        "en": "The preparation course ends in June and the social worker wants a decision soon. There is an empty room and a lot of patience ahead."
+        "es": "El curso de preparación termina en junio y la trabajadora social os habla de dos hermanos que no quieren separarse. Hay una habitación vacía y mucha paciencia por delante.",
+        "en": "The preparation course ends in June and the social worker tells you about two siblings who do not want to be split up. There is an empty room and a lot of patience ahead."
       },
       "options": [
         {
@@ -712,6 +712,7 @@
               "partner": 4
             },
             "ops": [
+              "child",
               "child"
             ],
             "flags": [
@@ -730,6 +731,9 @@
             "reputation": 2,
             "flags": [
               "p4_acogida"
+            ],
+            "ops": [
+              "child"
             ]
           }
         },
@@ -744,7 +748,7 @@
           }
         }
       ],
-      "weight": 140
+      "weight": 170
     },
     {
       "id": "p4_crisis_matrimonio",
@@ -4713,6 +4717,89 @@
               "parent": 8
             },
             "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4_gemelos",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "family",
+        "love",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": true,
+      "weight": 200,
+      "cond": {
+        "age": [
+          26,
+          44
+        ],
+        "children_min": 1,
+        "has_partner": true,
+        "chance": 0.9
+      },
+      "title": {
+        "es": "Dos latidos en la pantalla",
+        "en": "Two heartbeats on the screen"
+      },
+      "text": {
+        "es": "La ecografía iba a ser de rutina y la doctora gira la pantalla hacia vosotros. En la imagen hay dos manchas pequeñas que se mueven a la vez.",
+        "en": "The scan was meant to be routine and the doctor turns the screen towards you both. On the image there are two small shapes moving at the same time."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Tener a los dos",
+            "en": "Have both"
+          },
+          "fx": {
+            "money": -80,
+            "happiness": 5,
+            "health": -2,
+            "rel_kind": {
+              "partner": 3
+            },
+            "ops": [
+              "child",
+              "child"
+            ],
+            "flags": [
+              "p4_gemelos"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir consejo médico y hacer un plan",
+            "en": "Get medical advice and make a plan"
+          },
+          "fx": {
+            "money": -100,
+            "happiness": 3,
+            "intelligence": 2,
+            "ops": [
+              "child",
+              "child"
+            ],
+            "flags": [
+              "p4_gemelos",
+              "p4_gemelos_plan"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Pensarlo con calma antes de decidir",
+            "en": "Think it over calmly before deciding"
+          },
+          "fx": {
+            "intelligence": 1,
+            "happiness": -1
           }
         }
       ]

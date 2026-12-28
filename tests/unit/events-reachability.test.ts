@@ -79,12 +79,12 @@ describe('alcanzabilidad de los eventos', () => {
   }, 60_000);
 
   it('todos los eventos se disparan al menos una vez en una simulación amplia', () => {
-    // 350 vidas al azar; 200 con retos activos; 250 que prefieren las opciones con operaciones
+    // 300 vidas al azar; 200 con retos activos; 300 que prefieren las opciones con operaciones
     // (casarse, tener hijos, divorciarse, rehabilitarse) para que el contenido familiar salga.
     const challenges = ['poor_to_president', 'centenarian', 'famous_25', 'selfmade', 'phd', 'survivor'];
-    const a = runSimulation(350, 'reach-a', () => ({}), 'activa', events, { collectRibbons: false });
+    const a = runSimulation(300, 'reach-a', () => ({}), 'activa', events, { collectRibbons: false });
     const b = runSimulation(200, 'reach-b', (i) => ({ challenge: challenges[i % challenges.length], family_level: i % 5 }), 'activa', events, { collectRibbons: false });
-    const c = runSimulation(250, 'reach-c', () => ({}), 'activa', events, { collectRibbons: false, preferOps: true });
+    const c = runSimulation(300, 'reach-c', () => ({}), 'activa', events, { collectRibbons: false, preferOps: true });
     const seen = new Map<string, number>();
     for (const [id, n] of a.firedCount) seen.set(id, (seen.get(id) ?? 0) + n);
     for (const [id, n] of b.firedCount) seen.set(id, (seen.get(id) ?? 0) + n);

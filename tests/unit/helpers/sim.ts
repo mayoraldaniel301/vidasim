@@ -11,7 +11,7 @@ export const ROOT = fileURLToPath(new URL('../../..', import.meta.url));
 export const EVENTS_DIR = join(ROOT, 'content/events');
 
 /** Objetivo mínimo de eventos de la tanda actual. Se sube al cerrar cada tanda. */
-export const MIN_EVENTS_NOW = 272;
+export const MIN_EVENTS_NOW = 341;
 /** Decisiones mínimas por 70 años que exige la tanda actual. Sube hasta 25 al completar todas las etapas. */
 export const MIN_DECISIONS_NOW = 25;
 
@@ -114,6 +114,8 @@ export interface PlayOpts {
   legacy?: number;
   /** Busca primero esta profesión si es accesible con los estudios que tiene. */
   career?: string;
+  /** Puntúa cada opción de un evento y elige la de mayor puntuación (si es mayor que 0). */
+  score?: (eventId: string, fx: Record<string, unknown>) => number;
 }
 
 interface Phase {
@@ -192,6 +194,13 @@ export function playLife(
             .map((o, i) => (Array.isArray(o.fx?.ops) && (o.fx.ops as unknown[]).length > 0 ? i : -1))
             .filter((i) => i >= 0);
           if (withOps.length > 0) pick = withOps[Math.floor(rand() * withOps.length)];
+        } else if (playOpts.score && ev) {
+          const scores = ev.options.map((o) => playOpts.score!(ev.id, (o.fx ?? {}) as Record<string, unknown>));
+          const best = Math.max(...scores);
+          if (best > 0) {
+            const ties = scores.map((s, i) => (s === best ? i : -1)).filter((i) => i >= 0);
+            pick = ties[Math.floor(rand() * ties.length)];
+          }
         }
         call(e.choose(pick), `elegir ${p.event_id}`);
         decisions += 1;
