@@ -1,0 +1,4523 @@
+{
+  "schema": 1,
+  "pack": "trabajo, dinero y casa",
+  "events": [
+    {
+      "id": "p3_ascenso_competencia",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          25,
+          60
+        ],
+        "job_any": true,
+        "chance": 0.5
+      },
+      "title": {
+        "es": "El ascenso que quieres",
+        "en": "The promotion you want"
+      },
+      "text": {
+        "es": "Sale una plaza de coordinador y tu compañero de al lado también la quiere. Los dos tenéis el mismo jefe y la misma carpeta de logros.",
+        "en": "A coordinator role opens up and the colleague next to you wants it too. You share the same boss and the same folder of achievements."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Presentar tus resultados con datos",
+            "en": "Present your results with data"
+          },
+          "fx": {
+            "reputation": 2,
+            "happiness": 1,
+            "flags": [
+              "p3_ascenso_datos"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Hablar mal de tu compañero en privado",
+            "en": "Bad-mouth your colleague in private"
+          },
+          "fx": {
+            "reputation": -1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Proponer un reparto de tareas claro",
+            "en": "Propose a clear split of duties"
+          },
+          "fx": {
+            "reputation": 1,
+            "intelligence": 1,
+            "rel_kind": {
+              "friend": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_reunion_equipo",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 3,
+      "cond": {
+        "age": [
+          25,
+          60
+        ],
+        "job_any": true,
+        "chance": 0.55
+      },
+      "title": {
+        "es": "Reunión de los lunes",
+        "en": "Monday meeting"
+      },
+      "text": {
+        "es": "La reunión semanal dura dos horas y el orden del día se decide al empezar. Alguien propone crear un grupo para coordinar la reunión.",
+        "en": "The weekly meeting lasts two hours and the agenda gets decided at the start. Someone proposes a group to coordinate the meeting."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Proponer que se cancele",
+            "en": "Suggest cancelling it"
+          },
+          "fx": {
+            "happiness": 2,
+            "reputation": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Sacar el portátil y adelantar trabajo",
+            "en": "Open your laptop and get work done"
+          },
+          "fx": {
+            "intelligence": 1,
+            "happiness": 1,
+            "reputation": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Apuntarte al grupo de coordinación",
+            "en": "Join the coordination group"
+          },
+          "fx": {
+            "reputation": 2,
+            "happiness": -1,
+            "money": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_jefe_nuevo",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          25,
+          60
+        ],
+        "job_any": true,
+        "chance": 0.5
+      },
+      "title": {
+        "es": "Jefe nuevo",
+        "en": "New boss"
+      },
+      "text": {
+        "es": "Tu jefe de siempre se ha ido y su sustituto llega con un plan de reestructuración de titulares y muchas siglas que nadie entiende.",
+        "en": "Your long-time boss has left and the replacement arrives with a headline restructuring plan and plenty of acronyms nobody understands."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Pedirle una reunión y preguntar sus prioridades",
+            "en": "Ask for a meeting and their priorities"
+          },
+          "fx": {
+            "intelligence": 1,
+            "reputation": 2,
+            "flags": [
+              "p3_con_jefe_nuevo"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Quedarte en tu sitio y no llamar la atención",
+            "en": "Keep your head down"
+          },
+          "fx": {
+            "happiness": 1,
+            "reputation": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Contarle cómo funcionaba todo antes",
+            "en": "Tell them how everything used to work"
+          },
+          "fx": {
+            "reputation": 1,
+            "happiness": -1,
+            "rel_kind": {
+              "friend": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_companero_chivato",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "humor",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          25,
+          60
+        ],
+        "job_any": true,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "El compañero que lo ve todo",
+        "en": "The colleague who sees everything"
+      },
+      "text": {
+        "es": "Un compañero ha contado al jefe que llegaste diez minutos tarde. Lo ha llamado «transparencia», y tú lo llamas de otra manera.",
+        "en": "A colleague told the boss you were ten minutes late. They call it “transparency”; you call it something else."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Llegar antes que nadie toda la semana",
+            "en": "Be first in all week"
+          },
+          "fx": {
+            "reputation": 2,
+            "health": -1,
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Hacer lo mismo con lo que él hace",
+            "en": "Do the same about him"
+          },
+          "fx": {
+            "happiness": 2,
+            "reputation": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Invitarle un café y hablarlo claro",
+            "en": "Buy him a coffee and clear the air"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 3
+            },
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_oferta_otra_empresa",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "money"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          26,
+          58
+        ],
+        "job_any": true,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "Oferta de la competencia",
+        "en": "Offer from a competitor"
+      },
+      "text": {
+        "es": "Una empresa de la competencia te llama a la hora de comer. Ofrecen un veinte por ciento más, pero el equipo tiene fama de trabajar hasta los sábados.",
+        "en": "A rival company calls at lunchtime. They offer twenty per cent more, but the team has a reputation for working Saturdays."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Aceptar la oferta y cambiar de aires",
+            "en": "Accept and move on"
+          },
+          "fx": {
+            "money": 60,
+            "happiness": 1,
+            "health": -1,
+            "flags": [
+              "p3_cambio_empresa"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Usarla para pedir un aumento en tu empresa",
+            "en": "Use it to ask for a raise here"
+          },
+          "fx": {
+            "money": 30,
+            "reputation": 1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Rechazarla y seguir igual",
+            "en": "Decline and stay put"
+          },
+          "fx": {
+            "happiness": 1,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_teletrabajo",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          25,
+          60
+        ],
+        "job_any": true,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "Teletrabajo obligatorio",
+        "en": "Working from home"
+      },
+      "text": {
+        "es": "La empresa te da dos días de teletrabajo a la semana. La silla de la cocina no está pensada para ocho horas y el gato ya conoce el teclado.",
+        "en": "Your employer offers two work-from-home days a week. The kitchen chair was not made for eight hours and the cat already knows the keyboard."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Montar un rincón de trabajo en serio",
+            "en": "Set up a proper workspace"
+          },
+          "fx": {
+            "money": -30,
+            "intelligence": 1,
+            "health": 1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Trabajar desde el sofá",
+            "en": "Work from the sofa"
+          },
+          "fx": {
+            "health": -2,
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir ir siempre a la oficina",
+            "en": "Ask to go to the office every day"
+          },
+          "fx": {
+            "reputation": 1,
+            "health": 1,
+            "happiness": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_despido_improcedente",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "law",
+        "money"
+      ],
+      "rarity": "rare",
+      "once": false,
+      "cooldown": 8,
+      "cond": {
+        "age": [
+          27,
+          60
+        ],
+        "job_any": true,
+        "chance": 0.25
+      },
+      "title": {
+        "es": "Carta de despido",
+        "en": "The dismissal letter"
+      },
+      "text": {
+        "es": "Recursos humanos te cita en una sala pequeña con una carpeta y un abogado. La carta dice «bajo rendimiento» y no menciona ninguno de tus números.",
+        "en": "HR calls you to a small room with a folder and a lawyer. The letter cites “underperformance” and mentions none of your numbers."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Firmar y cobrar la indemnización",
+            "en": "Sign and take the payout"
+          },
+          "fx": {
+            "money": 120,
+            "ops": [
+              "fired"
+            ],
+            "happiness": -2
+          }
+        },
+        {
+          "label": {
+            "es": "Llevarlo a un abogado laboralista",
+            "en": "Take it to an employment lawyer"
+          },
+          "fx": {
+            "money": 50,
+            "intelligence": 2,
+            "happiness": -2,
+            "ops": [
+              "fired"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Negociar quedarte hasta final de mes",
+            "en": "Negotiate to stay until month end"
+          },
+          "fx": {
+            "money": 80,
+            "happiness": -1,
+            "ops": [
+              "fired"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_ere_rumor",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          28,
+          62
+        ],
+        "job_any": true,
+        "chance": 0.35
+      },
+      "title": {
+        "es": "Rumores de recorte",
+        "en": "Cutback rumours"
+      },
+      "text": {
+        "es": "En el pasillo se dice que habrá un ajuste de plantilla antes de Navidad. Nadie ha desmentido nada y el departamento de marketing no contesta.",
+        "en": "The hallway says there will be staff cuts before Christmas. Nobody has denied it and the marketing department is not answering."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Actualizar el currículum por si acaso",
+            "en": "Update your CV just in case"
+          },
+          "fx": {
+            "intelligence": 2,
+            "happiness": -1,
+            "flags": [
+              "p3_cv_listo"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Preguntar directamente a tu jefe",
+            "en": "Ask your boss outright"
+          },
+          "fx": {
+            "reputation": 1,
+            "happiness": 1,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Hacer como si no fuera contigo",
+            "en": "Carry on as if it were not about you"
+          },
+          "fx": {
+            "happiness": 2,
+            "intelligence": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_hora_extra",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "money",
+        "health"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          25,
+          60
+        ],
+        "job_any": true,
+        "chance": 0.5
+      },
+      "title": {
+        "es": "La hora que nadie paga",
+        "en": "The unpaid hour"
+      },
+      "text": {
+        "es": "Tu jefe pide que te quedes hasta cerrar el proyecto. La ley dice que las horas extras se pagan, y la empresa dice que ya están incluidas en el sueldo.",
+        "en": "Your boss asks you to stay late to close the project. The law says overtime gets paid; the company says it is already included in your salary."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Quedarte y apuntar las horas",
+            "en": "Stay and log the hours"
+          },
+          "fx": {
+            "money": 20,
+            "reputation": 1,
+            "happiness": -1,
+            "health": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Quedarte sin decir nada",
+            "en": "Stay without mentioning it"
+          },
+          "fx": {
+            "reputation": 2,
+            "happiness": -2,
+            "health": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Irte a tu hora",
+            "en": "Leave on time"
+          },
+          "fx": {
+            "happiness": 2,
+            "health": 1,
+            "reputation": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_presentacion_cliente",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "fame",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          25,
+          60
+        ],
+        "job_any": true,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "La presentación al cliente",
+        "en": "The client presentation"
+      },
+      "text": {
+        "es": "Te toca presentar la propuesta ante el cliente más importante del año. Diez minutos antes descubres que el proyector no reconoce tu ordenador.",
+        "en": "You have to present the proposal to the year’s most important client. Ten minutes before, you find the projector does not recognise your laptop."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Improvvisar sin diapositivas",
+            "en": "Wing it without slides"
+          },
+          "fx": {
+            "reputation": 3,
+            "happiness": 2,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Enviar el archivo a un compañero",
+            "en": "Send the file to a colleague"
+          },
+          "fx": {
+            "reputation": 1,
+            "rel_kind": {
+              "friend": 2
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir diez minutos para arreglarlo",
+            "en": "Ask for ten minutes to fix it"
+          },
+          "fx": {
+            "intelligence": 1,
+            "happiness": -1,
+            "reputation": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_error_grafico",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "drama"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          25,
+          58
+        ],
+        "job_any": true,
+        "chance": 0.3
+      },
+      "title": {
+        "es": "El error en el informe",
+        "en": "The mistake in the report"
+      },
+      "text": {
+        "es": "Has mandado el informe mensual con una cifra de gastos que tiene un cero de más. El director financiero ya lo ha reenviado a toda la planta.",
+        "en": "You sent the monthly report with an expenses figure that has an extra zero. The finance director has already forwarded it to the whole floor."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Confesar el error de inmediato",
+            "en": "Own up straight away"
+          },
+          "fx": {
+            "reputation": 1,
+            "happiness": -2,
+            "flags": [
+              "p3_error_confesado"
+            ],
+            "chain": [
+              {
+                "id": "p3_rectificar_error",
+                "chance": 0.7
+              }
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Enviar una corrección sin decir nada",
+            "en": "Send a correction quietly"
+          },
+          "fx": {
+            "intelligence": 1,
+            "happiness": -1,
+            "flags": [
+              "p3_error_tapado"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Culpar al programa",
+            "en": "Blame the software"
+          },
+          "fx": {
+            "reputation": -2,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_rectificar_error",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          25,
+          58
+        ],
+        "job_any": true,
+        "flags": [
+          "p3_error_confesado"
+        ],
+        "chance": 0.7
+      },
+      "title": {
+        "es": "Reunión por el cero de más",
+        "en": "Meeting about the extra zero"
+      },
+      "text": {
+        "es": "El director financiero te llama a su despacho y te enseña la cifra errónea en un papel. No parece enfadado, parece divertido.",
+        "en": "The finance director calls you into his office and shows you the wrong figure on paper. He does not look angry; he looks amused."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Explicar cómo lo detectaste",
+            "en": "Explain how you caught it"
+          },
+          "fx": {
+            "reputation": 2,
+            "intelligence": 2,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Ofrecer revisar todos los informes del trimestre",
+            "en": "Offer to check the whole quarter’s reports"
+          },
+          "fx": {
+            "reputation": 2,
+            "money": 20,
+            "health": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Proponer una plantilla con avisos automáticos",
+            "en": "Propose a template with warnings"
+          },
+          "fx": {
+            "intelligence": 3,
+            "reputation": 1,
+            "flags": [
+              "p3_plantilla"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_merito_robado",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          25,
+          60
+        ],
+        "job_any": true,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "La idea que era tuya",
+        "en": "The idea that was yours"
+      },
+      "text": {
+        "es": "En la reunión general, tu jefe presenta como suya la idea que tú le pasaste por correo el mes pasado. Lo hace sin pestañear.",
+        "en": "At the all-hands, your boss presents as his own the idea you emailed him last month. He does it without blinking."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Reclamar tu autoría delante de todos",
+            "en": "Claim authorship in front of everyone"
+          },
+          "fx": {
+            "reputation": 2,
+            "happiness": 2,
+            "rel_kind": {
+              "friend": -1
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Enviarle el correo original a su jefe",
+            "en": "Forward the original email to his boss"
+          },
+          "fx": {
+            "reputation": 1,
+            "intelligence": 2,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Dejarlo pasar y guardar copia",
+            "en": "Let it go and keep a copy"
+          },
+          "fx": {
+            "happiness": -1,
+            "intelligence": 1,
+            "flags": [
+              "p3_prueba_idea"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_entrevista_otra_vez",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          25,
+          60
+        ],
+        "chance": 0.5
+      },
+      "title": {
+        "es": "Entrevista con pregunta trampa",
+        "en": "Interview with a trick question"
+      },
+      "text": {
+        "es": "Una empresa te llama para una entrevista. El entrevistador te pregunta cuál es tu mayor defecto. Sonríe como si la respuesta la tuviera escrita en la frente.",
+        "en": "A company calls you in for an interview. The interviewer asks for your greatest weakness. He smiles as if he had the answer written on his forehead."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Decir «soy demasiado perfeccionista»",
+            "en": "Say “I am too much of a perfectionist”"
+          },
+          "fx": {
+            "reputation": 1,
+            "happiness": 1,
+            "flags": [
+              "p3_busca_trabajo"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Contar un defecto real y cómo lo gestionas",
+            "en": "Name a real weakness and how you handle it"
+          },
+          "fx": {
+            "reputation": 2,
+            "intelligence": 1,
+            "flags": [
+              "p3_busca_trabajo"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Preguntar cuál es el defecto de la empresa",
+            "en": "Ask what the company’s weakness is"
+          },
+          "fx": {
+            "happiness": 2,
+            "reputation": -1,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_sindicato_huelga",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "law",
+        "drama"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          25,
+          60
+        ],
+        "job_any": true,
+        "chance": 0.3
+      },
+      "title": {
+        "es": "Convocatoria de huelga",
+        "en": "Strike called"
+      },
+      "text": {
+        "es": "Los sindicatos convocan una huelga por las condiciones del turno de tarde. En la puerta reparten panfletos y en la oficina nadie se mira a los ojos.",
+        "en": "The unions call a strike over afternoon-shift conditions. Leaflets are handed out at the gate and nobody in the office looks anyone in the eye."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Secundar la huelga",
+            "en": "Join the strike"
+          },
+          "fx": {
+            "happiness": 2,
+            "money": -30,
+            "reputation": 1,
+            "flags": [
+              "p3_huelga"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Ir a trabajar como si nada",
+            "en": "Cross the picket line"
+          },
+          "fx": {
+            "money": 20,
+            "rel_kind": {
+              "friend": -2
+            },
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Hacer de mediador entre empresa y plantilla",
+            "en": "Mediate between management and staff"
+          },
+          "fx": {
+            "reputation": 3,
+            "intelligence": 2,
+            "happiness": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_viaje_trabajo",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "fame",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          25,
+          60
+        ],
+        "job_any": true,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "Viaje de trabajo",
+        "en": "Business trip"
+      },
+      "text": {
+        "es": "Te mandan tres días a otra ciudad para una feria del sector. La empresa paga el hotel y cena, pero el vuelo sale a las seis de la mañana.",
+        "en": "You are sent to another city for three days at a trade fair. The company pays for hotel and dinner, but the flight leaves at six in the morning."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Aprovechar para hacer contactos",
+            "en": "Make as many contacts as you can"
+          },
+          "fx": {
+            "reputation": 2,
+            "intelligence": 1,
+            "money": 20,
+            "health": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Cumplir el horario y dormir en el hotel",
+            "en": "Do the hours and sleep at the hotel"
+          },
+          "fx": {
+            "health": 1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Escaparte a conocer la ciudad",
+            "en": "Slip out to see the city"
+          },
+          "fx": {
+            "happiness": 3,
+            "reputation": -2,
+            "appearance": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_formacion_empresa",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "school"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          25,
+          60
+        ],
+        "job_any": true,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "Curso de formación",
+        "en": "Training course"
+      },
+      "text": {
+        "es": "La empresa ofrece un curso de dos semanas sobre una herramienta nueva. Es en horario de tarde y la mitad de la plantilla ya ha dicho que no.",
+        "en": "The company offers a two-week course on a new tool. It runs in the afternoons and half the staff have already said no."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Apuntarte y sacar la certificación",
+            "en": "Sign up and get certified"
+          },
+          "fx": {
+            "intelligence": 3,
+            "reputation": 2,
+            "happiness": -1,
+            "flags": [
+              "p3_certificado"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Apuntarte solo para faltar menos",
+            "en": "Sign up and skip the boring parts"
+          },
+          "fx": {
+            "happiness": 1,
+            "reputation": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Dejarlo para quien lo necesite",
+            "en": "Leave it to someone who needs it"
+          },
+          "fx": {
+            "happiness": 2,
+            "health": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_conflicto_horario",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "family"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          28,
+          58
+        ],
+        "job_any": true,
+        "chance": 0.45,
+        "has_partner": true
+      },
+      "title": {
+        "es": "Reunión a la hora de la cena",
+        "en": "Meeting at dinner time"
+      },
+      "text": {
+        "es": "Tu jefe convoca una reunión a las siete de la tarde. En casa, alguien te espera con la cena y una historia que solo puedes oír tú.",
+        "en": "Your boss calls a meeting at seven in the evening. At home, someone is waiting with dinner and a story only you can hear."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Quedarte a la reunión y pedir perdón en casa",
+            "en": "Stay for the meeting and apologise at home"
+          },
+          "fx": {
+            "reputation": 1,
+            "money": 15,
+            "rel_kind": {
+              "child": -3
+            },
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Decir que tienes un compromiso familiar",
+            "en": "Say you have a family commitment"
+          },
+          "fx": {
+            "rel_kind": {
+              "child": 4
+            },
+            "happiness": 2,
+            "reputation": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Proponer hacer la reunión por videollamada",
+            "en": "Propose a video call instead"
+          },
+          "fx": {
+            "intelligence": 1,
+            "rel_kind": {
+              "child": 2
+            },
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_ascenso_rapido",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "fame"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          26,
+          55
+        ],
+        "job_min_level": 2,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "El ascenso que llega antes",
+        "en": "The promotion that comes early"
+      },
+      "text": {
+        "es": "Tu jefe dimite sin avisar y la dirección te ofrece su despacho hasta que encuentren a alguien. El «hasta que» puede durar años.",
+        "en": "Your boss resigns without notice and management offers you his office until they find someone. “Until” can last for years."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Aceptar el puesto interino",
+            "en": "Take the interim role"
+          },
+          "fx": {
+            "reputation": 3,
+            "money": 50,
+            "happiness": 2,
+            "flags": [
+              "p3_interino"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir el puesto en firme o nada",
+            "en": "Ask for the job permanently or not at all"
+          },
+          "fx": {
+            "reputation": 1,
+            "intelligence": 2,
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Rechazarlo y seguir de coordinador",
+            "en": "Decline and stay coordinator"
+          },
+          "fx": {
+            "happiness": 1,
+            "health": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_techo_cristal",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "drama"
+      ],
+      "rarity": "rare",
+      "once": false,
+      "cooldown": 8,
+      "cond": {
+        "age": [
+          28,
+          58
+        ],
+        "job_any": true,
+        "career": [
+          "nurse",
+          "teacher",
+          "waiter",
+          "hairdresser",
+          "office_clerk",
+          "chef"
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "El ascenso que no llega",
+        "en": "The promotion that never comes"
+      },
+      "text": {
+        "es": "Llevas cinco años pidiendo la coordinación de tu equipo. Cada vez que hay una plaza, la dirección encuentra «un perfil más adecuado».",
+        "en": "You have been asking to coordinate your team for five years. Every time a post opens, management finds “a more suitable profile”."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Pedir por escrito los motivos",
+            "en": "Ask for the reasons in writing"
+          },
+          "fx": {
+            "intelligence": 2,
+            "reputation": 1,
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Formarte para el puesto que quieres",
+            "en": "Train for the job you want"
+          },
+          "fx": {
+            "intelligence": 2,
+            "money": -30,
+            "reputation": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Buscar trabajo en otro sitio",
+            "en": "Look for work elsewhere"
+          },
+          "fx": {
+            "money": 30,
+            "happiness": 2,
+            "flags": [
+              "p3_busca_ascenso"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_negociar_sueldo",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "money"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          26,
+          60
+        ],
+        "job_any": true,
+        "chance": 0.5
+      },
+      "title": {
+        "es": "La conversación del sueldo",
+        "en": "The salary talk"
+      },
+      "text": {
+        "es": "Tu sueldo lleva tres años sin tocarse. En la reunión anual de evaluación, tu jefe desliza que «el presupuesto está ajustado» antes de que digas nada.",
+        "en": "Your salary has not moved in three years. At the annual review, your boss mentions the “tight budget” before you have said a word."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Llevar una lista de tus logros y pedir un aumento",
+            "en": "Bring a list of achievements and ask for a raise"
+          },
+          "fx": {
+            "money": 40,
+            "reputation": 1,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir más días de vacaciones en su lugar",
+            "en": "Ask for extra holiday instead"
+          },
+          "fx": {
+            "happiness": 2,
+            "health": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Aceptar el presupuesto ajustado",
+            "en": "Accept the tight budget"
+          },
+          "fx": {
+            "happiness": -1,
+            "reputation": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_tecnologia_nueva",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          25,
+          60
+        ],
+        "job_any": true,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "Actualización obligatoria del sistema",
+        "en": "Mandatory system update"
+      },
+      "text": {
+        "es": "La empresa cambia todo el sistema de gestión un viernes por la tarde. El lunes hay que migrar diez años de archivos y nadie sabe dónde está la contraseña del administrador.",
+        "en": "The company switches the whole management system on a Friday afternoon. On Monday ten years of files need migrating and nobody knows the admin password."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Leer el manual y hacer la migración",
+            "en": "Read the manual and do the migration"
+          },
+          "fx": {
+            "intelligence": 2,
+            "reputation": 2,
+            "health": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Llamar al soporte técnico cada hora",
+            "en": "Call IT support every hour"
+          },
+          "fx": {
+            "reputation": 1,
+            "happiness": 1,
+            "money": 10
+          }
+        },
+        {
+          "label": {
+            "es": "Volver al sistema viejo a escondidas",
+            "en": "Secretly go back to the old system"
+          },
+          "fx": {
+            "happiness": 2,
+            "reputation": -1,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_comida_empresa",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          25,
+          60
+        ],
+        "job_any": true,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "Comida de empresa",
+        "en": "Company lunch"
+      },
+      "text": {
+        "es": "Os llevan a un restaurante de menú con mantel de papel. El jefe ocupa la cabecera y reparte las mesas a su antojo.",
+        "en": "You are taken to a set-menu restaurant with paper tablecloths. The boss takes the head of the table and arranges the seating to his liking."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Sentarte al lado del jefe y escuchar",
+            "en": "Sit next to the boss and listen"
+          },
+          "fx": {
+            "reputation": 2,
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Sentarte al fondo con tus compañeros",
+            "en": "Sit at the back with your teammates"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 3
+            },
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir el menú más caro",
+            "en": "Order the most expensive menu"
+          },
+          "fx": {
+            "happiness": 2,
+            "appearance": 1,
+            "reputation": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_chiste_jefe",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          25,
+          60
+        ],
+        "job_any": true,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "El chiste en el momento justo",
+        "en": "The joke at the wrong moment"
+      },
+      "text": {
+        "es": "Tu jefe acaba de anunciar una congelación de sueldos y se queda callado, esperando que alguien diga algo. Tú tienes un chiste en la punta de la lengua.",
+        "en": "Your boss has just announced a pay freeze and goes quiet, waiting for someone to say something. You have a joke on the tip of your tongue."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Soltar el chiste",
+            "en": "Tell the joke"
+          },
+          "fx": {
+            "happiness": 3,
+            "reputation": 1,
+            "rel_kind": {
+              "friend": 2
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Preguntar cuándo se descongela",
+            "en": "Ask when it will thaw"
+          },
+          "fx": {
+            "reputation": 2,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Carraspear y mirar el reloj",
+            "en": "Clear your throat and check the time"
+          },
+          "fx": {
+            "intelligence": 1,
+            "happiness": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_segundo_trabajo",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "money",
+        "health"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          25,
+          55
+        ],
+        "job_any": true,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "El segundo trabajo",
+        "en": "The second job"
+      },
+      "text": {
+        "es": "Un amigo te ofrece unos fines de semana en su taller. Pagan bien, pero llevas meses sin un sábado libre de verdad.",
+        "en": "A friend offers you weekend work in his workshop. It pays well, but you have not had a proper free Saturday in months."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Aceptar y trabajar los sábados",
+            "en": "Accept and work Saturdays"
+          },
+          "fx": {
+            "money": 60,
+            "health": -2,
+            "happiness": -1,
+            "rel_kind": {
+              "friend": 2
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Negociar un sábado sí y otro no",
+            "en": "Negotiate every other Saturday"
+          },
+          "fx": {
+            "money": 30,
+            "health": -1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Rechazarlo y descansar",
+            "en": "Decline and rest"
+          },
+          "fx": {
+            "health": 2,
+            "happiness": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_guardia_nocturna",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "health"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          25,
+          58
+        ],
+        "job_any": true,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "Turno de noche",
+        "en": "Night shift"
+      },
+      "text": {
+        "es": "Tu empresa reorganiza los turnos y te toca el de noche durante un mes. La luz fluorescente de las tres de la mañana tiene un zumbido propio.",
+        "en": "Your company reshuffles the shifts and you get nights for a month. The fluorescent light at three in the morning has a hum of its own."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Aceptar el turno con plus",
+            "en": "Take the shift with the bonus"
+          },
+          "fx": {
+            "money": 35,
+            "health": -2,
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir turnos rotativos",
+            "en": "Ask for rotating shifts"
+          },
+          "fx": {
+            "health": 1,
+            "intelligence": 1,
+            "money": 15
+          }
+        },
+        {
+          "label": {
+            "es": "Negociarte con un compañero que odia las noches",
+            "en": "Swap with a colleague who hates nights"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 2
+            },
+            "happiness": 1,
+            "money": -10
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_reconocimiento_publico",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "fame"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          30,
+          60
+        ],
+        "job_any": true,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "Premio de la empresa",
+        "en": "Company award"
+      },
+      "text": {
+        "es": "Te votan para un premio interno por un proyecto que llevaste a medias con tres personas más. Hay un trofeo de plástico y un discurso.",
+        "en": "You are voted an internal award for a project you ran alongside three other people. There is a plastic trophy and a speech."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Subir a recogerlo y nombrar al equipo",
+            "en": "Accept it and name the team"
+          },
+          "fx": {
+            "reputation": 3,
+            "fame": 1,
+            "rel_kind": {
+              "friend": 3
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Subir y hacer un discurso de diez minutos",
+            "en": "Accept it and give a ten-minute speech"
+          },
+          "fx": {
+            "fame": 2,
+            "reputation": 2,
+            "happiness": 1,
+            "rel_kind": {
+              "friend": -1
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Ceder el premio a un compañero",
+            "en": "Give the award to a teammate"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 4
+            },
+            "happiness": 2,
+            "reputation": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_conflicto_etica",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "law",
+        "drama"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          27,
+          60
+        ],
+        "job_any": true,
+        "chance": 0.3
+      },
+      "title": {
+        "es": "El informe que hay que retocar",
+        "en": "The report that needs touching up"
+      },
+      "text": {
+        "es": "Tu jefe te pide que cambies una cifra de sostenibilidad antes de publicar la memoria anual. Dice que «todos lo hacen» y que es solo un decimal.",
+        "en": "Your boss asks you to tweak a sustainability figure before the annual report goes out. He says “everyone does it” and it is only one decimal."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Negarte a cambiar la cifra",
+            "en": "Refuse to change the figure"
+          },
+          "fx": {
+            "reputation": 2,
+            "happiness": 1,
+            "flags": [
+              "p3_etica"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Cambiarla y callar",
+            "en": "Change it and stay quiet"
+          },
+          "fx": {
+            "money": 30,
+            "happiness": -3,
+            "reputation": -1,
+            "flags": [
+              "p3_cifra_tocada"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir que la orden venga por escrito",
+            "en": "Ask for the order in writing"
+          },
+          "fx": {
+            "intelligence": 2,
+            "reputation": 1,
+            "happiness": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_caja_descuadre",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "humor",
+        "law"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          25,
+          60
+        ],
+        "job_any": true,
+        "chance": 0.35
+      },
+      "title": {
+        "es": "La caja no cuadra",
+        "en": "The till does not add up"
+      },
+      "text": {
+        "es": "Al cerrar la caja faltan cuarenta monedas y en el registro hay un ticket de más. El encargado te pregunta con la mirada antes de hablar.",
+        "en": "At closing time the till is forty coins short and there is one extra receipt in the log. The manager asks with a look before speaking."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Repasar los tickets uno a uno",
+            "en": "Check the receipts one by one"
+          },
+          "fx": {
+            "intelligence": 2,
+            "reputation": 1,
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Poner las cuarenta monedas de tu bolsillo",
+            "en": "Cover the forty coins yourself"
+          },
+          "fx": {
+            "money": -15,
+            "reputation": 2,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Decir que el turno anterior cerró mal",
+            "en": "Say the previous shift closed badly"
+          },
+          "fx": {
+            "reputation": -1,
+            "rel_kind": {
+              "friend": -2
+            },
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_jubilacion_anticipada",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "money",
+        "health"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          58,
+          64
+        ],
+        "job_any": true,
+        "chance": 0.35
+      },
+      "title": {
+        "es": "La oferta de prejubilación",
+        "en": "The early retirement offer"
+      },
+      "text": {
+        "es": "La empresa ofrece salir cinco años antes con el ochenta por ciento del sueldo. La oficina cada vez huele más a cierre y menos a futuro.",
+        "en": "The company offers you the chance to leave five years early on eighty per cent pay. The office smells more of closure and less of future every day."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Aceptar la prejubilación",
+            "en": "Accept early retirement"
+          },
+          "fx": {
+            "money": 80,
+            "happiness": 3,
+            "health": 2,
+            "flags": [
+              "p3_prejubilado"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir quedarte hasta la jubilación",
+            "en": "Ask to stay until retirement"
+          },
+          "fx": {
+            "reputation": 1,
+            "happiness": -1,
+            "money": 30
+          }
+        },
+        {
+          "label": {
+            "es": "Negociar la mitad y trabajar tres días",
+            "en": "Negotiate half the pay and three days"
+          },
+          "fx": {
+            "money": 20,
+            "happiness": 2,
+            "health": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_carta_recomendacion",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          25,
+          60
+        ],
+        "job_any": true,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "La carta de recomendación",
+        "en": "The reference letter"
+      },
+      "text": {
+        "es": "Un antiguo compañero te pide una carta de recomendación para un puesto mejor. Recuerdas que él sí te recomendó a ti, aunque no muy bien.",
+        "en": "A former colleague asks for a reference for a better job. You remember he did recommend you once, though not very well."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Escribir una carta brillante y honesta",
+            "en": "Write a glowing, honest letter"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 3
+            },
+            "reputation": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Escribir algo correcto y breve",
+            "en": "Write something correct and brief"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 1
+            },
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Devolverle el favor que él te hizo",
+            "en": "Return his favour in kind"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": -2
+            },
+            "happiness": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_puesto_directivo",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "fame"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          32,
+          60
+        ],
+        "job_min_level": 2,
+        "chance": 0.35
+      },
+      "title": {
+        "es": "Silla de dirección",
+        "en": "The director’s chair"
+      },
+      "text": {
+        "es": "Queda libre una dirección de área. El puesto tiene equipo a cargo, un presupuesto con números rojos y reuniones que empiezan a las ocho.",
+        "en": "An area director post is open. The job comes with a team to run, a budget in the red and meetings that start at eight."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Presentar candidatura con un plan",
+            "en": "Apply with a plan"
+          },
+          "fx": {
+            "reputation": 3,
+            "money": 60,
+            "health": -2,
+            "happiness": 1,
+            "flags": [
+              "p3_directivo"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir que te cuenten las condiciones primero",
+            "en": "Ask about the conditions first"
+          },
+          "fx": {
+            "intelligence": 2,
+            "reputation": 1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Echar tu nombre a un lado",
+            "en": "Rule yourself out"
+          },
+          "fx": {
+            "health": 1,
+            "happiness": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_cierre_empresa",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "drama",
+        "money"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          35,
+          64
+        ],
+        "job_any": true,
+        "chance": 0.25
+      },
+      "title": {
+        "es": "Cierre de la empresa",
+        "en": "Company closure"
+      },
+      "text": {
+        "es": "Un viernes llega un correo con el asunto «comunicado importante». El lunes la empresa ya no existe, la puerta está cerrada y hay una carta con tu nombre en el suelo.",
+        "en": "A Friday email arrives titled “important announcement”. On Monday the company no longer exists, the door is shut and there is a letter with your name on the floor."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Reclamar tus derechos con todos los compañeros",
+            "en": "Claim your rights together with your colleagues"
+          },
+          "fx": {
+            "money": 70,
+            "reputation": 1,
+            "happiness": -2,
+            "ops": [
+              "fired"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Aceptar lo que ofrecen y pasar página",
+            "en": "Take what is offered and move on"
+          },
+          "fx": {
+            "money": 50,
+            "happiness": -1,
+            "ops": [
+              "fired"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Montar algo por tu cuenta con lo aprendido",
+            "en": "Start something of your own with what you learned"
+          },
+          "fx": {
+            "money": 20,
+            "intelligence": 2,
+            "happiness": 1,
+            "ops": [
+              "fired"
+            ],
+            "flags": [
+              "p3_tras_cierre"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_ascenso_equipo",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          26,
+          60
+        ],
+        "job_any": true,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "Tu compañero asciende",
+        "en": "Your colleague gets promoted"
+      },
+      "text": {
+        "es": "Tu compañero de equipo, el que llegó hace un año, ahora es tu nuevo jefe. Hoy ha pedido que le tutees como siempre.",
+        "en": "Your teammate, who joined a year ago, is now your new boss. Today he asked you to treat him just like before."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Felicitarle de verdad",
+            "en": "Congratulate him sincerely"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 3
+            },
+            "reputation": 1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Pedirle que sea tu mentor",
+            "en": "Ask him to mentor you"
+          },
+          "fx": {
+            "intelligence": 2,
+            "rel_kind": {
+              "friend": 2
+            },
+            "reputation": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Buscar en silencio otros papeles",
+            "en": "Quietly look for other roles"
+          },
+          "fx": {
+            "money": 20,
+            "happiness": -1,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_hipoteca_primera",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "family"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          25,
+          45
+        ],
+        "money_min": 4000,
+        "chance": 0.5
+      },
+      "title": {
+        "es": "La primera hipoteca",
+        "en": "Your first mortgage"
+      },
+      "text": {
+        "es": "El banco te enseña tres ofertas con letra pequeña en tres colores. La del tipo fijo calma, la variable ilusiona y la mixta confunde.",
+        "en": "The bank shows you three offers in three colours with very small print. The fixed rate calms, the variable one excites and the mixed one confuses."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Firmar la hipoteca de tipo fijo",
+            "en": "Sign the fixed-rate mortgage"
+          },
+          "fx": {
+            "money": -150,
+            "happiness": 2,
+            "intelligence": 1,
+            "flags": [
+              "p3_hipoteca_fija"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Firmar la variable y cruzar los dedos",
+            "en": "Sign the variable one and cross your fingers"
+          },
+          "fx": {
+            "money": -100,
+            "happiness": 1,
+            "flags": [
+              "p3_hipoteca_variable"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Seguir de alquiler un año más",
+            "en": "Keep renting for another year"
+          },
+          "fx": {
+            "money": 30,
+            "happiness": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_piso_pequeno",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "family",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          25,
+          45
+        ],
+        "money_min": 3000,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "El piso pequeño",
+        "en": "The small flat"
+      },
+      "text": {
+        "es": "El único piso que te puedes permitir tiene la cocina dentro del salón, una ventana que da a un patio y un dormitorio en forma de pasillo.",
+        "en": "The only flat you can afford has the kitchen inside the living room, a window onto a courtyard and a bedroom shaped like a corridor."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Comprarlo y hacerlo tuyo",
+            "en": "Buy it and make it yours"
+          },
+          "fx": {
+            "money": -120,
+            "happiness": 2,
+            "appearance": 1,
+            "flags": [
+              "p3_piso_propio"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Esperar a encontrar algo mejor",
+            "en": "Wait for something better"
+          },
+          "fx": {
+            "money": 20,
+            "happiness": -1,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Alquilarlo a un estudiante",
+            "en": "Rent it to a student"
+          },
+          "fx": {
+            "money": 40,
+            "intelligence": 1,
+            "flags": [
+              "p3_casero"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_reformar_casa",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          27,
+          60
+        ],
+        "money_min": 2000,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "La reforma del baño",
+        "en": "The bathroom renovation"
+      },
+      "text": {
+        "es": "El fontanero dice que «es cosa de dos días» y que el presupuesto es orientativo. Al tercer día han encontrado humedades y un tubo que no aparece en ningún plano.",
+        "en": "The plumber says it is “a two-day job” and the quote is only a guide. On day three they have found damp and a pipe that appears on no plan."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Pagar lo que pidan y terminar la obra",
+            "en": "Pay whatever it takes and finish"
+          },
+          "fx": {
+            "money": -90,
+            "happiness": 2,
+            "appearance": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Buscar un segundo presupuesto",
+            "en": "Get a second quote"
+          },
+          "fx": {
+            "money": -40,
+            "intelligence": 2,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Dejar la obra a medias",
+            "en": "Leave the work half done"
+          },
+          "fx": {
+            "money": -20,
+            "happiness": -2,
+            "appearance": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_vecino_ruidoso",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "drama",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          25,
+          65
+        ],
+        "chance": 0.5
+      },
+      "title": {
+        "es": "El vecino de arriba",
+        "en": "The upstairs neighbour"
+      },
+      "text": {
+        "es": "El vecino de arriba ha descubierto el bajo eléctrico y ensaya de once a doce y media de la noche. Tu techo vibra cada vez que toca la cuerda gorda.",
+        "en": "The upstairs neighbour has discovered the bass guitar and rehearses from eleven to half past midnight. Your ceiling vibrates every time he hits the fat string."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Subir y hablar con educación",
+            "en": "Go up and talk politely"
+          },
+          "fx": {
+            "happiness": 1,
+            "rel_kind": {
+              "friend": 1
+            },
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Llamar a la policía",
+            "en": "Call the police"
+          },
+          "fx": {
+            "happiness": 2,
+            "reputation": -1,
+            "health": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Comprarte unos tapones y un bajo",
+            "en": "Buy earplugs and a bass"
+          },
+          "fx": {
+            "money": -30,
+            "happiness": 2,
+            "appearance": 1,
+            "flags": [
+              "p3_vecino_bajo"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_comunidad_reunion",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          25,
+          65
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "Junta de vecinos",
+        "en": "Residents’ meeting"
+      },
+      "text": {
+        "es": "La junta de vecinos se reúne para decidir si se cambia el portero automático. Hay tres propuestas, dos insultos y una cuota extra.",
+        "en": "The residents’ association meets to decide whether to replace the intercom. There are three proposals, two insults and an extra fee."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Presentarte a presidente",
+            "en": "Stand for chairperson"
+          },
+          "fx": {
+            "reputation": 3,
+            "happiness": -1,
+            "money": -20
+          }
+        },
+        {
+          "label": {
+            "es": "Votar la opción más barata",
+            "en": "Vote for the cheapest option"
+          },
+          "fx": {
+            "money": 10,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "No ir y enterarte por el grupo",
+            "en": "Skip it and hear about it in the group chat"
+          },
+          "fx": {
+            "happiness": 1,
+            "reputation": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_alquiler_subida",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          25,
+          55
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "Subida del alquiler",
+        "en": "Rent increase"
+      },
+      "text": {
+        "es": "El casero te escribe por primera vez en dos años para decir que el alquiler sube «por la inflación y por el esfuerzo que hace él».",
+        "en": "Your landlord writes to you for the first time in two years to say the rent is going up “because of inflation and because of the effort he makes”."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Negociar una subida menor",
+            "en": "Negotiate a smaller increase"
+          },
+          "fx": {
+            "money": -20,
+            "intelligence": 1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Aceptar y quedarte",
+            "en": "Accept and stay"
+          },
+          "fx": {
+            "money": -40,
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Buscar otro piso",
+            "en": "Look for another flat"
+          },
+          "fx": {
+            "money": -30,
+            "happiness": -2,
+            "health": -1,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_coche_nuevo",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          26,
+          58
+        ],
+        "money_min": 3500,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "El coche nuevo",
+        "en": "The new car"
+      },
+      "text": {
+        "es": "El vendedor dice que este mes hay una promoción que «no se repetirá». El coche huele a plástico nuevo y tiene una pantalla que parece una tablet.",
+        "en": "The salesperson says this month’s deal “will not be repeated”. The car smells of new plastic and has a screen that looks like a tablet."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Comprarlo al contado",
+            "en": "Buy it outright"
+          },
+          "fx": {
+            "money": -200,
+            "happiness": 3,
+            "appearance": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Financiarlo a tres años",
+            "en": "Finance it over three years"
+          },
+          "fx": {
+            "money": -60,
+            "happiness": 2,
+            "appearance": 1,
+            "flags": [
+              "p3_coche_financiado"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Seguir con el coche viejo",
+            "en": "Keep the old car"
+          },
+          "fx": {
+            "money": 20,
+            "happiness": -1,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_taller_mecanico",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          25,
+          65
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "El presupuesto del taller",
+        "en": "The garage quote"
+      },
+      "text": {
+        "es": "El mecánico hace una mueca, chasquea la lengua y dice que «ahí hay más de lo que parece». El presupuesto cabe en dos servilletas.",
+        "en": "The mechanic winces, clicks his tongue and says there is “more to it than it looks”. The quote fits on two napkins."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Pagar la reparación completa",
+            "en": "Pay for the full repair"
+          },
+          "fx": {
+            "money": -70,
+            "happiness": 1,
+            "health": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir solo lo urgente",
+            "en": "Ask for only the urgent part"
+          },
+          "fx": {
+            "money": -30,
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir una segunda opinión",
+            "en": "Get a second opinion"
+          },
+          "fx": {
+            "money": -20,
+            "intelligence": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_bolsa_principiante",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          25,
+          60
+        ],
+        "money_min": 1500,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "Tu primera inversión en bolsa",
+        "en": "Your first stock purchase"
+      },
+      "text": {
+        "es": "Abres la aplicación del banco y hay un botón verde que dice «invertir». Un amigo te recomienda una empresa que «solo puede subir».",
+        "en": "You open the bank app and there is a green button that says “invest”. A friend recommends a company that “can only go up”."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Comprar la empresa de tu amigo",
+            "en": "Buy your friend’s company"
+          },
+          "fx": {
+            "money": -80,
+            "intelligence": 1,
+            "happiness": 1,
+            "flags": [
+              "p3_bolsa"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Comprar un fondo indexado y olvidarte",
+            "en": "Buy an index fund and forget it"
+          },
+          "fx": {
+            "money": -60,
+            "intelligence": 2,
+            "happiness": 1,
+            "flags": [
+              "p3_bolsa"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Dejarlo en la cuenta a la vista",
+            "en": "Leave it in the current account"
+          },
+          "fx": {
+            "money": 20,
+            "health": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_broker_llamada",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "law",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          28,
+          65
+        ],
+        "money_min": 1000,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "La llamada del asesor",
+        "en": "The adviser’s call"
+      },
+      "text": {
+        "es": "Un hombre muy entusiasta te llama de un fondo de inversión. Dice que tu dinero «está dormido» y que él puede despertarlo con una rentabilidad garantizada.",
+        "en": "A very enthusiastic man calls from an investment fund. He says your money is “asleep” and he can wake it up with a guaranteed return."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Pedir la información por escrito",
+            "en": "Ask for the information in writing"
+          },
+          "fx": {
+            "intelligence": 2,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Invertir una cantidad pequeña",
+            "en": "Invest a small amount"
+          },
+          "fx": {
+            "money": -50,
+            "happiness": 1,
+            "intelligence": -1,
+            "flags": [
+              "p3_fondo_dudoso"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Colgar y bloquear el número",
+            "en": "Hang up and block the number"
+          },
+          "fx": {
+            "money": 10,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_negocio_propio",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "work",
+        "fame"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          27,
+          58
+        ],
+        "money_min": 2500,
+        "chance": 0.35
+      },
+      "title": {
+        "es": "Montar tu propio negocio",
+        "en": "Starting your own business"
+      },
+      "text": {
+        "es": "Tienes un local pequeño, un nombre pensado y unos ahorros que alcanzan para seis meses de alquiler. Tu jefe aún no sabe nada.",
+        "en": "You have a small premises, a name in mind and savings that cover six months of rent. Your boss does not know yet."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Dejar el trabajo y abrir el negocio",
+            "en": "Quit your job and open the business"
+          },
+          "fx": {
+            "money": -150,
+            "reputation": 2,
+            "happiness": 3,
+            "ops": [
+              "fired"
+            ],
+            "flags": [
+              "p3_negocio_montado"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Abrirlo los fines de semana primero",
+            "en": "Open at weekends first"
+          },
+          "fx": {
+            "money": -80,
+            "health": -2,
+            "happiness": 2,
+            "flags": [
+              "p3_negocio_montado"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Escribir el plan y aparcarlo",
+            "en": "Write the plan and shelve it"
+          },
+          "fx": {
+            "intelligence": 2,
+            "money": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_socio_farol",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "work",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": true,
+      "target": "friend",
+      "cond": {
+        "age": [
+          27,
+          58
+        ],
+        "flags": [
+          "p3_negocio_montado"
+        ],
+        "chance": 0.6
+      },
+      "title": {
+        "es": "El socio que no aparece",
+        "en": "The silent partner"
+      },
+      "text": {
+        "es": "{name} se metió contigo en el negocio y cada vez viene menos por el local. Ayer te pidió su parte de los beneficios por mensaje.",
+        "en": "{name} joined you in the business and shows up at the shop less and less. Yesterday they texted you for their share of the profits."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Comprarle su parte",
+            "en": "Buy out their share"
+          },
+          "fx": {
+            "money": -100,
+            "happiness": -1,
+            "rel_kind": {
+              "friend": 1
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Poner las condiciones por escrito",
+            "en": "Put the terms in writing"
+          },
+          "fx": {
+            "intelligence": 2,
+            "reputation": 1,
+            "rel_kind": {
+              "friend": -1
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Cerrar el negocio y repartir pérdidas",
+            "en": "Close up and split the losses"
+          },
+          "fx": {
+            "money": 30,
+            "happiness": -2,
+            "rel_kind": {
+              "friend": -3
+            },
+            "flags": [
+              "p3_negocio_cerrado"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_impuestos_sorpresa",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "law"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          26,
+          64
+        ],
+        "chance": 0.5
+      },
+      "title": {
+        "es": "La carta de Hacienda",
+        "en": "The tax office letter"
+      },
+      "text": {
+        "es": "Llega una carta con un membrete serio que dice que este año te toca pagar más de lo previsto. La fecha límite es el jueves.",
+        "en": "A letter with a serious letterhead says you owe more than expected this year. The deadline is Thursday."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Pagar de una vez y olvidarte",
+            "en": "Pay it all at once and forget it"
+          },
+          "fx": {
+            "money": -80,
+            "happiness": -1,
+            "health": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Revisarlo con un asesor",
+            "en": "Go through it with an accountant"
+          },
+          "fx": {
+            "money": -50,
+            "intelligence": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir fraccionamiento",
+            "en": "Ask to pay in instalments"
+          },
+          "fx": {
+            "money": -60,
+            "happiness": 1,
+            "flags": [
+              "p3_hacienda_plazos"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_herencia_tia",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "family"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          30,
+          60
+        ],
+        "chance": 0.3
+      },
+      "title": {
+        "es": "La herencia de la tía",
+        "en": "Your aunt’s inheritance"
+      },
+      "text": {
+        "es": "Tu tía abuela ha dejado un sobre con tu nombre y una nota que dice «para que no lo malgastes». Dentro hay un cheque y una pulsera de bisutería.",
+        "en": "Your great-aunt left an envelope with your name and a note reading “so you do not waste it”. Inside there is a cheque and a costume jewellery bracelet."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Ingresarlo y ahorrar la mitad",
+            "en": "Bank it and save half"
+          },
+          "fx": {
+            "money": 200,
+            "intelligence": 1,
+            "flags": [
+              "p3_ahorro"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Gastarlo en un viaje en familia",
+            "en": "Spend it on a family trip"
+          },
+          "fx": {
+            "money": 60,
+            "happiness": 4,
+            "rel_kind": {
+              "any": 2
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Repartirlo con tus primos",
+            "en": "Share it with your cousins"
+          },
+          "fx": {
+            "money": 80,
+            "rel_kind": {
+              "sibling": 3
+            },
+            "happiness": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_estafa_telefonica",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "law",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          28,
+          70
+        ],
+        "chance": 0.5
+      },
+      "title": {
+        "es": "La llamada del banco que no es el banco",
+        "en": "The bank call that is not your bank"
+      },
+      "text": {
+        "es": "Te llama una voz muy amable que dice ser del banco. Asegura que han detectado un cargo sospechoso y que necesitan un código que acabas de recibir por mensaje.",
+        "en": "A very friendly voice calls claiming to be from your bank. They say they spotted a suspicious charge and need a code you have just received by text."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Colgar y llamar al número de tu tarjeta",
+            "en": "Hang up and call the number on your card"
+          },
+          "fx": {
+            "intelligence": 2,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Darle el código para «bloquear el cargo»",
+            "en": "Give them the code to “block the charge”"
+          },
+          "fx": {
+            "money": -150,
+            "happiness": -3,
+            "intelligence": -1,
+            "flags": [
+              "p3_estafado"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Preguntarle cuánto gana por cada estafa",
+            "en": "Ask how much he earns per scam"
+          },
+          "fx": {
+            "happiness": 2,
+            "reputation": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_tarjeta_clonada",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "law",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          25,
+          65
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "Un cargo que no reconoces",
+        "en": "A charge you do not recognise"
+      },
+      "text": {
+        "es": "En el extracto aparece un pago de hace dos semanas en una gasolinera a trescientos kilómetros. Tú ese día estabas en casa con gripe.",
+        "en": "Your statement shows a payment from two weeks ago at a petrol station three hundred kilometres away. That day you were at home with flu."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Cancelar la tarjeta y reclamar",
+            "en": "Cancel the card and dispute it"
+          },
+          "fx": {
+            "intelligence": 2,
+            "happiness": 1,
+            "money": -10
+          }
+        },
+        {
+          "label": {
+            "es": "Dejarlo pasar porque es poco dinero",
+            "en": "Let it go because it is not much"
+          },
+          "fx": {
+            "money": -30,
+            "happiness": -1,
+            "intelligence": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Contarlo en el grupo de vecinos",
+            "en": "Post about it in the neighbours’ group"
+          },
+          "fx": {
+            "reputation": 1,
+            "rel_kind": {
+              "friend": 2
+            },
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_filtracion_tejado",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          26,
+          65
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "La mancha en el techo",
+        "en": "The stain on the ceiling"
+      },
+      "text": {
+        "es": "Hay una mancha marrón en el techo del pasillo que crece como un país en un mapa antiguo. Cuando llueve, suena a cubo.",
+        "en": "There is a brown stain on the hallway ceiling growing like a country on an old map. When it rains, it sounds like a bucket."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Llamar a un tejador de urgencia",
+            "en": "Call a roofer out of hours"
+          },
+          "fx": {
+            "money": -90,
+            "happiness": 1,
+            "health": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Subir al tejado tú mismo",
+            "en": "Climb up and fix it yourself"
+          },
+          "fx": {
+            "money": -30,
+            "health": -2,
+            "intelligence": 1,
+            "flags": [
+              "p3_tejado_bricolaje"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Poner un cubo y esperar a que escampe",
+            "en": "Put a bucket down and wait for it to dry"
+          },
+          "fx": {
+            "money": 10,
+            "happiness": -1,
+            "health": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_mudanza_casa_grande",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "family"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          30,
+          55
+        ],
+        "money_min": 6000,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "La casa más grande",
+        "en": "The bigger house"
+      },
+      "text": {
+        "es": "Habéis visto una casa con un jardín pequeño y una habitación de más. La hipoteca sería un tercio más alta y la mudanza empieza a las siete.",
+        "en": "You have seen a house with a small garden and one room too many. The mortgage would be a third higher and the move starts at seven."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Mudaros a la casa grande",
+            "en": "Move into the big house"
+          },
+          "fx": {
+            "money": -180,
+            "happiness": 3,
+            "appearance": 1,
+            "flags": [
+              "p3_casa_grande"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Quedaros y ampliar la cocina",
+            "en": "Stay and extend the kitchen"
+          },
+          "fx": {
+            "money": -60,
+            "happiness": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Alquilarla como inversión",
+            "en": "Buy it to rent out"
+          },
+          "fx": {
+            "money": -150,
+            "intelligence": 2,
+            "flags": [
+              "p3_casero"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_alquilar_habitacion",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          27,
+          60
+        ],
+        "chance": 0.4
+      },
+      "title": {
+        "es": "Alquilar la habitación libre",
+        "en": "Renting out the spare room"
+      },
+      "text": {
+        "es": "Te sobra una habitación y la hipoteca no se paga sola. Los tres candidatos son: un estudiante tímido, un músico y una persona que pregunta si puede traer su serpiente.",
+        "en": "You have a spare room and the mortgage does not pay itself. The three candidates are: a shy student, a musician and someone who asks if they can bring their snake."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Al estudiante tímido",
+            "en": "The shy student"
+          },
+          "fx": {
+            "money": 40,
+            "happiness": 1,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Al músico",
+            "en": "The musician"
+          },
+          "fx": {
+            "money": 35,
+            "happiness": 2,
+            "rel_kind": {
+              "friend": 2
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "A la persona de la serpiente",
+            "en": "The person with the snake"
+          },
+          "fx": {
+            "money": 50,
+            "happiness": 2,
+            "appearance": 1,
+            "flags": [
+              "p3_serpiente_inquilina"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_fondo_emergencia",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          26,
+          60
+        ],
+        "money_min": 1000,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "El colchón de emergencia",
+        "en": "The emergency cushion"
+      },
+      "text": {
+        "es": "Un artículo dice que hay que tener seis meses de gastos ahorrados. Tú tienes dos y una lavadora que hace un ruido raro.",
+        "en": "An article says you should keep six months of expenses saved. You have two and a washing machine that makes a strange noise."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Apartar tres meses y no tocarlos",
+            "en": "Set aside three months and do not touch it"
+          },
+          "fx": {
+            "money": 35,
+            "intelligence": 2,
+            "flags": [
+              "p3_ahorro"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Invertir ese dinero para que crezca",
+            "en": "Invest it so it grows"
+          },
+          "fx": {
+            "money": 10,
+            "happiness": 1,
+            "flags": [
+              "p3_bolsa"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Cambiar la lavadora antes de que muera",
+            "en": "Replace the washing machine before it dies"
+          },
+          "fx": {
+            "money": -70,
+            "happiness": 2,
+            "health": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_averia_carretera",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "health",
+        "humor"
+      ],
+      "rarity": "rare",
+      "once": false,
+      "cooldown": 6,
+      "cond": {
+        "age": [
+          26,
+          68
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "Avería en la carretera",
+        "en": "Breakdown on the road"
+      },
+      "text": {
+        "es": "El coche hace un ruido metálico y se para en el arcén de una carretera comarcal. Son las diez de la noche y la grúa tarda cuarenta minutos.",
+        "en": "The car makes a metallic noise and dies on the hard shoulder of a country road. It is ten at night and the tow truck is forty minutes away."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Esperar dentro con el triángulo puesto",
+            "en": "Wait inside with the warning triangle out"
+          },
+          "fx": {
+            "health": 1,
+            "money": -40,
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Intentar arreglarlo con la linterna del móvil",
+            "en": "Try to fix it with your phone torch"
+          },
+          "fx": {
+            "intelligence": 2,
+            "health": -1,
+            "money": -20
+          }
+        },
+        {
+          "label": {
+            "es": "Hacer dedo para que alguien te lleve",
+            "en": "Hitch a lift"
+          },
+          "fx": {
+            "health": -2,
+            "happiness": 1,
+            "death_risk": 0.01,
+            "money": -30
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_cripto_auge",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "absurd"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "cond": {
+        "age": [
+          27,
+          55
+        ],
+        "money_min": 1200,
+        "chance": 0.35
+      },
+      "title": {
+        "es": "Todo el mundo habla de cripto",
+        "en": "Everyone is talking crypto"
+      },
+      "text": {
+        "es": "En la cena de empresa solo se habla de una moneda que ha subido un seiscientos por ciento. Tu cuñado ya se ha comprado un coche «con las ganancias».",
+        "en": "At the company dinner everyone talks about a coin that is up six hundred per cent. Your brother-in-law has already bought a car “with the profits”."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Meter una parte importante de tus ahorros",
+            "en": "Put in a big chunk of your savings"
+          },
+          "fx": {
+            "money": -150,
+            "happiness": 2,
+            "flags": [
+              "p3_cripto_compra"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Comprar una cantidad testimonial",
+            "en": "Buy a token amount"
+          },
+          "fx": {
+            "money": -30,
+            "intelligence": 1,
+            "flags": [
+              "p3_cripto_compra"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Escuchar y no invertir",
+            "en": "Listen and stay out"
+          },
+          "fx": {
+            "intelligence": 2,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_negocio_vecino",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          28,
+          60
+        ],
+        "money_min": 1500,
+        "chance": 0.35
+      },
+      "title": {
+        "es": "El negocio del vecino",
+        "en": "The neighbour’s venture"
+      },
+      "text": {
+        "es": "Tu vecino abre una tienda de máquinas de café automáticas y busca inversores «de confianza». Te ha enseñado una hoja de cálculo y mucha ilusión.",
+        "en": "Your neighbour is opening a self-service coffee machine shop and is looking for “trusted” investors. He shows you a spreadsheet and a lot of enthusiasm."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Invertir una cantidad pequeña",
+            "en": "Invest a small amount"
+          },
+          "fx": {
+            "money": -60,
+            "happiness": 2,
+            "reputation": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Prestarle tu tiempo como asesor",
+            "en": "Lend him your time as an adviser"
+          },
+          "fx": {
+            "rel_kind": {
+              "friend": 2
+            },
+            "intelligence": 1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Decirle que no con una excusa amable",
+            "en": "Politely turn him down"
+          },
+          "fx": {
+            "money": 10,
+            "reputation": -1,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_seguro_hogar",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "law"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          26,
+          65
+        ],
+        "chance": 0.4
+      },
+      "title": {
+        "es": "Renovar el seguro de casa",
+        "en": "Renewing the home insurance"
+      },
+      "text": {
+        "es": "La renovación del seguro llega con un recargo por «cobertura ampliada». En la letra pequeña hay una exclusión por inundación que te parece importante.",
+        "en": "The insurance renewal arrives with a surcharge for “extended cover”. In the small print there is a flood exclusion that strikes you as important."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Llamar y pedir que quiten la exclusión",
+            "en": "Call and ask them to remove the exclusion"
+          },
+          "fx": {
+            "money": -30,
+            "intelligence": 2,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Firmar la renovación tal cual",
+            "en": "Sign the renewal as it is"
+          },
+          "fx": {
+            "money": -40,
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Buscar otra aseguradora",
+            "en": "Look for another insurer"
+          },
+          "fx": {
+            "money": -20,
+            "intelligence": 1,
+            "health": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_compra_impulso",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          25,
+          60
+        ],
+        "chance": 0.5
+      },
+      "title": {
+        "es": "Esa cosa que no necesitas",
+        "en": "That thing you do not need"
+      },
+      "text": {
+        "es": "En la tienda de la esquina hay una freidora de aire en oferta, una máquina de coser y una lámpara de pie con forma de cactus. Todo brilla.",
+        "en": "The corner shop has an air fryer on sale, a sewing machine and a floor lamp shaped like a cactus. Everything shines."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Comprar la freidora de aire",
+            "en": "Buy the air fryer"
+          },
+          "fx": {
+            "money": -40,
+            "happiness": 2,
+            "health": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Comprar la lámpara de cactus",
+            "en": "Buy the cactus lamp"
+          },
+          "fx": {
+            "money": -30,
+            "happiness": 3,
+            "appearance": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Salir de la tienda con las manos vacías",
+            "en": "Leave the shop empty-handed"
+          },
+          "fx": {
+            "money": 15,
+            "intelligence": 1,
+            "happiness": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_rebajas_online",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          25,
+          60
+        ],
+        "chance": 0.5
+      },
+      "title": {
+        "es": "Rebajas en la pantalla",
+        "en": "Online sales"
+      },
+      "text": {
+        "es": "La web de siempre anuncia descuentos durante veinticuatro horas y un contador rojo que baja segundo a segundo. Tu cesta ya lleva seis artículos.",
+        "en": "The usual website is running a twenty-four-hour sale with a red countdown ticking down. Your basket already has six items."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Pagar la cesta entera antes de que acabe el contador",
+            "en": "Pay for the whole basket before the timer ends"
+          },
+          "fx": {
+            "money": -70,
+            "happiness": 2,
+            "appearance": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Quitar la mitad de la cesta y pagar",
+            "en": "Empty half the basket and pay"
+          },
+          "fx": {
+            "money": -30,
+            "happiness": 1,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Cerrar la pestaña y esperar a mañana",
+            "en": "Close the tab and wait until tomorrow"
+          },
+          "fx": {
+            "money": 10,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_prestamo_familiar",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "family",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 6,
+      "target": "sibling",
+      "cond": {
+        "age": [
+          27,
+          60
+        ],
+        "money_min": 800,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "El préstamo de un hermano",
+        "en": "A loan from a sibling"
+      },
+      "text": {
+        "es": "{name} te pide dinero «hasta el mes que viene» para arreglar el coche. Lo dice sin mirarte a los ojos y con las manos en los bolsillos.",
+        "en": "{name} asks for money “until next month” to fix the car. They say it without meeting your eyes and with their hands in their pockets."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Prestarle lo que pide",
+            "en": "Lend the full amount"
+          },
+          "fx": {
+            "money": -60,
+            "rel_kind": {
+              "sibling": 3
+            },
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Prestarle la mitad y poner fecha",
+            "en": "Lend half and set a date"
+          },
+          "fx": {
+            "money": -30,
+            "rel_kind": {
+              "sibling": 1
+            },
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Decirle que no tienes dinero",
+            "en": "Say you have no money"
+          },
+          "fx": {
+            "rel_kind": {
+              "sibling": -3
+            },
+            "happiness": -1,
+            "money": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_hipoteca_variable",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "drama"
+      ],
+      "rarity": "rare",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          27,
+          58
+        ],
+        "flags": [
+          "p3_hipoteca_variable"
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "Revisión de la hipoteca variable",
+        "en": "Variable mortgage review"
+      },
+      "text": {
+        "es": "El banco te escribe para decirte que tu cuota sube porque «el euríbor se ha portado mal». Tu sueldo no ha subido porque «el presupuesto está ajustado».",
+        "en": "The bank writes to say your payment is going up because “the rate has behaved badly”. Your salary has not gone up because “the budget is tight”."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Pagar la cuota y apretarte el cinturón",
+            "en": "Pay the new amount and tighten your belt"
+          },
+          "fx": {
+            "money": -70,
+            "happiness": -2,
+            "health": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Negociar que te cambien a tipo fijo",
+            "en": "Negotiate a switch to a fixed rate"
+          },
+          "fx": {
+            "money": -40,
+            "intelligence": 2,
+            "flags": [
+              "p3_hipoteca_fija"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Llamar al banco en la radio de la empresa",
+            "en": "Call the bank on the company radio"
+          },
+          "fx": {
+            "happiness": 2,
+            "reputation": -1,
+            "money": -50
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_inflacion_compra",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          25,
+          70
+        ],
+        "chance": 0.5
+      },
+      "title": {
+        "es": "La cesta de la compra",
+        "en": "The weekly shop"
+      },
+      "text": {
+        "es": "El mismo carro de la compra cuesta ahora un diez por ciento más y lleva una bolsa menos de arroz. La cuajada viene en un envase más pequeño y al mismo precio.",
+        "en": "The same shopping trolley costs ten per cent more and has one fewer bag of rice. The yoghurt comes in a smaller pot at the same price."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Cambiar de supermercado y comparar precios",
+            "en": "Switch supermarkets and compare prices"
+          },
+          "fx": {
+            "intelligence": 2,
+            "money": 25,
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Comprar marca blanca y olvidarte",
+            "en": "Buy the own brand and forget it"
+          },
+          "fx": {
+            "money": 20,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Seguir comprando lo mismo sin mirar",
+            "en": "Keep buying the same without looking"
+          },
+          "fx": {
+            "money": -30,
+            "happiness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_herencia_pleito",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "family",
+        "law"
+      ],
+      "rarity": "rare",
+      "once": true,
+      "target": "sibling",
+      "cond": {
+        "age": [
+          35,
+          65
+        ],
+        "chance": 0.3
+      },
+      "title": {
+        "es": "El reparto de la casa del pueblo",
+        "en": "Dividing the old house"
+      },
+      "text": {
+        "es": "La casa de los abuelos se queda vacía y {name} quiere venderla ya. Tú quieres guardarla y el notario ya ha puesto hora para la firma.",
+        "en": "The grandparents’ house is empty and {name} wants to sell it now. You want to keep it and the notary has already booked the signing."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Vender y repartir el dinero",
+            "en": "Sell and split the money"
+          },
+          "fx": {
+            "money": 120,
+            "rel_kind": {
+              "sibling": 3
+            },
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Comprarle su parte y quedarte la casa",
+            "en": "Buy out their share and keep the house"
+          },
+          "fx": {
+            "money": -100,
+            "happiness": 3,
+            "rel_kind": {
+              "sibling": 1
+            },
+            "flags": [
+              "p3_casa_pueblo"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Llevarlo a juicio",
+            "en": "Take it to court"
+          },
+          "fx": {
+            "money": -60,
+            "happiness": -2,
+            "rel_kind": {
+              "sibling": -4
+            },
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_fondo_inversion",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          28,
+          60
+        ],
+        "money_min": 2500,
+        "chance": 0.4
+      },
+      "title": {
+        "es": "El fondo del banco",
+        "en": "The bank’s fund"
+      },
+      "text": {
+        "es": "El director de tu sucursal te recomienda un fondo «conservador» con una comisión que aparece en la página cuatro. Te habla de tu jubilación como si fuera mañana.",
+        "en": "Your branch manager recommends a “conservative” fund with a fee listed on page four. He talks about your retirement as if it were tomorrow."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Contratar el fondo del banco",
+            "en": "Take the bank’s fund"
+          },
+          "fx": {
+            "money": -80,
+            "happiness": 1,
+            "flags": [
+              "p3_fondo_banco"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Preguntar por la comisión y comparar",
+            "en": "Ask about the fee and compare"
+          },
+          "fx": {
+            "intelligence": 2,
+            "money": 20
+          }
+        },
+        {
+          "label": {
+            "es": "Abrir un plan de ahorro propio",
+            "en": "Open your own savings plan"
+          },
+          "fx": {
+            "money": 30,
+            "intelligence": 2,
+            "flags": [
+              "p3_ahorro"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_nomina_extra",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "work",
+        "money"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": {
+        "age": [
+          25,
+          62
+        ],
+        "job_any": true,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "La paga extra",
+        "en": "The extra pay"
+      },
+      "text": {
+        "es": "Este mes cobras la paga extra y la cuenta bancaria tiene un número más largo de lo normal. Tu pareja ya ha visto una oferta de viaje y tú una de televisores.",
+        "en": "This month you get the extra pay and your bank balance has a longer number than usual. Your partner has already spotted a holiday deal and you have spotted a TV."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Ingresarla en el ahorro",
+            "en": "Put it into savings"
+          },
+          "fx": {
+            "money": 60,
+            "intelligence": 1,
+            "flags": [
+              "p3_ahorro"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Pagar deudas pendientes",
+            "en": "Pay off pending debts"
+          },
+          "fx": {
+            "money": 20,
+            "happiness": 2,
+            "health": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Gastarla en un capricho",
+            "en": "Spend it on a treat"
+          },
+          "fx": {
+            "money": -20,
+            "happiness": 3,
+            "appearance": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_venta_online",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": {
+        "age": [
+          25,
+          65
+        ],
+        "chance": 0.45
+      },
+      "title": {
+        "es": "Vender lo que ya no usas",
+        "en": "Selling what you no longer use"
+      },
+      "text": {
+        "es": "El trastero está lleno de cosas que «algún día» ibas a usar. Pones una foto de una bicicleta estática en una aplicación de segunda mano.",
+        "en": "The storage room is full of things you were going to use “some day”. You post a photo of an exercise bike on a second-hand app."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Venderlo todo poco a poco",
+            "en": "Sell it all bit by bit"
+          },
+          "fx": {
+            "money": 45,
+            "happiness": 1,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Regalarlo a quien más lo necesite",
+            "en": "Give it to someone who needs it"
+          },
+          "fx": {
+            "reputation": 2,
+            "happiness": 3
+          }
+        },
+        {
+          "label": {
+            "es": "Volver a guardarlo «por si acaso»",
+            "en": "Put it back “just in case”"
+          },
+          "fx": {
+            "happiness": -1,
+            "intelligence": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3_cheque_regalo",
+      "stage": [
+        "adult"
+      ],
+      "tags": [
+        "money",
+        "family",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          27,
+          62
+        ],
+        "chance": 0.35
+      },
+      "title": {
+        "es": "El cheque dentro de la tarjeta",
+        "en": "The cheque inside the card"
+      },
+      "text": {
+        "es": "Para tu cumpleaños, tus padres te dan una tarjeta con un cheque dentro. «Para lo que necesites», dicen, y te miran como si acabaras de cumplir diez años.",
+        "en": "For your birthday your parents give you a card with a cheque inside. “For whatever you need,” they say, looking at you as if you had just turned ten."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Guardarlo sin tocarlo",
+            "en": "Put it away untouched"
+          },
+          "fx": {
+            "money": 80,
+            "intelligence": 1,
+            "flags": [
+              "p3_ahorro"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Invitarlos a comer con parte del dinero",
+            "en": "Take them to lunch with part of it"
+          },
+          "fx": {
+            "money": 30,
+            "happiness": 3,
+            "rel_kind": {
+              "parent": 3
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Perderlo en un cajón",
+            "en": "Lose it in a drawer"
+          },
+          "fx": {
+            "money": -5,
+            "happiness": -1
+          }
+        }
+      ]
+    }
+  ]
+}
