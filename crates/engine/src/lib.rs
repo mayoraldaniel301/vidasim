@@ -75,6 +75,25 @@ impl Engine {
         self.game.view().to_string()
     }
 
+    /// Resumen mínimo para bucles de simulación: mucho más ligero que `view`.
+    pub fn status(&self) -> String {
+        let s = &self.game.s;
+        let pending: Vec<Value> = s
+            .pending
+            .iter()
+            .map(|p| json!({ "event_id": p.event_id, "target_name": p.target_name }))
+            .collect();
+        let interview = s.interview.as_ref().map(|iv| json!({ "questions": iv.questions }));
+        json!({
+            "alive": s.alive,
+            "age": s.age,
+            "can_tick": s.can_play_events(),
+            "pending": pending,
+            "interview": interview
+        })
+        .to_string()
+    }
+
     pub fn tick(&mut self) -> String {
         let res = with_events(|evs| self.game.tick(evs));
         match res {

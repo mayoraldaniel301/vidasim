@@ -1090,6 +1090,12 @@ impl Game {
 
     // ------------------------------------------------------------------ eventos
 
+    /// ¿Cumple esta vida las condiciones del evento ahora mismo? (Para tests
+    /// de alcanzabilidad; el sorteo de eventos usa la misma función.)
+    pub fn event_eligible(&self, ev: &EventDef) -> bool {
+        self.eligible(ev)
+    }
+
     fn eligible(&self, ev: &EventDef) -> bool {
         if self.s.jail_years > 0 {
             return false;

@@ -9,9 +9,9 @@ Estado real a 28 de diciembre de 2026. «Hecho» significa que existe en el repo
 | 2. Decisiones | Eventos en JSON, condiciones, efectos, cadenas, actividades, estudios, trabajo, finanzas, relaciones, legado | Hecho en código | **Solo hay 2 eventos de ejemplo.** El validador y el motor aceptan más paquetes. |
 | 3. Interfaz de escritorio | Tres columnas, diario, botón Cumplir años, teclado, paneles | Hecho | Comprobado con Playwright a 1440 px. |
 | 4. Móvil y tableta | Dos y una columna, navegación inferior, hojas, objetivos táctiles, sin desbordes | Hecho en CSS | Revisado con Playwright a 390 px; falta dispositivo real. |
-| 5. Contenido | 400 o más eventos propios en ES/EN, 60 o más logros, 6 retos, reto diario | En curso | 72 logros, 6 retos y reto diario con ranking local están. **Eventos: 2 de 400.** |
+| 5. Contenido | 400 o más eventos propios en ES/EN, 60 o más logros, 6 retos, reto diario | En curso | 72 logros, 6 retos y reto diario con ranking local están. **Eventos: 66 de 400** (tanda 1: infancia y colegio). |
 | 6. Extras | Guardado con versión y migración, exportar/importar, tarjeta PNG, sonido, vibración, PWA, temas y alto contraste | Hecho en código | PWA genera `sw.js` y manifest; la tarjeta PNG se revisó a ojo en la sesión anterior. |
-| 7. Calidad | Tests unitarios TS, E2E Playwright, axe, capturas 360/390/768/1440/1920 en claro y oscuro, Lighthouse ≥ 90 y accesibilidad 100 | Pendiente | axe pasó a mano con Playwright (18 estados) en la sesión anterior; aún no hay tests en el repo. |
+| 7. Calidad | Tests unitarios TS, E2E Playwright, axe, capturas 360/390/768/1440/1920 en claro y oscuro, Lighthouse ≥ 90 y accesibilidad 100 | Parcial | Vitest (`npm run test:unit`): esquema, alcanzabilidad y simulación de 500 vidas. Rust: 14 tests de integración. axe pasó a mano con Playwright (18 estados) en la sesión anterior; aún sin E2E, capturas ni Lighthouse. |
 | 8. Documentación | README, plan, pendientes, informe | Hecho | Este documento, `docs/PENDIENTE.md` y `docs/CALIBRACION.md`. |
 | 9. Balance | Tope de deuda, aviso previo, gastos fijos ajustados, simulación de 1.000 vidas | Hecho (28 dic) | Ver abajo. |
 
@@ -36,10 +36,20 @@ Simulación de 1.000 vidas (`cargo run --release --manifest-path crates/engine/C
 
 La vida pasiva ya no termina con deuda absurda: mediana de 46.370 y ningún caso en negativo. La deuda máxima observada es el 100 % del tope de cada país (58.000 en Estados Unidos). Las vidas estudiosa con patrimonio negativo tienen deuda de estudios, que es otra partida y se paga con el 6 % de los ingresos.
 
+## Contenido por tandas
+
+El informe con el recuento y la simulación de 500 vidas se regenera en [CONTENIDO.md](CONTENIDO.md) con cada tanda.
+
+| Tanda | Paquete | Eventos | Simulación de 500 vidas |
+| --- | --- | ---: | --- |
+| 1. Infancia y colegio | `pack1_infancia.json` | 64 (+2 de ejemplo) | 12,0 decisiones por vida equivalente a 70 años; 66 de 66 eventos salen; 36 de 72 logros en vidas sin decisiones de adulto. Objetivo de 25 aún no alcanzable: solo hay eventos hasta los 11 años. |
+
+Pruebas añadidas en la tanda 1: `tests/unit/events-schema.test.ts`, `tests/unit/events-reachability.test.ts` (estática en Rust y dinámica en 800 vidas) y `tests/unit/simulation.test.ts`. El motor tiene un método `status()` ligero para simular y `serde_json` usa `float_roundtrip` para que guardar y cargar no cambie un decimal.
+
 ## Criterios del encargo que no se cumplen aún
 
-- 400 o más eventos propios: no (hay 2).
-- Tests unitarios TS, E2E y de accesibilidad en el repo: no.
+- 400 o más eventos propios: no (hay 66).
+- E2E y axe dentro del repo: no (solo la revisión manual con Playwright de la sesión anterior).
 - Capturas de auditoría en `docs/auditoria/`: no existen.
 - Lighthouse ≥ 90: no medido.
 - Sonido y vibración: implementados, no probados en dispositivo real.

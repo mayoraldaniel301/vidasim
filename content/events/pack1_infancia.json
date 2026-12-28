@@ -1,0 +1,1202 @@
+{
+  "schema": 1,
+  "pack": "infancia y colegio",
+  "events": [
+    {
+      "id": "p1_primera_palabra",
+      "stage": ["baby"],
+      "tags": ["childhood", "family", "humor"],
+      "rarity": "common",
+      "once": true,
+      "cond": { "age": [1, 2], "chance": 0.8 },
+      "title": { "es": "La primera palabra", "en": "The first word" },
+      "text": {
+        "es": "Toda la familia lleva una semana esperando tu primera palabra. Se hace un silencio de misa cuando abres la boca.",
+        "en": "The whole family has waited a week for your first word. The room goes church-quiet when you open your mouth."
+      },
+      "options": [
+        { "label": { "es": "Decir «mamá» mirando a tu padre", "en": "Say “mama” while looking at your father" }, "fx": { "happiness": 2, "rel_kind": { "parent": 3 } } },
+        { "label": { "es": "Decir «no» con mucha convicción", "en": "Say “no” with real conviction" }, "fx": { "intelligence": 1, "happiness": 1, "rel_kind": { "parent": -1 } } },
+        { "label": { "es": "Decir el nombre del perro", "en": "Say the dog’s name" }, "fx": { "happiness": 3, "reputation": 1 } }
+      ]
+    },
+    {
+      "id": "p1_berrinche_super",
+      "stage": ["baby"],
+      "tags": ["childhood", "humor", "drama"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 3,
+      "cond": { "age": [2, 3], "chance": 0.7 },
+      "title": { "es": "Berrinche en la caja del súper", "en": "Meltdown at the checkout" },
+      "text": {
+        "es": "Tu madre ha dicho que no a los caramelos de la caja. Tienes el pasillo entero mirando y un berrinche a punto de caramelo.",
+        "en": "Your mother said no to the candy by the till. The whole aisle is watching and a tantrum is ready to go."
+      },
+      "options": [
+        { "label": { "es": "Gritar hasta que la cajera ceda", "en": "Scream until the cashier gives in" }, "fx": { "happiness": 2, "rel_kind": { "parent": -2 }, "reputation": -1 } },
+        { "label": { "es": "Mirar fijamente a tu madre en silencio", "en": "Stare at your mother in silence" }, "fx": { "intelligence": 1, "happiness": 1 } },
+        { "label": { "es": "Lanzar un zapato a la estantería", "en": "Throw a shoe at the shelf" }, "fx": { "happiness": 2, "appearance": -1, "rel_kind": { "parent": -1 } } }
+      ]
+    },
+    {
+      "id": "p1_hermano_recien",
+      "stage": ["baby"],
+      "tags": ["childhood", "family", "drama"],
+      "rarity": "rare",
+      "once": true,
+      "target": "sibling",
+      "cond": { "age": [1, 2], "chance": 0.5 },
+      "title": { "es": "Llega el intruso", "en": "The intruder arrives" },
+      "text": {
+        "es": "{name} ocupa ahora la cuna, el sonajero y toda la atención de la casa. A ti te han bajado a un colchón en el pasillo.",
+        "en": "{name} now has the crib, the rattle and all the attention in the house. You have been moved to a mattress in the hallway."
+      },
+      "options": [
+        { "label": { "es": "Compartir manta y sonajero", "en": "Share the blanket and the rattle" }, "fx": { "rel_kind": { "sibling": 8 }, "happiness": -1 } },
+        { "label": { "es": "Ignorar al ocupante por completo", "en": "Ignore the occupant completely" }, "fx": { "rel_kind": { "sibling": -4 }, "intelligence": 1 } },
+        { "label": { "es": "Dibujarle un bigote mientras duerme", "en": "Draw a moustache on them while they sleep" }, "fx": { "happiness": 3, "rel_kind": { "sibling": -3 } } }
+      ]
+    },
+    {
+      "id": "p1_guarderia_gripe",
+      "stage": ["baby", "child"],
+      "tags": ["childhood", "health"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": { "age": [1, 5], "chance": 0.6 },
+      "title": { "es": "La gripe de la guardería", "en": "Daycare flu" },
+      "text": {
+        "es": "Todos los niños de la clase tienen la nariz verde y tú empiezas a estornudar en la asamblea de la mañana.",
+        "en": "Every child in the class has a green nose and you start sneezing during morning assembly."
+      },
+      "options": [
+        { "label": { "es": "Quedarte en casa con sopa y manta", "en": "Stay home with soup and a blanket" }, "fx": { "health": 2, "happiness": 1 } },
+        { "label": { "es": "Ir igualmente y repartir el virus", "en": "Go anyway and spread the virus" }, "fx": { "health": -2, "reputation": 1, "rel_kind": { "friend": 1 } } },
+        { "label": { "es": "Compartir el vaso de todos", "en": "Share everyone’s cup" }, "fx": { "health": -3, "happiness": 2 } }
+      ]
+    },
+    {
+      "id": "p1_vaso_roto",
+      "stage": ["baby", "child"],
+      "tags": ["childhood", "family", "humor"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": { "age": [2, 5], "chance": 0.6 },
+      "title": { "es": "El jarrón de la abuela", "en": "Grandma’s vase" },
+      "text": {
+        "es": "El jarrón azul está en el suelo en siete trozos y tú tienes polvo azul hasta las cejas. Nadie más está en casa.",
+        "en": "The blue vase is in seven pieces on the floor and you have blue dust up to your eyebrows. Nobody else is home."
+      },
+      "options": [
+        { "label": { "es": "Esconder los trozos debajo del sofá", "en": "Hide the pieces under the sofa" }, "fx": { "happiness": 1, "rel_kind": { "parent": -2 }, "flags": ["p1_jarron_oculto"] } },
+        { "label": { "es": "Confesar antes de que pregunten", "en": "Confess before anyone asks" }, "fx": { "rel_kind": { "parent": 4 }, "happiness": -1 } },
+        { "label": { "es": "Culpar al gato", "en": "Blame the cat" }, "fx": { "intelligence": 1, "rel_kind": { "parent": -1 }, "flags": ["p1_gato_culpable"] } }
+      ]
+    },
+    {
+      "id": "p1_foto_familiar",
+      "stage": ["baby", "child"],
+      "tags": ["childhood", "family", "humor"],
+      "rarity": "common",
+      "once": true,
+      "cond": { "age": [2, 4], "chance": 0.7 },
+      "title": { "es": "La foto de familia", "en": "The family photo" },
+      "text": {
+        "es": "El fotógrafo pide una sonrisa y cuenta hasta tres. La abuela ya lleva dos minutos con la cara congelada.",
+        "en": "The photographer asks for a smile and counts to three. Grandma has been holding her face still for two minutes already."
+      },
+      "options": [
+        { "label": { "es": "Sonreír como en los anuncios", "en": "Smile like a toothpaste ad" }, "fx": { "appearance": 1, "happiness": 1, "rel_kind": { "parent": 1 } } },
+        { "label": { "es": "Poner dos dedos a la cámara", "en": "Flash two fingers at the camera" }, "fx": { "happiness": 3, "reputation": 1 } },
+        { "label": { "es": "Llorar justo en el clic", "en": "Cry right on the click" }, "fx": { "happiness": -1, "rel_kind": { "parent": -1 }, "appearance": -1 } }
+      ]
+    },
+    {
+      "id": "p1_amigo_imaginario",
+      "stage": ["child"],
+      "tags": ["childhood", "absurd", "humor"],
+      "rarity": "common",
+      "once": true,
+      "cond": { "age": [3, 5], "chance": 0.6 },
+      "title": { "es": "El amigo que no está", "en": "The friend who is not there" },
+      "text": {
+        "es": "Le pones silla en la mesa a un caballero llamado don Nube. Tu padre pregunta por qué hay un plato de más.",
+        "en": "You pull up a chair for a knight called Sir Cloud. Your father asks why there is an extra plate."
+      },
+      "options": [
+        { "label": { "es": "Presentarlo a toda la familia", "en": "Introduce him to the whole family" }, "fx": { "intelligence": 2, "reputation": -1, "happiness": 2 } },
+        { "label": { "es": "Mantenerlo en secreto", "en": "Keep him a secret" }, "fx": { "happiness": 2, "intelligence": 1 } },
+        { "label": { "es": "Culparle del plato roto", "en": "Blame him for the broken plate" }, "fx": { "happiness": 1, "rel_kind": { "parent": -2 }, "flags": ["p1_don_nube"] } }
+      ]
+    },
+    {
+      "id": "p1_pintura_pared",
+      "stage": ["child"],
+      "tags": ["childhood", "family", "humor"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": { "age": [3, 5], "chance": 0.65 },
+      "title": { "es": "Lienzo en el salón", "en": "Canvas in the living room" },
+      "text": {
+        "es": "Tienes ceras de colores y una pared blanca recién pintada. La combinación parece un plan.",
+        "en": "You have crayons and a freshly painted white wall. The combination looks like a plan."
+      },
+      "options": [
+        { "label": { "es": "Pintar un mural abstracto", "en": "Paint an abstract mural" }, "fx": { "appearance": 1, "happiness": 2, "rel_kind": { "parent": -2 } } },
+        { "label": { "es": "Pintarte la cara entera", "en": "Paint your whole face" }, "fx": { "appearance": -2, "happiness": 2 } },
+        { "label": { "es": "Ayudar a limpiarlo después", "en": "Help clean it up afterwards" }, "fx": { "rel_kind": { "parent": 3 }, "happiness": -1 } }
+      ]
+    },
+    {
+      "id": "p1_parque_columpio",
+      "stage": ["child"],
+      "tags": ["childhood", "love", "humor"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": { "age": [3, 5], "chance": 0.6 },
+      "title": { "es": "Guerra por el columpio", "en": "War over the swing" },
+      "text": {
+        "es": "Otro niño lleva cinco minutos en el único columpio libre y tú llevas seis esperando de pie.",
+        "en": "Another kid has been on the only free swing for five minutes and you have been standing there for six."
+      },
+      "options": [
+        { "label": { "es": "Esperar tu turno", "en": "Wait your turn" }, "fx": { "rel_kind": { "sibling": 3 }, "happiness": 1 } },
+        { "label": { "es": "Empujar el columpio por detrás", "en": "Push the swing from behind" }, "fx": { "rel_kind": { "sibling": -3 }, "health": 1, "happiness": 1 } },
+        { "label": { "es": "Chivarte a la monitora", "en": "Tell the playground monitor" }, "fx": { "reputation": 1, "rel_kind": { "sibling": -2 } } }
+      ]
+    },
+    {
+      "id": "p1_mascota_pedir",
+      "stage": ["child"],
+      "tags": ["childhood", "family", "love"],
+      "rarity": "common",
+      "once": true,
+      "target": "parent",
+      "cond": { "age": [3, 5], "chance": 0.6 },
+      "title": { "es": "La campaña del perro", "en": "The dog campaign" },
+      "text": {
+        "es": "{name} ha dicho «lo pensaremos» por quinta vez. Tú ya tienes preparada una lista de nombres para un perro que no existe.",
+        "en": "{name} has said “we’ll think about it” for the fifth time. You already have a list of names ready for a dog that does not exist."
+      },
+      "options": [
+        { "label": { "es": "Prometer pasearlo y limpiar todo", "en": "Promise to walk it and clean everything" }, "fx": { "rel_kind": { "any": 2 }, "happiness": 2, "flags": ["p1_promesa_perro"] } },
+        { "label": { "es": "Dibujar el perro y dejarlo en la nevera", "en": "Draw the dog and leave it on the fridge" }, "fx": { "appearance": 1, "happiness": 1 } },
+        { "label": { "es": "Dejar de insistir y pedir un hámster", "en": "Give up and ask for a hamster instead" }, "fx": { "intelligence": 1, "happiness": -1 } }
+      ]
+    },
+    {
+      "id": "p1_preescolar_siesta",
+      "stage": ["child"],
+      "tags": ["childhood", "school", "humor"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": { "age": [3, 5], "chance": 0.55 },
+      "title": { "es": "La hora de la siesta", "en": "Nap time" },
+      "text": {
+        "es": "Han bajado las persianas y diez niños roncan alrededor. Tú tienes los ojos como platos y una idea tonta en la cabeza.",
+        "en": "The blinds are down and ten kids are snoring around you. Your eyes are wide open and a silly idea is forming."
+      },
+      "options": [
+        { "label": { "es": "Dormir la siesta como está mandado", "en": "Take the nap as instructed" }, "fx": { "health": 2, "happiness": -1 } },
+        { "label": { "es": "Mirar el techo y contar manchas", "en": "Stare at the ceiling and count stains" }, "fx": { "intelligence": 1, "happiness": 1 } },
+        { "label": { "es": "Hacer cosquillas al de la colchoneta de al lado", "en": "Tickle the kid on the next mat" }, "fx": { "happiness": 2, "rel_kind": { "friend": -2 } } }
+      ]
+    },
+    {
+      "id": "p1_disfraz_reciclado",
+      "stage": ["child"],
+      "tags": ["childhood", "school", "humor"],
+      "rarity": "common",
+      "once": true,
+      "cond": { "age": [4, 5], "chance": 0.6 },
+      "title": { "es": "Carnaval con materiales del contenedor", "en": "Carnival from the recycling bin" },
+      "text": {
+        "es": "La consigna es traer un disfraz hecho en casa. En el salón hay una caja de cartón, cinta aislante y purpurina a medias.",
+        "en": "The rule is to bring a homemade costume. In the living room there is a cardboard box, duct tape and half a pot of glitter."
+      },
+      "options": [
+        { "label": { "es": "Convertirte en robot de cartón", "en": "Become a cardboard robot" }, "fx": { "reputation": 2, "happiness": 1, "appearance": 1 } },
+        { "label": { "es": "Ir envuelto en una bolsa de basura", "en": "Go wrapped in a bin bag" }, "fx": { "appearance": -1, "happiness": 2, "reputation": -1 } },
+        { "label": { "es": "Decir que el disfraz es invisible", "en": "Say your costume is invisible" }, "fx": { "intelligence": 2, "happiness": 1, "rel_kind": { "parent": -1 } } }
+      ]
+    },
+    {
+      "id": "p1_llanto_cine",
+      "stage": ["child"],
+      "tags": ["childhood", "family", "humor"],
+      "rarity": "common",
+      "once": true,
+      "cond": { "age": [3, 5], "chance": 0.55 },
+      "title": { "es": "Tu primera peli en el cine", "en": "Your first movie at the cinema" },
+      "text": {
+        "es": "En la pantalla aparece un dragón enorme y la sala tiembla. Tú tienes palomitas hasta en las orejas.",
+        "en": "A huge dragon fills the screen and the whole room shakes. You have popcorn up to your ears."
+      },
+      "options": [
+        { "label": { "es": "Cerrar los ojos y aguantar", "en": "Close your eyes and hold on" }, "fx": { "happiness": -1, "health": 1 } },
+        { "label": { "es": "Hacerte el valiente y mirar de frente", "en": "Play brave and stare it down" }, "fx": { "happiness": 1, "reputation": 1, "appearance": 1 } },
+        { "label": { "es": "Llorar a grito pelado", "en": "Wail at the top of your lungs" }, "fx": { "happiness": -2, "reputation": -1, "rel_kind": { "parent": -1 } } }
+      ]
+    },
+    {
+      "id": "p1_helado_caida",
+      "stage": ["child"],
+      "tags": ["childhood", "humor", "family"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": { "age": [3, 5], "chance": 0.5 },
+      "title": { "es": "El helado en el suelo", "en": "Ice cream on the floor" },
+      "text": {
+        "es": "Tu helado de tres bolas acaba de aterrizar de pie sobre la acera. La bola rosa rueda hacia la alcantarilla.",
+        "en": "Your three-scoop ice cream has just landed upright on the pavement. The pink scoop rolls towards the drain."
+      },
+      "options": [
+        { "label": { "es": "Recogerlo y soplarle el polvo", "en": "Pick it up and blow the dust off" }, "fx": { "health": -2, "happiness": 1 } },
+        { "label": { "es": "Pedir otro con la mirada más triste", "en": "Ask for another with your saddest face" }, "fx": { "happiness": 2, "rel_kind": { "parent": -1 } } },
+        { "label": { "es": "Ofrecer el que queda a tu hermano", "en": "Offer what is left to your sibling" }, "fx": { "rel_kind": { "sibling": 4 }, "happiness": -1 } }
+      ]
+    },
+    {
+      "id": "p1_vecino_perro",
+      "stage": ["child"],
+      "tags": ["childhood", "humor", "health"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": { "age": [3, 5], "chance": 0.55 },
+      "title": { "es": "El perro del vecino", "en": "The neighbour’s dog" },
+      "text": {
+        "es": "El perro del tercero está atado a la verja y te mira como si fueras un filete con piernas.",
+        "en": "The dog on the third floor is tied to the gate and looks at you like you are a steak with legs."
+      },
+      "options": [
+        { "label": { "es": "Acariciarlo despacio", "en": "Pet him slowly" }, "fx": { "happiness": 2, "health": -1 } },
+        { "label": { "es": "Ladrarle de vuelta", "en": "Bark back at him" }, "fx": { "happiness": 2, "reputation": -1 } },
+        { "label": { "es": "Dar media vuelta y correr", "en": "Turn around and run" }, "fx": { "health": 1, "happiness": -1 } }
+      ]
+    },
+    {
+      "id": "p1_verdura_plato",
+      "stage": ["child"],
+      "tags": ["childhood", "health", "family", "humor"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": { "age": [3, 5], "chance": 0.6 },
+      "title": { "es": "El brócoli en el plato", "en": "Broccoli on the plate" },
+      "text": {
+        "es": "Hay tres árboles verdes en tu plato y tu padre vigila desde el otro lado de la mesa sin pestañear.",
+        "en": "There are three little green trees on your plate and your father is watching from across the table without blinking."
+      },
+      "options": [
+        { "label": { "es": "Comértelo todo sin masticar", "en": "Eat it all without chewing" }, "fx": { "health": 2, "happiness": -1, "rel_kind": { "parent": 1 } } },
+        { "label": { "es": "Esconderlo debajo del mantel", "en": "Hide it under the tablecloth" }, "fx": { "intelligence": 1, "happiness": 1 } },
+        { "label": { "es": "Pasárselo al perro por debajo de la mesa", "en": "Pass it to the dog under the table" }, "fx": { "happiness": 2, "health": -1, "flags": ["p1_perro_complices"] } }
+      ]
+    },
+    {
+      "id": "p1_primer_dia",
+      "stage": ["school"],
+      "tags": ["school", "humor"],
+      "rarity": "common",
+      "once": true,
+      "cond": { "age": [6, 6], "chance": 0.9 },
+      "title": { "es": "Primer día de colegio", "en": "First day of school" },
+      "text": {
+        "es": "La mochila pesa más que tú y la maestra tiene una sonrisa de las que no admiten réplica. Quedan tres filas libres.",
+        "en": "Your backpack weighs more than you do and the teacher has a smile that allows no arguments. Three rows are still free."
+      },
+      "options": [
+        { "label": { "es": "Sentarte en primera fila", "en": "Sit in the front row" }, "fx": { "intelligence": 2, "reputation": 1 } },
+        { "label": { "es": "Elegir la última fila", "en": "Pick the back row" }, "fx": { "happiness": 2, "rel_kind": { "friend": 2 } } },
+        { "label": { "es": "Esconderte en el baño hasta el recreo", "en": "Hide in the bathroom until recess" }, "fx": { "happiness": -2, "reputation": -1 } }
+      ]
+    },
+    {
+      "id": "p1_maqueta_planetas",
+      "stage": ["school"],
+      "tags": ["school", "humor"],
+      "rarity": "common",
+      "once": true,
+      "cond": { "age": [7, 10], "chance": 0.6 },
+      "title": { "es": "El sistema solar en una caja", "en": "The solar system in a box" },
+      "text": {
+        "es": "Falta un planeta en la maqueta y solo queda una patata, un palillo y un rotulador negro. La entrega es mañana.",
+        "en": "A planet is missing from your model and only a potato, a toothpick and a black marker are left. It is due tomorrow."
+      },
+      "options": [
+        { "label": { "es": "Pintar la patata y llamarla Plutón", "en": "Paint the potato and call it Pluto" }, "fx": { "intelligence": 2, "happiness": 2, "flags": ["p1_maqueta_inscrita"], "chain": [{ "id": "p1_feria_premio", "chance": 0.5 }] } },
+        { "label": { "es": "Cambiar Saturno por una rosquilla", "en": "Swap Saturn for a doughnut" }, "fx": { "happiness": 3, "reputation": -1, "flags": ["p1_maqueta_inscrita"], "chain": [{ "id": "p1_feria_premio", "chance": 0.35 }] } },
+        { "label": { "es": "Copiar la maqueta de internet", "en": "Copy a model from the internet" }, "fx": { "intelligence": 1, "reputation": -2, "flags": ["p1_copion"] } }
+      ]
+    },
+    {
+      "id": "p1_feria_premio",
+      "stage": ["school"],
+      "tags": ["school", "humor"],
+      "rarity": "rare",
+      "once": true,
+      "cond": { "age": [7, 11], "flags": ["p1_maqueta_inscrita"] },
+      "title": { "es": "Entrega de premios de la feria", "en": "Science fair awards" },
+      "text": {
+        "es": "El jurado pasa por tu mesa y se queda mirando la patata con lupa. Nadie sabe si es una broma o un hallazgo.",
+        "en": "The judges stop at your table and stare at the potato through a magnifier. Nobody can tell if it is a joke or a discovery."
+      },
+      "options": [
+        { "label": { "es": "Defender Plutón como planeta de verdad", "en": "Defend Pluto as a real planet" }, "fx": { "intelligence": 2, "reputation": 3, "happiness": 1 } },
+        { "label": { "es": "Reconocer que es una patata", "en": "Admit it is a potato" }, "fx": { "happiness": 2, "reputation": 1 } },
+        { "label": { "es": "Comerte la patata delante del jurado", "en": "Eat the potato in front of the judges" }, "fx": { "happiness": 4, "reputation": -2, "health": 1 } }
+      ]
+    },
+    {
+      "id": "p1_examen_sorpresa",
+      "stage": ["school"],
+      "tags": ["school"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": { "age": [6, 11], "chance": 0.6 },
+      "title": { "es": "Examen sin avisar", "en": "Pop quiz" },
+      "text": {
+        "es": "La maestra reparte folios en blanco con una sonrisa rara. Son diez preguntas y quedan veinte minutos de clase.",
+        "en": "The teacher hands out blank sheets with a strange smile. Ten questions, and twenty minutes of class left."
+      },
+      "options": [
+        { "label": { "es": "Estudiar a toda prisa las dos últimas páginas", "en": "Cram the last two pages" }, "fx": { "intelligence": 2, "happiness": -1 } },
+        { "label": { "es": "Copiar al de al lado", "en": "Copy from the kid next to you" }, "fx": { "intelligence": 1, "reputation": -2, "flags": ["p1_copiota"] } },
+        { "label": { "es": "Entregar en blanco y firmar con dibujos", "en": "Hand it in blank with doodles" }, "fx": { "happiness": 1, "reputation": -1, "appearance": 1 } }
+      ]
+    },
+    {
+      "id": "p1_recreo_futbol",
+      "stage": ["school"],
+      "tags": ["school", "love"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "target": "friend",
+      "cond": { "age": [6, 11], "chance": 0.6 },
+      "title": { "es": "Partido en el recreo", "en": "Recess football" },
+      "text": {
+        "es": "Empate a tres y {name} te la pasa en el último minuto. La portería es una mochila y el portero tiene seis años.",
+        "en": "Three all and {name} passes to you in the last minute. The goal is a backpack and the keeper is six."
+      },
+      "options": [
+        { "label": { "es": "Pasársela de nuevo", "en": "Pass it back" }, "fx": { "rel_kind": { "any": 4 }, "happiness": 1 } },
+        { "label": { "es": "Chutar tú solo", "en": "Shoot yourself" }, "fx": { "happiness": 2, "appearance": 1, "rel_kind": { "any": -2 } } },
+        { "label": { "es": "Hacerte árbitro del partido", "en": "Referee the game instead" }, "fx": { "reputation": 1, "rel_kind": { "any": -1 }, "intelligence": 1 } }
+      ]
+    },
+    {
+      "id": "p1_empujon_pasillo",
+      "stage": ["school"],
+      "tags": ["school", "drama"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": { "age": [7, 11], "chance": 0.55 },
+      "title": { "es": "Empujón en el pasillo", "en": "Shoved in the hallway" },
+      "text": {
+        "es": "Un niño de quinto te empuja al pasar y se ríe con sus dos amigos. Tu cartera queda abierta en el suelo.",
+        "en": "A fifth-grader shoves you as he walks by and laughs with his two friends. Your bag lies open on the floor."
+      },
+      "options": [
+        { "label": { "es": "Contarlo a la maestra", "en": "Tell the teacher" }, "fx": { "reputation": 2, "happiness": -1, "rel_kind": { "friend": -1 } } },
+        { "label": { "es": "Devolverle el empujón", "en": "Shove him back" }, "fx": { "health": -1, "happiness": 1, "reputation": -2 } },
+        { "label": { "es": "Recoger la cartera y seguir andando", "en": "Pick up your bag and walk on" }, "fx": { "intelligence": 1, "happiness": -1 } }
+      ]
+    },
+    {
+      "id": "p1_merienda_cambiada",
+      "stage": ["school"],
+      "tags": ["school", "love", "humor"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "target": "friend",
+      "cond": { "age": [6, 11], "chance": 0.55 },
+      "title": { "es": "Cambio de meriendas", "en": "Snack trade" },
+      "text": {
+        "es": "{name} te ofrece un bocadillo de chorizo por tu manzana y un yogur caducado. El trato tiene letra pequeña.",
+        "en": "{name} offers a chorizo sandwich for your apple and an out-of-date yoghurt. The deal has fine print."
+      },
+      "options": [
+        { "label": { "es": "Aceptar el cambio", "en": "Take the deal" }, "fx": { "rel_kind": { "any": 2 }, "happiness": 2, "health": -1 } },
+        { "label": { "es": "Negociar solo la manzana", "en": "Negotiate just the apple" }, "fx": { "intelligence": 1, "happiness": 1 } },
+        { "label": { "es": "Recuperar tu manzana a escondidas", "en": "Take your apple back on the quiet" }, "fx": { "rel_kind": { "any": -4 }, "happiness": 1 } }
+      ]
+    },
+    {
+      "id": "p1_deberes_olvidados",
+      "stage": ["school"],
+      "tags": ["school", "humor"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": { "age": [7, 11], "chance": 0.6 },
+      "title": { "es": "Los deberes que no existen", "en": "The homework that never was" },
+      "text": {
+        "es": "La maestra pide los deberes y tú recuerdas que los dejaste dentro de un libro que ya no tienes.",
+        "en": "The teacher asks for the homework and you remember leaving it inside a book you no longer have."
+      },
+      "options": [
+        { "label": { "es": "Copiar los del compañero en dos minutos", "en": "Copy a classmate’s in two minutes" }, "fx": { "intelligence": 1, "reputation": -1, "flags": ["p1_copia_deber"] } },
+        { "label": { "es": "Confesar que lo olvidaste", "en": "Admit you forgot" }, "fx": { "reputation": 2, "happiness": -1 } },
+        { "label": { "es": "Decir que se lo comió el perro", "en": "Say the dog ate it" }, "fx": { "happiness": 1, "reputation": -1, "flags": ["p1_excusa_perro"] } }
+      ]
+    },
+    {
+      "id": "p1_castigo_pizarra",
+      "stage": ["school"],
+      "tags": ["school", "humor"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": { "age": [7, 11], "chance": 0.5 },
+      "title": { "es": "Cien veces en la pizarra", "en": "A hundred lines on the board" },
+      "text": {
+        "es": "Te castigan a escribir «no hablaré en clase» cien veces. La tiza se rompe cada tres palabras.",
+        "en": "You are told to write “I will not talk in class” a hundred times. The chalk snaps every three words."
+      },
+      "options": [
+        { "label": { "es": "Escribirlo con letra perfecta", "en": "Write it in perfect handwriting" }, "fx": { "reputation": 1, "happiness": -1, "appearance": 1 } },
+        { "label": { "es": "Hacerlo con dos lápices a la vez", "en": "Use two pencils at once" }, "fx": { "intelligence": 2, "reputation": -1 } },
+        { "label": { "es": "Dibujar a la maestra en la esquina", "en": "Draw the teacher in the corner" }, "fx": { "happiness": 2, "reputation": -2, "appearance": 1 } }
+      ]
+    },
+    {
+      "id": "p1_fila_comedor",
+      "stage": ["school"],
+      "tags": ["school", "humor"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 6,
+      "cond": { "age": [6, 11], "chance": 0.5 },
+      "title": { "es": "La cola del comedor", "en": "The lunch queue" },
+      "text": {
+        "es": "La fila avanza a paso de tortuga y el primer plato es lentejas. Delante queda un niño pequeño con la bandeja temblando.",
+        "en": "The line moves at snail pace and the first course is lentils. A small kid ahead of you has a tray that is shaking."
+      },
+      "options": [
+        { "label": { "es": "Dejarle pasar delante", "en": "Let the kid go ahead" }, "fx": { "reputation": 2, "happiness": 1 } },
+        { "label": { "es": "Colarte por la puerta de atrás", "en": "Sneak in through the back door" }, "fx": { "happiness": 1, "reputation": -1, "intelligence": 1 } },
+        { "label": { "es": "Ayudarle con la bandeja", "en": "Help with the tray" }, "fx": { "reputation": 1, "rel_kind": { "friend": 2 }, "appearance": 1 } }
+      ]
+    },
+    {
+      "id": "p1_piojos",
+      "stage": ["school"],
+      "tags": ["school", "health", "humor"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 7,
+      "cond": { "age": [6, 11], "chance": 0.4 },
+      "title": { "es": "Aviso de piojos", "en": "Lice warning" },
+      "text": {
+        "es": "Hay una nota pegada a la puerta: alguien de la clase tiene piojos y tú llevas rascándote la cabeza desde el recreo.",
+        "en": "A note is taped to the door: someone in the class has lice and you have been scratching your head since recess."
+      },
+      "options": [
+        { "label": { "es": "Avisar a la maestra", "en": "Tell the teacher" }, "fx": { "health": 1, "reputation": -1 } },
+        { "label": { "es": "Tratarlo en casa con peine y paciencia", "en": "Deal with it at home with a comb and patience" }, "fx": { "health": 2, "happiness": -1 } },
+        { "label": { "es": "Ignorar el asunto y rascarte", "en": "Ignore it and keep scratching" }, "fx": { "health": -2, "reputation": -2, "happiness": -1 } }
+      ]
+    },
+    {
+      "id": "p1_nota_baja",
+      "stage": ["school"],
+      "tags": ["school", "family", "drama"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": { "age": [7, 11], "intelligence_max": 62, "chance": 0.55 },
+      "title": { "es": "La nota que no se enseña", "en": "The grade you cannot show" },
+      "text": {
+        "es": "Hay un cuatro en rojo en tu cuaderno y la reunión de padres es el jueves. El cuaderno tiene una página arrancada.",
+        "en": "There is a red four in your notebook and the parent meeting is on Thursday. The notebook is missing a page."
+      },
+      "options": [
+        { "label": { "es": "Esconder la nota en la mochila", "en": "Hide the grade in your bag" }, "fx": { "happiness": -1, "rel_kind": { "parent": -2 }, "flags": ["p1_nota_oculta"] } },
+        { "label": { "es": "Enseñarla en cuanto llegues a casa", "en": "Show it as soon as you get home" }, "fx": { "rel_kind": { "parent": 3 }, "happiness": -2, "intelligence": 1, "flags": ["p1_nota_visible"], "chain": [{ "id": "p1_reunion_padres", "chance": 0.7 }] } },
+        { "label": { "es": "Falsificar la firma de tu madre", "en": "Forge your mother’s signature" }, "fx": { "intelligence": 1, "reputation": -1, "flags": ["p1_firma_falsa"] } }
+      ]
+    },
+    {
+      "id": "p1_reunion_padres",
+      "stage": ["school"],
+      "tags": ["school", "family", "drama"],
+      "rarity": "rare",
+      "once": true,
+      "target": "parent",
+      "cond": { "age": [7, 11], "flags": ["p1_nota_visible"], "chance": 0.6 },
+      "title": { "es": "Reunión de padres", "en": "Parent-teacher meeting" },
+      "text": {
+        "es": "{name} vuelve de la reunión con el boletín en la mano y una expresión que no augura una tarde de juegos.",
+        "en": "{name} comes back from the meeting holding your report card and an expression that does not promise a fun afternoon."
+      },
+      "options": [
+        { "label": { "es": "Prometer estudiar media hora cada día", "en": "Promise to study half an hour every day" }, "fx": { "intelligence": 2, "rel_kind": { "any": 3 }, "happiness": -1, "flags": ["p1_promesa_estudiar"] } },
+        { "label": { "es": "Discutir que el examen era injusto", "en": "Argue that the test was unfair" }, "fx": { "happiness": 1, "rel_kind": { "any": -2 }, "reputation": 1 } },
+        { "label": { "es": "Quedarte callado y asentir", "en": "Stay quiet and nod" }, "fx": { "rel_kind": { "any": 1 }, "happiness": -1 } }
+      ]
+    },
+    {
+      "id": "p1_nota_alta",
+      "stage": ["school"],
+      "tags": ["school", "love"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 4,
+      "cond": { "age": [7, 11], "intelligence_min": 58, "chance": 0.55 },
+      "title": { "es": "Un diez bien grande", "en": "A big fat ten" },
+      "text": {
+        "es": "La maestra dice tu nombre en voz alta y enseña tu examen a toda la clase. Hay un diez rodeado de tres estrellas.",
+        "en": "The teacher says your name out loud and shows your test to the whole class. There is a ten surrounded by three stars."
+      },
+      "options": [
+        { "label": { "es": "Celebrarlo con tu familia", "en": "Celebrate with your family" }, "fx": { "happiness": 2, "rel_kind": { "parent": 2 } } },
+        { "label": { "es": "Fardar delante de todos", "en": "Show off in front of everyone" }, "fx": { "reputation": 1, "rel_kind": { "any": -2 }, "happiness": 1 } },
+        { "label": { "es": "Ayudar al que peor nota sacó", "en": "Help the kid with the worst grade" }, "fx": { "rel_kind": { "friend": 3 }, "intelligence": 1, "happiness": 1 } }
+      ]
+    },
+    {
+      "id": "p1_excursion_museo",
+      "stage": ["school"],
+      "tags": ["school", "humor"],
+      "rarity": "common",
+      "once": true,
+      "cond": { "age": [7, 11], "chance": 0.55 },
+      "title": { "es": "Excursión al museo", "en": "Museum field trip" },
+      "text": {
+        "es": "El autobús para en un museo con un esqueleto de dinosaurio enorme en la entrada. La profesora cuenta cabezas cada dos minutos.",
+        "en": "The bus stops at a museum with a huge dinosaur skeleton at the entrance. The teacher counts heads every two minutes."
+      },
+      "options": [
+        { "label": { "es": "Quedarte mirando el dinosaurio", "en": "Stay and stare at the dinosaur" }, "fx": { "intelligence": 2, "happiness": 2, "flags": ["p1_entretenido"], "chain": [{ "id": "p1_perdido_museo", "chance": 0.5 }] } },
+        { "label": { "es": "Comprar una piedra brillante en la tienda", "en": "Buy a shiny rock in the gift shop" }, "fx": { "happiness": 2, "money": -20 } },
+        { "label": { "es": "Dormir en el viaje de vuelta", "en": "Sleep on the way back" }, "fx": { "health": 1, "happiness": 1, "intelligence": -1 } }
+      ]
+    },
+    {
+      "id": "p1_perdido_museo",
+      "stage": ["school"],
+      "tags": ["school", "drama", "humor"],
+      "rarity": "rare",
+      "once": true,
+      "cond": { "age": [7, 11], "flags": ["p1_entretenido"], "chance": 0.7 },
+      "title": { "es": "Solo en la sala de fósiles", "en": "Alone in the fossil hall" },
+      "text": {
+        "es": "Cuando levantas la vista, tu clase ya no está. Solo hay un guardia con bigote y un mamut que te mira fijamente.",
+        "en": "When you look up, your class is gone. There is only a security guard with a moustache and a mammoth staring right at you."
+      },
+      "options": [
+        { "label": { "es": "Pedir ayuda al guardia", "en": "Ask the guard for help" }, "fx": { "reputation": 1, "happiness": -1, "intelligence": 1 } },
+        { "label": { "es": "Explorar el museo por tu cuenta", "en": "Explore the museum on your own" }, "fx": { "intelligence": 2, "happiness": 2, "health": -1 } },
+        { "label": { "es": "Llorar en la sala de fósiles", "en": "Cry in the fossil hall" }, "fx": { "happiness": -2, "reputation": -1 } }
+      ]
+    },
+    {
+      "id": "p1_grupo_whatsapp",
+      "stage": ["school"],
+      "tags": ["school", "love", "drama"],
+      "rarity": "common",
+      "once": true,
+      "cond": { "age": [9, 11], "chance": 0.5 },
+      "title": { "es": "El grupo de la clase", "en": "The class group chat" },
+      "text": {
+        "es": "Descubres que existe un grupo de la clase con treinta y dos mensajes sin leer y tu número no aparece dentro.",
+        "en": "You find out there is a class group chat with thirty-two unread messages and your number is not in it."
+      },
+      "options": [
+        { "label": { "es": "Montar tu propio grupo con los olvidados", "en": "Start your own group with the other leftovers" }, "fx": { "reputation": 2, "happiness": 2, "rel_kind": { "friend": 3 } } },
+        { "label": { "es": "Pedir que te añadan", "en": "Ask to be added" }, "fx": { "happiness": -1, "rel_kind": { "friend": 1 } } },
+        { "label": { "es": "Hacer como que no te importa", "en": "Pretend you do not care" }, "fx": { "intelligence": 1, "happiness": -1 } }
+      ]
+    },
+    {
+      "id": "p1_teatro_escolar",
+      "stage": ["school"],
+      "tags": ["school", "fame"],
+      "rarity": "common",
+      "once": true,
+      "cond": { "age": [7, 11], "chance": 0.5 },
+      "title": { "es": "La obra de fin de curso", "en": "The end-of-term play" },
+      "text": {
+        "es": "La maestra reparte los papeles de la obra y quedan libres el protagonista, un árbol y la persona que mueve el telón.",
+        "en": "The teacher hands out the roles and the lead, a tree and the curtain puller are still free."
+      },
+      "options": [
+        { "label": { "es": "Pedir el papel protagonista", "en": "Ask for the lead role" }, "fx": { "reputation": 2, "appearance": 1, "happiness": 1 } },
+        { "label": { "es": "Hacer de árbol con mucho método", "en": "Play the tree with real method" }, "fx": { "intelligence": 1, "happiness": 2 } },
+        { "label": { "es": "Quedarte en los bastidores", "en": "Stay backstage" }, "fx": { "rel_kind": { "friend": 2 }, "intelligence": 1, "appearance": 1 } }
+      ]
+    },
+    {
+      "id": "p1_himno_desafinado",
+      "stage": ["school"],
+      "tags": ["school", "humor"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 8,
+      "cond": { "age": [6, 11], "chance": 0.45 },
+      "title": { "es": "El himno del lunes", "en": "Monday anthem" },
+      "text": {
+        "es": "Todo el patio canta el himno del colegio y tú vas dos notas por detrás del resto. La banda de flautas tampoco ayuda.",
+        "en": "The whole yard sings the school song and you are two notes behind everyone else. The recorder band does not help."
+      },
+      "options": [
+        { "label": { "es": "Cantar más alto que nadie", "en": "Sing louder than anyone" }, "fx": { "happiness": 2, "reputation": -1 } },
+        { "label": { "es": "Mover los labios sin sonido", "en": "Lip sync without a sound" }, "fx": { "intelligence": 1, "happiness": 1 } },
+        { "label": { "es": "Reírte a mitad de la canción", "en": "Start laughing mid-song" }, "fx": { "happiness": 2, "reputation": -2 } }
+      ]
+    },
+    {
+      "id": "p1_simulacro_incendio",
+      "stage": ["school"],
+      "tags": ["school", "humor"],
+      "rarity": "common",
+      "once": true,
+      "cond": { "age": [6, 11], "chance": 0.45 },
+      "title": { "es": "Simulacro de incendio", "en": "Fire drill" },
+      "text": {
+        "es": "Suena la alarma y todos salen en fila al patio. Tú recuerdas a mitad de pasillo que tu estuche favorito se queda dentro.",
+        "en": "The alarm goes off and everyone files out to the yard. Halfway down the hall you remember your favourite pencil case is still inside."
+      },
+      "options": [
+        { "label": { "es": "Seguir la fila como está mandado", "en": "Follow the line as instructed" }, "fx": { "reputation": 1, "health": 1 } },
+        { "label": { "es": "Volver a por el estuche", "en": "Run back for the pencil case" }, "fx": { "appearance": 1, "health": -1, "flags": ["p1_vuelta_estuche"] } },
+        { "label": { "es": "Gastar una broma con la alarma otro día", "en": "Plan an alarm prank for another day" }, "fx": { "happiness": 2, "reputation": -2, "flags": ["p1_alarma_broma"] } }
+      ]
+    },
+    {
+      "id": "p1_arbol_prohibido",
+      "stage": ["school"],
+      "tags": ["school", "humor"],
+      "rarity": "common",
+      "once": true,
+      "cond": { "age": [7, 11], "chance": 0.5 },
+      "title": { "es": "El árbol prohibido", "en": "The forbidden tree" },
+      "text": {
+        "es": "La conserje ha prohibido subir al árbol del patio. La rama baja está justo a la altura de tu mano y ella está de espaldas.",
+        "en": "The caretaker has banned climbing the tree in the yard. The low branch is right at hand height and her back is turned."
+      },
+      "options": [
+        { "label": { "es": "Subir hasta la rama más alta", "en": "Climb to the highest branch" }, "fx": { "happiness": 3, "health": -1, "flags": ["p1_trepado"], "chain": [{ "id": "p1_caida_arbol", "chance": 0.45 }] } },
+        { "label": { "es": "Quedarte abajo sujetando la mochila", "en": "Stay down and hold the backpacks" }, "fx": { "happiness": -1, "intelligence": 1 } },
+        { "label": { "es": "Subir solo al primer escalón y bajar", "en": "Step up and come straight back down" }, "fx": { "happiness": 1, "reputation": 1 } }
+      ]
+    },
+    {
+      "id": "p1_caida_arbol",
+      "stage": ["school"],
+      "tags": ["school", "health", "drama"],
+      "rarity": "epic",
+      "once": true,
+      "cond": { "age": [7, 11], "flags": ["p1_trepado"], "chance": 0.7 },
+      "title": { "es": "La rama que se rompe", "en": "The branch that snaps" },
+      "text": {
+        "es": "La rama cruje, el patio da un giro y aterrizas sentado en un charco con un rasguño en la rodilla.",
+        "en": "The branch cracks, the yard spins and you land on your backside in a puddle with a scraped knee."
+      },
+      "options": [
+        { "label": { "es": "Contarlo en casa para que te curen", "en": "Tell your family so they can patch you up" }, "fx": { "health": 2, "happiness": -1 } },
+        { "label": { "es": "Frotarte la rodilla y seguir jugando", "en": "Rub your knee and keep playing" }, "fx": { "happiness": 1, "health": -2, "appearance": 1 } },
+        { "label": { "es": "Fardar de la caída al día siguiente", "en": "Brag about the fall the next day" }, "fx": { "reputation": 2, "health": -1, "happiness": 1 } }
+      ]
+    },
+    {
+      "id": "p1_insecto_clase",
+      "stage": ["school"],
+      "tags": ["school", "humor"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 6,
+      "cond": { "age": [6, 11], "chance": 0.5 },
+      "title": { "es": "Un bicho en el aula", "en": "A bug in the classroom" },
+      "text": {
+        "es": "Un escarabajo del tamaño de una nuez cruza el pasillo central mientras la maestra explica las fracciones.",
+        "en": "A beetle the size of a walnut crosses the centre aisle while the teacher explains fractions."
+      },
+      "options": [
+        { "label": { "es": "Atraparlo y soltarlo en la ventana", "en": "Catch it and release it out the window" }, "fx": { "reputation": 1, "intelligence": 1, "happiness": 1 } },
+        { "label": { "es": "Meterlo en el cajón de la maestra", "en": "Put it in the teacher’s drawer" }, "fx": { "happiness": 3, "reputation": -2 } },
+        { "label": { "es": "Chillar y subirte a la silla", "en": "Scream and climb on the chair" }, "fx": { "happiness": -1, "reputation": -1, "appearance": -1 } }
+      ]
+    },
+    {
+      "id": "p1_deberes_grupo",
+      "stage": ["school"],
+      "tags": ["school", "love", "humor"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "target": "friend",
+      "cond": { "age": [8, 11], "chance": 0.55 },
+      "title": { "es": "Trabajo en grupo", "en": "Group project" },
+      "text": {
+        "es": "El mural de ciencias se entrega el viernes. {name} ha traído una cartulina y muchas ideas para que las hagas tú.",
+        "en": "The science poster is due Friday. {name} has brought one sheet of card and plenty of ideas for you to do."
+      },
+      "options": [
+        { "label": { "es": "Hacerlo entero tú", "en": "Do the whole thing yourself" }, "fx": { "intelligence": 1, "reputation": 2, "rel_kind": { "any": -1 }, "happiness": -1 } },
+        { "label": { "es": "No mover un dedo", "en": "Not lift a finger" }, "fx": { "happiness": 2, "reputation": -2, "rel_kind": { "any": -1 } } },
+        { "label": { "es": "Repartirlo de forma justa", "en": "Split it fairly" }, "fx": { "rel_kind": { "any": 3 }, "intelligence": 1, "happiness": 1 } }
+      ]
+    },
+    {
+      "id": "p1_camiseta_manchada",
+      "stage": ["school"],
+      "tags": ["school", "humor"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 6,
+      "cond": { "age": [6, 11], "chance": 0.45 },
+      "title": { "es": "Mancha de tomate y foto escolar", "en": "Ketchup stain on picture day" },
+      "text": {
+        "es": "Queda una hora para la foto de curso y tienes una mancha de tomate en la camiseta blanca con forma de país.",
+        "en": "Class photos are in an hour and you have a ketchup stain on your white shirt shaped like a country."
+      },
+      "options": [
+        { "label": { "es": "Atarte un jersey a la cintura", "en": "Tie a jumper round your waist" }, "fx": { "appearance": 1, "happiness": 1 } },
+        { "label": { "es": "Llevar la mancha con orgullo", "en": "Wear the stain with pride" }, "fx": { "reputation": 1, "happiness": 2 } },
+        { "label": { "es": "Pedir prestada la camiseta de un amigo", "en": "Borrow a friend’s shirt" }, "fx": { "rel_kind": { "friend": 2 }, "appearance": 1 } }
+      ]
+    },
+    {
+      "id": "p1_bici_sin_frenos",
+      "stage": ["school"],
+      "tags": ["school", "health", "humor"],
+      "rarity": "common",
+      "once": true,
+      "cond": { "age": [7, 11], "chance": 0.45 },
+      "title": { "es": "La bici sin frenos", "en": "The bike with no brakes" },
+      "text": {
+        "es": "Bajas la cuesta de tu calle y descubres que la maneta del freno se quedó en el garaje. Abajo hay un seto y un contenedor.",
+        "en": "You head down your street and discover the brake lever stayed in the garage. At the bottom there is a hedge and a skip."
+      },
+      "options": [
+        { "label": { "es": "Saltar de la bici", "en": "Jump off the bike" }, "fx": { "health": -1, "happiness": 1, "appearance": 1 } },
+        { "label": { "es": "Estamparla contra el seto", "en": "Crash it into the hedge" }, "fx": { "health": -2, "reputation": 1, "happiness": 1 } },
+        { "label": { "es": "Frenar con la suela del zapato", "en": "Brake with the sole of your shoe" }, "fx": { "intelligence": 2, "health": -1 } }
+      ]
+    },
+    {
+      "id": "p1_padres_discuten",
+      "stage": ["school"],
+      "tags": ["school", "family", "drama"],
+      "rarity": "rare",
+      "once": false,
+      "cooldown": 6,
+      "target": "parent",
+      "cond": { "age": [6, 11], "chance": 0.4 },
+      "title": { "es": "Voces en la cocina", "en": "Voices in the kitchen" },
+      "text": {
+        "es": "{name} y tu otro progenitor discuten a puerta cerrada. Las palabras «siempre» y «nunca» se oyen desde el pasillo.",
+        "en": "{name} and your other parent are arguing behind the kitchen door. The words “always” and “never” carry down the hall."
+      },
+      "options": [
+        { "label": { "es": "Esconderte debajo de la cama", "en": "Hide under the bed" }, "fx": { "happiness": -2 } },
+        { "label": { "es": "Entrar con un dibujo para distraerlos", "en": "Walk in with a drawing to distract them" }, "fx": { "rel_kind": { "any": 3 }, "happiness": 1 } },
+        { "label": { "es": "Ponerte de parte de uno", "en": "Take one side" }, "fx": { "rel_kind": { "any": -2 }, "happiness": -1 } }
+      ]
+    },
+    {
+      "id": "p1_mudanza_barrio",
+      "stage": ["school"],
+      "tags": ["school", "family", "drama"],
+      "rarity": "rare",
+      "once": true,
+      "cond": { "age": [6, 11], "chance": 0.35 },
+      "title": { "es": "Nuevo barrio, nuevas llaves", "en": "New neighbourhood, new keys" },
+      "text": {
+        "es": "La mudanza deja cajas hasta el techo y un barrio donde nadie te conoce. En el portal hay tres puertas con niños dentro.",
+        "en": "The move leaves boxes up to the ceiling and a neighbourhood where nobody knows you. Three doors in the building have kids behind them."
+      },
+      "options": [
+        { "label": { "es": "Llamar a las tres puertas", "en": "Knock on all three doors" }, "fx": { "reputation": 1, "happiness": 2, "rel_kind": { "friend": 3 } } },
+        { "label": { "es": "Explorar el barrio por tu cuenta", "en": "Explore the area on your own" }, "fx": { "intelligence": 1, "happiness": 1, "health": 1 } },
+        { "label": { "es": "Quedarte en tu cuarto con las cajas", "en": "Stay in your room with the boxes" }, "fx": { "happiness": -2 } }
+      ]
+    },
+    {
+      "id": "p1_pelea_hermano",
+      "stage": ["school"],
+      "tags": ["school", "family", "drama"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "target": "sibling",
+      "cond": { "age": [6, 11], "chance": 0.55 },
+      "title": { "es": "Mando a distancia", "en": "Remote control truce" },
+      "text": {
+        "es": "{name} quiere ver dibujos animados y tú quieres ver el partido. Solo hay un mando y ya se ha roto una uña en la pelea.",
+        "en": "{name} wants cartoons and you want the match. There is one remote and one fingernail has already been lost in battle."
+      },
+      "options": [
+        { "label": { "es": "Proponer turnos de media hora", "en": "Propose half-hour turns" }, "fx": { "rel_kind": { "any": 4 }, "intelligence": 1 } },
+        { "label": { "es": "Esconder el mando", "en": "Hide the remote" }, "fx": { "rel_kind": { "any": -4 }, "happiness": 2 } },
+        { "label": { "es": "Ver los dibujos animados contigo de comentarista", "en": "Watch cartoons and commentate over them" }, "fx": { "rel_kind": { "any": 2 }, "happiness": 2 } }
+      ]
+    },
+    {
+      "id": "p1_carta_reyes",
+      "stage": ["school"],
+      "tags": ["school", "family", "love"],
+      "rarity": "common",
+      "once": true,
+      "cond": { "age": [6, 9], "chance": 0.5 },
+      "title": { "es": "La carta de los regalos", "en": "The present list" },
+      "text": {
+        "es": "Toca escribir la carta de los regalos. Tienes el bolígrafo en la mano y la familia esperando ver qué pides.",
+        "en": "It is time to write your present list. You hold the pen and the family is waiting to see what you ask for."
+      },
+      "options": [
+        { "label": { "es": "Pedir libros y un juego de química", "en": "Ask for books and a chemistry set" }, "fx": { "intelligence": 2, "happiness": 1 } },
+        { "label": { "es": "Pedir una bici", "en": "Ask for a bike" }, "fx": { "happiness": 2, "health": 1 } },
+        { "label": { "es": "Pedir que la familia esté junta", "en": "Ask for the family to be together" }, "fx": { "rel_kind": { "parent": 3 }, "happiness": 1 } }
+      ]
+    },
+    {
+      "id": "p1_piscina_verano",
+      "stage": ["school"],
+      "tags": ["school", "health", "love"],
+      "rarity": "common",
+      "once": true,
+      "cond": { "age": [7, 11], "chance": 0.5 },
+      "title": { "es": "Trampolín de tres metros", "en": "The three-metre board" },
+      "text": {
+        "es": "La piscina municipal abre en junio y el trampolín alto tiene una cola de niños valientes. Tú nunca has saltado desde ahí.",
+        "en": "The public pool opens in June and the high board has a queue of brave kids. You have never jumped from it."
+      },
+      "options": [
+        { "label": { "es": "Aprender a flotar primero", "en": "Learn to float first" }, "fx": { "health": 2, "intelligence": 1 } },
+        { "label": { "es": "Saltar desde el trampolín alto", "en": "Jump from the high board" }, "fx": { "reputation": 1, "happiness": 2, "health": -1 } },
+        { "label": { "es": "Quedarte en la parte poco profunda", "en": "Stay in the shallow end" }, "fx": { "happiness": 1, "health": 1, "appearance": 1 } }
+      ]
+    },
+    {
+      "id": "p1_basura_parque",
+      "stage": ["school"],
+      "tags": ["school", "humor"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 6,
+      "cond": { "age": [6, 11], "chance": 0.45 },
+      "title": { "es": "La papelera más lejana", "en": "The farthest bin" },
+      "text": {
+        "es": "Tienes un envoltorio en la mano y la papelera está a diez pasos. Hay gente mirando desde el banco.",
+        "en": "You have a wrapper in your hand and the bin is ten steps away. People on the bench are watching."
+      },
+      "options": [
+        { "label": { "es": "Ir hasta la papelera", "en": "Walk over to the bin" }, "fx": { "reputation": 2, "happiness": 1 } },
+        { "label": { "es": "Guardarlo en el bolsillo", "en": "Stash it in your pocket" }, "fx": { "intelligence": 1, "happiness": 1 } },
+        { "label": { "es": "Lanzarlo a canasta desde lejos", "en": "Shoot for the bin from distance" }, "fx": { "appearance": 1, "happiness": 1, "flags": ["p1_enceste"] } }
+      ]
+    },
+    {
+      "id": "p1_sueter_descosido",
+      "stage": ["school"],
+      "tags": ["school", "family", "humor"],
+      "rarity": "common",
+      "once": true,
+      "cond": { "age": [6, 10], "chance": 0.45 },
+      "title": { "es": "El jersey de la abuela", "en": "Grandma’s jumper" },
+      "text": {
+        "es": "Tu abuela te ha tejido un jersey naranja con un ciervo en el pecho. Hoy es el día de estrenarlo en el colegio.",
+        "en": "Your grandmother knitted you an orange jumper with a deer on the chest. Today is the day you wear it to school."
+      },
+      "options": [
+        { "label": { "es": "Ponerlo con orgullo", "en": "Wear it with pride" }, "fx": { "rel_kind": { "parent": 3 }, "appearance": -1, "happiness": 1 } },
+        { "label": { "es": "Esconderlo en el fondo del armario", "en": "Hide it at the back of the wardrobe" }, "fx": { "happiness": -1, "rel_kind": { "parent": -1 } } },
+        { "label": { "es": "Pedirle que te enseñe a tejer", "en": "Ask her to teach you to knit" }, "fx": { "intelligence": 2, "rel_kind": { "parent": 2 }, "appearance": 1 } }
+      ]
+    },
+    {
+      "id": "p1_chisme_clase",
+      "stage": ["school"],
+      "tags": ["school", "love", "drama"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": { "age": [8, 11], "chance": 0.5 },
+      "title": { "es": "El secreto de la clase", "en": "The class secret" },
+      "text": {
+        "es": "Sabes algo que nadie más sabe: a una compañera le gusta el niño nuevo. Ella te lo contó con la mano en el corazón.",
+        "en": "You know something nobody else does: a classmate likes the new boy. She told you with her hand on her heart."
+      },
+      "options": [
+        { "label": { "es": "Guardarlo para ti", "en": "Keep it to yourself" }, "fx": { "reputation": 1, "happiness": 1 } },
+        { "label": { "es": "Contarlo en el recreo", "en": "Tell everyone at recess" }, "fx": { "happiness": 2, "reputation": -2, "rel_kind": { "friend": -3 } } },
+        { "label": { "es": "Avisar a la maestra para que no haya líos", "en": "Tell the teacher to avoid trouble" }, "fx": { "reputation": 1, "rel_kind": { "friend": -2 } } }
+      ]
+    },
+    {
+      "id": "p1_callejon_atajo",
+      "stage": ["school"],
+      "tags": ["school", "humor"],
+      "rarity": "common",
+      "once": true,
+      "cond": { "age": [8, 11], "chance": 0.5 },
+      "title": { "es": "El atajo del callejón", "en": "The alley shortcut" },
+      "text": {
+        "es": "Volver a casa por la calle principal son quince minutos. Por el callejón son cuatro, pero huele a algo que no sabes nombrar.",
+        "en": "Walking home along the main road takes fifteen minutes. The alley takes four, but it smells of something you cannot name."
+      },
+      "options": [
+        { "label": { "es": "Cortar por el callejón", "en": "Cut through the alley" }, "fx": { "happiness": 1, "intelligence": 1, "flags": ["p1_atajo"], "chain": [{ "id": "p1_gato_callejero", "chance": 0.55 }] } },
+        { "label": { "es": "Ir por la calle principal", "en": "Take the main road" }, "fx": { "health": 1, "happiness": -1 } },
+        { "label": { "es": "Correr por el callejón tapándote la nariz", "en": "Sprint through the alley holding your nose" }, "fx": { "health": 1, "happiness": 2 } }
+      ]
+    },
+    {
+      "id": "p1_gato_callejero",
+      "stage": ["school"],
+      "tags": ["school", "love", "absurd"],
+      "rarity": "epic",
+      "once": true,
+      "cond": { "age": [8, 11], "flags": ["p1_atajo"], "chance": 0.7 },
+      "title": { "es": "El gato del callejón", "en": "The alley cat" },
+      "text": {
+        "es": "Un gato gris con una oreja rota te sigue tres calles enteras. Se sienta delante de tu portal y maúlla con autoridad.",
+        "en": "A grey cat with one torn ear follows you for three whole streets. It sits in front of your building and meows with authority."
+      },
+      "options": [
+        { "label": { "es": "Llevarlo a casa", "en": "Take it home" }, "fx": { "happiness": 3, "rel_kind": { "parent": -2 }, "flags": ["p1_gato_en_casa"] } },
+        { "label": { "es": "Darle la merienda", "en": "Give it your snack" }, "fx": { "happiness": 2, "health": -1, "rel_kind": { "any": 1 } } },
+        { "label": { "es": "Chistarle para que se vaya", "en": "Shoo it away" }, "fx": { "happiness": -1 } }
+      ]
+    },
+    {
+      "id": "p1_primera_paga",
+      "stage": ["school"],
+      "tags": ["school", "money", "family"],
+      "rarity": "common",
+      "once": true,
+      "cond": { "age": [8, 11], "family_level_min": 1, "chance": 0.5 },
+      "title": { "es": "Tu primera paga", "en": "Your first allowance" },
+      "text": {
+        "es": "Tu madre te pone un billete en la mano y dice que es por las tareas de la semana. Nunca habías tenido dinero propio.",
+        "en": "Your mother puts a note in your hand for last week’s chores. You have never had money of your own before."
+      },
+      "options": [
+        { "label": { "es": "Guardarlo en la hucha", "en": "Put it in the piggy bank" }, "fx": { "intelligence": 1, "money": 30, "flags": ["p1_ahorrador"] } },
+        { "label": { "es": "Comprar chuches para toda la clase", "en": "Buy sweets for the whole class" }, "fx": { "happiness": 3, "health": -1, "rel_kind": { "friend": 3 } } },
+        { "label": { "es": "Invitar a tu hermano a un helado", "en": "Treat your sibling to an ice cream" }, "fx": { "rel_kind": { "sibling": 4 }, "happiness": 2, "money": -10 } }
+      ]
+    },
+    {
+      "id": "p1_alcancia",
+      "stage": ["school"],
+      "tags": ["school", "money", "humor"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 6,
+      "cond": { "age": [7, 11], "chance": 0.45 },
+      "title": { "es": "La hucha cerámica", "en": "The ceramic piggy bank" },
+      "text": {
+        "es": "La hucha del cerdito pesa bastante y suena a muchas monedas. Un amigo te propone un negocio que requiere inversión.",
+        "en": "The piggy bank feels heavy and sounds like a lot of coins. A friend proposes a business that needs investment."
+      },
+      "options": [
+        { "label": { "es": "Romperla con un martillo", "en": "Smash it with a hammer" }, "fx": { "money": 60, "happiness": 2, "rel_kind": { "parent": -1 } } },
+        { "label": { "es": "Seguir ahorrando sin tocarla", "en": "Keep saving without touching it" }, "fx": { "intelligence": 2, "happiness": -1, "flags": ["p1_ahorrador"] } },
+        { "label": { "es": "Prestarle dinero a tu amigo", "en": "Lend money to your friend" }, "fx": { "rel_kind": { "friend": 3 }, "money": -30, "happiness": 1 } }
+      ]
+    },
+    {
+      "id": "p1_tele_sin_permiso",
+      "stage": ["school"],
+      "tags": ["school", "family", "humor"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": { "age": [6, 11], "chance": 0.5 },
+      "title": { "es": "La tele encendida a las tantas", "en": "The TV on past bedtime" },
+      "text": {
+        "es": "Son las once y media y hay una película de piratas en la tele. Se oyen los pasos de tu padre en la escalera.",
+        "en": "It is half past eleven and a pirate film is on. You can hear your father’s steps on the stairs."
+      },
+      "options": [
+        { "label": { "es": "Apagarla y fingir que dormías", "en": "Turn it off and fake sleeping" }, "fx": { "happiness": -1, "intelligence": 1 } },
+        { "label": { "es": "Confesar que estabas viendo la película", "en": "Admit you were watching the film" }, "fx": { "rel_kind": { "parent": 2 }, "happiness": -1 } },
+        { "label": { "es": "Culpar al mando que se enciende solo", "en": "Blame the self-switching remote" }, "fx": { "happiness": 2, "rel_kind": { "parent": -2 }, "flags": ["p1_excusa_mando"] } }
+      ]
+    },
+    {
+      "id": "p1_videojuego",
+      "stage": ["school"],
+      "tags": ["school", "humor"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 5,
+      "cond": { "age": [7, 11], "chance": 0.5 },
+      "title": { "es": "Una pantalla más", "en": "One more level" },
+      "text": {
+        "es": "Estás a un nivel de batir tu récord y son las nueve y cuarto. Mañana hay que madrugar.",
+        "en": "You are one level away from beating your record and it is a quarter past nine. Tomorrow starts early."
+      },
+      "options": [
+        { "label": { "es": "Jugar hasta terminarlo", "en": "Play until you finish it" }, "fx": { "happiness": 3, "health": -1, "intelligence": 1 } },
+        { "label": { "es": "Poner una alarma para parar", "en": "Set a timer and stop" }, "fx": { "happiness": 1, "intelligence": 1 } },
+        { "label": { "es": "Vender la consola", "en": "Sell the console" }, "fx": { "money": 80, "happiness": -2, "health": 1 } }
+      ]
+    },
+    {
+      "id": "p1_diente_suelto",
+      "stage": ["school"],
+      "tags": ["school", "health", "humor"],
+      "rarity": "common",
+      "once": true,
+      "cond": { "age": [6, 9], "chance": 0.55 },
+      "title": { "es": "Un diente que baila", "en": "A wobbly tooth" },
+      "text": {
+        "es": "Tienes un diente que se mueve con la lengua. Tu madre dice que hay que ir al dentista y tu padre opina otra cosa.",
+        "en": "You have a tooth that wobbles when you poke it. Your mother says see the dentist and your father has other ideas."
+      },
+      "options": [
+        { "label": { "es": "Pedir cita en el dentista", "en": "Book the dentist" }, "fx": { "health": 2, "happiness": -1, "flags": ["p1_cita_dentista"], "chain": [{ "id": "p1_dentista_susto", "chance": 0.6 }] } },
+        { "label": { "es": "Atarlo a un pomo y tirar", "en": "Tie it to a doorknob and pull" }, "fx": { "happiness": 2, "health": -1, "appearance": 1 } },
+        { "label": { "es": "Esperar a que se caiga solo", "en": "Wait for it to fall out" }, "fx": { "health": 1, "happiness": 1 } }
+      ]
+    },
+    {
+      "id": "p1_dentista_susto",
+      "stage": ["school"],
+      "tags": ["school", "health", "humor"],
+      "rarity": "epic",
+      "once": true,
+      "target": "parent",
+      "cond": { "age": [6, 10], "flags": ["p1_cita_dentista"], "chance": 0.7 },
+      "title": { "es": "El dentista y el taladro", "en": "The dentist and the drill" },
+      "text": {
+        "es": "{name} te acompaña a la consulta. El dentista saca un taladro que suena como una moto y te pide que abras la boca.",
+        "en": "{name} comes along to the clinic. The dentist takes out a drill that sounds like a motorbike and asks you to open wide."
+      },
+      "options": [
+        { "label": { "es": "Abrir la boca y aguantar", "en": "Open wide and hold still" }, "fx": { "health": 2, "happiness": -1 } },
+        { "label": { "es": "Morderle el dedo sin querer", "en": "Accidentally bite his finger" }, "fx": { "reputation": -1, "happiness": 2, "flags": ["p1_dentista_mordido"] } },
+        { "label": { "es": "Negociar un premio por portarte bien", "en": "Negotiate a reward for good behaviour" }, "fx": { "happiness": 2, "health": 1, "money": -20 } }
+      ]
+    },
+    {
+      "id": "p1_campamento_verano",
+      "stage": ["school"],
+      "tags": ["school", "love", "humor"],
+      "rarity": "common",
+      "once": true,
+      "cond": { "age": [8, 11], "chance": 0.5 },
+      "title": { "es": "Campamento de verano", "en": "Summer camp" },
+      "text": {
+        "es": "Dos semanas de tirolina, fogatas y un monitor que habla de superación personal antes del desayuno.",
+        "en": "Two weeks of zip lines, campfires and a counsellor who talks about personal growth before breakfast."
+      },
+      "options": [
+        { "label": { "es": "Apuntarte a la tirolina", "en": "Sign up for the zip line" }, "fx": { "health": 2, "happiness": 2, "reputation": 1 } },
+        { "label": { "es": "Coleccionar hojas y piedras", "en": "Collect leaves and stones" }, "fx": { "intelligence": 2, "happiness": 1 } },
+        { "label": { "es": "Comer en la cantina todo lo que puedas", "en": "Eat everything the canteen offers" }, "fx": { "happiness": 2, "health": -2 } }
+      ]
+    },
+    {
+      "id": "p1_lluvia_recreo",
+      "stage": ["school"],
+      "tags": ["school", "love", "humor"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 6,
+      "cond": { "age": [6, 11], "chance": 0.5 },
+      "title": { "es": "Recreo bajo la lluvia", "en": "Rainy recess" },
+      "text": {
+        "es": "Llueve a mares y el recreo se hace en el aula. Hay cartas, un parchís cojo y un charco enorme junto a la ventana.",
+        "en": "It is pouring and recess moves to the classroom. There are cards, a broken ludo board and a huge puddle by the window."
+      },
+      "options": [
+        { "label": { "es": "Jugar al parchís con los de tu fila", "en": "Play ludo with your row" }, "fx": { "rel_kind": { "friend": 2 }, "intelligence": 1, "happiness": 1 } },
+        { "label": { "es": "Salir a saltar en los charcos", "en": "Go jump in the puddles" }, "fx": { "happiness": 3, "health": -1 } },
+        { "label": { "es": "Leer un cómic escondido", "en": "Read a comic on the sly" }, "fx": { "intelligence": 2, "happiness": 1, "appearance": -1 } }
+      ]
+    },
+    {
+      "id": "p1_clase_musica",
+      "stage": ["school"],
+      "tags": ["school", "fame", "humor"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 7,
+      "cond": { "age": [7, 11], "chance": 0.45 },
+      "title": { "es": "La flauta dulce", "en": "The recorder" },
+      "text": {
+        "es": "La profesora de música reparte flautas y pide una pieza clásica. La tuya suena como una puerta quejándose.",
+        "en": "The music teacher hands out recorders and asks for a classical piece. Yours sounds like a door complaining."
+      },
+      "options": [
+        { "label": { "es": "Practicar hasta que suene bien", "en": "Practise until it sounds right" }, "fx": { "intelligence": 1, "appearance": 1, "happiness": 1 } },
+        { "label": { "es": "Chillar con la flauta a propósito", "en": "Squeak on purpose" }, "fx": { "happiness": 3, "reputation": -1, "flags": ["p1_flauta_broma"] } },
+        { "label": { "es": "Mover los dedos sin soplar", "en": "Move your fingers without blowing" }, "fx": { "intelligence": 1, "happiness": 1 } }
+      ]
+    },
+    {
+      "id": "p1_biblioteca_libro",
+      "stage": ["school"],
+      "tags": ["school", "humor"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 6,
+      "cond": { "age": [7, 11], "chance": 0.5 },
+      "title": { "es": "El libro de la biblioteca", "en": "The library book" },
+      "text": {
+        "es": "Te llevaste a casa un libro de la biblioteca escolar hace tres meses. Hoy te has dado cuenta de que falta en tu estantería.",
+        "en": "You took a school library book home three months ago. Today you notice it is missing from your shelf."
+      },
+      "options": [
+        { "label": { "es": "Leerlo y devolverlo", "en": "Read it and return it" }, "fx": { "intelligence": 2, "happiness": 1, "reputation": 1 } },
+        { "label": { "es": "Usarlo de posavasos", "en": "Use it as a coaster" }, "fx": { "happiness": 1, "reputation": -1, "money": -10 } },
+        { "label": { "es": "Decir que se perdió en una mudanza", "en": "Say it got lost in a move" }, "fx": { "money": -30, "reputation": -1, "flags": ["p1_libro_perdido"] } }
+      ]
+    },
+    {
+      "id": "p1_mentira_amigo",
+      "stage": ["school"],
+      "tags": ["school", "love", "drama"],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 6,
+      "target": "friend",
+      "cond": { "age": [8, 11], "chance": 0.5 },
+      "title": { "es": "La ventana rota", "en": "The broken window" },
+      "text": {
+        "es": "Un balón ha roto la ventana del gimnasio y {name} te mira con cara de pánico. La conserje viene hacia vosotros.",
+        "en": "A ball has smashed the gym window and {name} looks at you in panic. The caretaker is walking towards you both."
+      },
+      "options": [
+        { "label": { "es": "Cubrir a tu amigo", "en": "Cover for your friend" }, "fx": { "rel_kind": { "any": 4 }, "reputation": -1, "flags": ["p1_cubrir_amigo"] } },
+        { "label": { "es": "Decir la verdad", "en": "Tell the truth" }, "fx": { "rel_kind": { "any": -4 }, "reputation": 2 } },
+        { "label": { "es": "Culpar al viento", "en": "Blame the wind" }, "fx": { "reputation": -2, "happiness": 1, "rel_kind": { "any": 1 } } }
+      ]
+    },
+    {
+      "id": "p1_deporte_equipo",
+      "stage": ["school"],
+      "tags": ["school", "health", "love"],
+      "rarity": "common",
+      "once": true,
+      "cond": { "age": [8, 11], "chance": 0.5 },
+      "title": { "es": "Pruebas del equipo del cole", "en": "School team tryouts" },
+      "text": {
+        "es": "El entrenador pone una fila de conos y un cronómetro. Delante de ti hay un niño que corre como si le persiguiera un examen.",
+        "en": "The coach sets out a row of cones and a stopwatch. Ahead of you is a kid running like an exam is chasing him."
+      },
+      "options": [
+        { "label": { "es": "Darlo todo en la carrera", "en": "Give the run everything" }, "fx": { "health": 2, "happiness": 1, "rel_kind": { "friend": 1 } } },
+        { "label": { "es": "Fingir una torcedura de tobillo", "en": "Fake a twisted ankle" }, "fx": { "happiness": -1, "health": 1 } },
+        { "label": { "es": "Ofrecerte de mánager del equipo", "en": "Offer to manage the team" }, "fx": { "reputation": 1, "intelligence": 1, "happiness": 1 } }
+      ]
+    }
+  ]
+}

@@ -1,8 +1,9 @@
 use serde_json::Value;
 use std::fs;
 use std::path::PathBuf;
+use vidasim_engine::data::{CAREERS, PROGRAMS};
 use vidasim_engine::events::{parse_events, EventDef};
-use vidasim_engine::game::{stage_for, Game, NewOpts, Person};
+use vidasim_engine::game::{stage_for, Game, JobState, NewOpts, Person};
 
 /// Objetivo de contenido de la Fase 2. Se sube por fases.
 const MIN_EVENTS: usize = 0;
@@ -374,6 +375,261 @@ fn debt_warns_first_then_freezes_at_cap() {
     assert_eq!(msgs.iter().filter(|m| *m == "debt_capped").count(), 1, "el tope se anuncia una sola vez");
     assert_eq!(msgs.iter().filter(|m| *m == "debt_warning").count(), 1, "el aviso se da una sola vez");
     assert_eq!(msgs.iter().filter(|m| *m == "in_debt").count(), 1, "la entrada en deuda se anuncia una sola vez");
+}
+
+fn fit(v: &mut i32, min: Option<i32>, max: Option<i32>, id: &str, name: &str) -> Result<(), String> {
+    if let (Some(a), Some(b)) = (min, max) {
+        if a > b {
+            return Err(format!("{id}: {name}_min ({a}) mayor que {name}_max ({b})"));
+        }
+    }
+    if let Some(a) = min {
+        if *v < a {
+            *v = a;
+        }
+    }
+    if let Some(b) = max {
+        if *v > b {
+            *v = b;
+        }
+    }
+    if let Some(a) = min {
+        if *v < a {
+            return Err(format!("{id}: no se puede cumplir {name}_min {a}"));
+        }
+    }
+    if let Some(b) = max {
+        if *v > b {
+            return Err(format!("{id}: no se puede cumplir {name}_max {b}"));
+        }
+    }
+    Ok(())
+}
+
+/// Construye una vida que cumple las condiciones de un evento. Si no existe
+/// ninguna, devuelve el motivo. Sirve para probar que ningún evento es letra muerta.
+fn state_for(ev: &EventDef) -> Result<Game, String> {
+    let cond = ev.cond.clone().unwrap_or_default();
+    let cc = cond.country.as_ref().and_then(|c| c.first()).cloned().unwrap_or_else(|| "ES".into());
+    let [alo, ahi] = cond.age.unwrap_or([0, 120]);
+    let retire_age = vidasim_engine::data::country(&cc).retire_age;
+    let mut chosen: Option<(u8, bool)> = None;
+    'outer: for age in 0u8..=105 {
+        if age < alo || age > ahi {
+            continue;
+        }
+        for retired in [false, true] {
+            if retired && age < retire_age {
+                continue;
+            }
+            if !retired && age >= retire_age {
+                continue;
+            }
+            let st = stage_for(age, retired);
+            if ev.stage.is_empty() || ev.stage.iter().any(|s| s == st) {
+                chosen = Some((age, retired));
+                break 'outer;
+            }
+        }
+    }
+    let (age, retired) = chosen.ok_or_else(|| format!("{}: la etapa {:?} y la edad {:?} no se solapan", ev.id, ev.stage, cond.age))?;
+    if cond.country.as_ref().map(|c| c.len() > 1).unwrap_or(false) && cond.country.as_ref().unwrap().iter().any(|c| c != &cc) {
+        // basta con que el evento valga en un país de la lista
+    }
+    let opts = NewOpts {
+        country: Some(cc.clone()),
+        ..Default::default()
+    };
+    let mut g = Game::new(&format!("reach-{}", ev.id), &opts);
+    g.s.age = age;
+    g.s.year = 2026 + age as i32;
+    g.s.retired = retired;
+    if retired {
+        g.s.flags.insert("retired".into());
+    }
+    fit(&mut g.s.happiness, cond.happiness_min, cond.happiness_max, &ev.id, "happiness")?;
+    fit(&mut g.s.health, cond.health_min, cond.health_max, &ev.id, "health")?;
+    fit(&mut g.s.intelligence, cond.intelligence_min, cond.intelligence_max, &ev.id, "intelligence")?;
+    fit(&mut g.s.appearance, cond.appearance_min, cond.appearance_max, &ev.id, "appearance")?;
+    fit(&mut g.s.reputation, cond.reputation_min, cond.reputation_max, &ev.id, "reputation")?;
+    fit(&mut g.s.fame, cond.fame_min, cond.fame_max, &ev.id, "fame")?;
+    let mut fam = 2i32;
+    fit(&mut fam, cond.family_level_min, cond.family_level_max, &ev.id, "family_level")?;
+    g.s.family_level = fam.clamp(0, 4);
+    if let Some(e) = cond.edu_min {
+        g.s.edu_level = e;
+    }
+    let mut money = 0i64;
+    if let Some(a) = cond.money_min {
+        money = money.max(a as i64);
+    }
+    if let Some(b) = cond.money_max {
+        if let Some(a) = cond.money_min {
+            if a as i64 > b as i64 {
+                return Err(format!("{}: money_min mayor que money_max", ev.id));
+            }
+        }
+        money = money.min(b as i64);
+    }
+    g.s.money = money;
+
+    let flags = cond.flags.clone().unwrap_or_default();
+    let not_flags = cond.not_flags.clone().unwrap_or_default();
+    for f in &flags {
+        if not_flags.contains(f) {
+            return Err(format!("{}: la bandera {f} está en flags y en not_flags", ev.id));
+        }
+        g.s.flags.insert(f.clone());
+    }
+
+    // trabajo
+    if cond.job_none == Some(true) && (cond.job_any == Some(true) || cond.job_min_level.is_some() || cond.career.is_some()) {
+        return Err(format!("{}: job_none choca con exigir un trabajo", ev.id));
+    }
+    if cond.job_any == Some(false) && (cond.career.is_some() || cond.job_min_level.is_some()) {
+        return Err(format!("{}: job_any=false choca con exigir un trabajo", ev.id));
+    }
+    if cond.job_none != Some(true) && cond.job_any != Some(false) {
+        let want = cond
+            .career
+            .as_ref()
+            .and_then(|c| c.first().cloned())
+            .or_else(|| cond.job_min_level.map(|_| "office_clerk".to_string()))
+            .or_else(|| if cond.job_any == Some(true) { Some("office_clerk".to_string()) } else { None });
+        if let Some(career_id) = want {
+            if vidasim_engine::data::career(&career_id).is_none() {
+                return Err(format!("{}: profesión desconocida {career_id}", ev.id));
+            }
+            let level = cond.job_min_level.unwrap_or(0);
+            g.s.job = Some(JobState { career: career_id, level, years: 0, performance: 60 });
+        }
+    }
+
+    // personas
+    let base = 900u32;
+    let mut next_id = base;
+    let mut add_person = |g: &mut Game, kind: &str, role: &str, pid: u32| {
+        g.s.people.push(Person {
+            id: pid,
+            name: format!("Persona {pid}"),
+            kind: kind.to_string(),
+            role: role.to_string(),
+            age: 20,
+            relation: 70,
+            traits: vec!["kind".into()],
+            alive: true,
+            action_year: None,
+        });
+    };
+    let mut ensure = |g: &mut Game, kind: &str, role: &str, want: bool| {
+        if want {
+            if !g.s.people.iter().any(|p| p.alive && p.kind == kind) {
+                next_id += 1;
+                add_person(g, kind, role, next_id);
+            }
+        } else {
+            for p in g.s.people.iter_mut().filter(|p| p.kind == kind) {
+                p.alive = false;
+            }
+        }
+    };
+    match ev.target.as_deref() {
+        Some("parent") | None => {}
+        Some("sibling") => ensure(&mut g, "sibling", "brother", true),
+        Some("friend") => ensure(&mut g, "friend", "", true),
+        Some("partner") => ensure(&mut g, "partner", "", true),
+        Some("spouse") => ensure(&mut g, "spouse", "", true),
+        Some("child") => ensure(&mut g, "child", "", true),
+        Some("any") => {}
+        Some(other) => return Err(format!("{}: target desconocido {other}", ev.id)),
+    }
+    if cond.married == Some(true) {
+        ensure(&mut g, "spouse", "", true);
+    } else if cond.married == Some(false) {
+        ensure(&mut g, "spouse", "", false);
+    }
+    match cond.has_partner {
+        Some(true) => {
+            if !g.s.people.iter().any(|p| p.alive && (p.kind == "partner" || p.kind == "spouse")) {
+                ensure(&mut g, "partner", "", true);
+            }
+        }
+        Some(false) => {
+            ensure(&mut g, "partner", "", false);
+            ensure(&mut g, "spouse", "", false);
+        }
+        None => {}
+    }
+    let need_children = cond.children_min.unwrap_or(0).max(if cond.has_children == Some(true) { 1 } else { 0 });
+    if cond.has_children == Some(false) && need_children > 0 {
+        return Err(format!("{}: has_children=false choca con children_min", ev.id));
+    }
+    if cond.has_children == Some(false) {
+        ensure(&mut g, "child", "", false);
+    } else {
+        let alive_children = g.s.people.iter().filter(|p| p.alive && p.kind == "child").count();
+        let total_children = g.s.people.iter().filter(|p| p.kind == "child").count();
+        for _ in alive_children..need_children {
+            next_id += 1;
+            add_person(&mut g, "child", "", next_id);
+        }
+        let _ = total_children;
+    }
+    Ok(g)
+}
+
+#[test]
+fn every_event_is_eligible_in_a_satisfying_state() {
+    let events = load_all_events();
+    let mut producible: std::collections::HashSet<String> = [
+        "started_school",
+        "started_high_school",
+        "finished_high_school",
+        "retired",
+        "been_jailed",
+        "in_debt",
+        "debt_warned",
+        "debt_capped",
+        "legacy",
+    ]
+    .iter()
+    .map(|s| s.to_string())
+    .collect();
+    for p in PROGRAMS {
+        producible.insert(format!("grad_{}", p.id));
+    }
+    for c in CAREERS {
+        producible.insert(format!("job_{}", c.id));
+        for l in 0..=8 {
+            producible.insert(format!("joblevel_{l}"));
+        }
+    }
+    for ev in &events {
+        for op in &ev.options {
+            for f in &op.fx.flags {
+                producible.insert(f.clone());
+            }
+        }
+    }
+    let mut bad: Vec<String> = Vec::new();
+    for ev in &events {
+        if let Some(c) = &ev.cond {
+            for f in c.flags.clone().unwrap_or_default() {
+                if !producible.contains(&f) {
+                    bad.push(format!("{}: la bandera {f} no la produce ningún evento ni el motor", ev.id));
+                }
+            }
+        }
+        match state_for(ev) {
+            Ok(g) => {
+                if !g.event_eligible(ev) {
+                    bad.push(format!("{}: el estado construido sigue sin cumplir las condiciones", ev.id));
+                }
+            }
+            Err(e) => bad.push(e),
+        }
+    }
+    assert!(bad.is_empty(), "eventos inalcanzables:\n{}", bad.join("\n"));
 }
 
 #[test]

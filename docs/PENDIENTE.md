@@ -6,7 +6,7 @@ Lista de lo que falta, en orden. Lo que está hecho se describe en [PLAN.md](PLA
 
 Escribir eventos propios en `content/events/packN_*.json`, por tandas de 60 a 80, hasta llegar a 400 como mínimo, en este orden:
 
-- [ ] Tanda 1: infancia y colegio.
+- [x] Tanda 1: infancia y colegio (64 eventos, `pack1_infancia.json`).
 - [ ] Tanda 2: adolescencia.
 - [ ] Tanda 3: universidad y primer trabajo.
 - [ ] Tanda 4: trabajo y carrera.
@@ -17,11 +17,11 @@ Escribir eventos propios en `content/events/packN_*.json`, por tandas de 60 a 80
 - [ ] Tanda 9: fama y hobbies.
 - [ ] Tanda 10: vejez y muerte.
 
-Tras cada tanda:
+Tras cada tanda (hecho en la tanda 1 salvo lo indicado):
 
-- [ ] Validar con `node scripts/validate-events.mjs --all`.
-- [ ] Test de esquema y de alcanzabilidad (cada evento se puede dar en algún estado).
-- [ ] Simulación de 500 vidas: decisiones de una vida media (objetivo ≥ 25 en una vida de 70 años) y logros desbloqueados.
+- [x] Validar con `node scripts/validate-events.mjs` (el `--all` se deja para el final, cuando haya 400).
+- [x] Test de esquema y de alcanzabilidad (estática en `cargo test` y dinámica en 800 vidas con Vitest).
+- [x] Simulación de 500 vidas en `npm run test:unit`; el resultado se guarda en `docs/CONTENIDO.md`. El objetivo de 25 decisiones por 70 años solo se puede exigir cuando haya eventos de todas las etapas; ahora `MIN_DECISIONS_NOW` es 8.
 - [ ] Subir `MIN_EVENTS` de `crates/engine/tests/engine.rs` cuando existan 400 eventos.
 
 Pendiente además:
