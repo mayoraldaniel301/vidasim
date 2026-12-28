@@ -1,14 +1,14 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { initSim, loadPacks, loadEvents, runSimulation, ROOT, MIN_DECISIONS_NOW } from './helpers/sim';
+import { initSim, loadPacks, loadEvents, runSimulationAsync, type SimSummary, ROOT, MIN_DECISIONS_NOW } from './helpers/sim';
 import { RIBBONS } from '../../src/ribbons';
 
 /** Informe que se guarda en docs/CONTENIDO.md tras cada tanda. */
-function report(): string {
+async function report(): Promise<{ md: string; sim: SimSummary }> {
   const packs = loadPacks();
   const events = loadEvents();
-  const sim = runSimulation(500, 'media', () => ({}), 'activa', events);
+  const sim = await runSimulationAsync(500, 'media', () => ({}), 'activa', events);
   const rarity = { common: 0, rare: 0, epic: 0 } as Record<string, number>;
   const stages = new Map<string, number>();
   const tags = new Map<string, number>();
@@ -51,7 +51,7 @@ function report(): string {
   lines.push('');
   lines.push(missingRibbons.length ? missingRibbons.map((id) => `- \`${id}\``).join('\n') : '- Ninguno.');
   lines.push('');
-  return lines.join('\n');
+  return { md: lines.join('\n'), sim };
 }
 
 describe('simulación de 500 vidas', () => {
@@ -59,12 +59,10 @@ describe('simulación de 500 vidas', () => {
     await initSim();
   });
 
-  it(`una vida media tiene al menos ${MIN_DECISIONS_NOW} decisiones por 70 años en esta tanda y se desbloquean logros`, () => {
-    const md = report();
+  it(`una vida media tiene al menos ${MIN_DECISIONS_NOW} decisiones por 70 años en esta tanda y se desbloquean logros`, async () => {
+    const { md, sim } = await report();
     writeFileSync(join(ROOT, 'docs/CONTENIDO.md'), md);
-    const events = loadEvents();
-    const sim = runSimulation(500, 'media', () => ({}), 'activa', events);
     expect(sim.meanDecisionsPer70).toBeGreaterThanOrEqual(MIN_DECISIONS_NOW);
     expect(sim.uniqueRibbons).toBeGreaterThan(0);
-  }, 180_000);
+  }, 300_000);
 });

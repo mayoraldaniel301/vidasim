@@ -45,10 +45,6 @@ export function programCost(p: { cost: number }, v: View): number {
   return p.cost * 10 * countryInfo(v.country).cost;
 }
 
-export function wouldGetScholarship(v: View): boolean {
-  return v.stats.intelligence >= 78 || (v.family_level === 0 && v.stats.intelligence >= 62);
-}
-
 // ------------------------------------------------------------------ piezas
 
 function topbar(title: string, sub = ''): string {
@@ -149,7 +145,7 @@ function diaryLine(e: DiaryEntry, v: View): { ic: string; title: string; detail:
   let ic = 'sparkle';
   if (raw === 'death') ic = 'heart';
   else if (raw === 'person_died') ic = 'users';
-  else if (raw === 'graduated' || raw === 'enrolled' || raw === 'scholarship') ic = 'graduation';
+  else if (raw === 'graduated' || raw === 'enrolled' || raw === 'scholarship' || raw.startsWith('beca_') || raw === 'course_repeated') ic = 'graduation';
   else if (raw === 'hired' || raw === 'promoted' || raw === 'fired' || raw === 'retired' || raw === 'retired_poor') ic = 'briefcase';
   else if (raw.startsWith('bought') || raw === 'inheritance' || raw === 'in_debt' || raw === 'debt_warning' || raw === 'debt_capped' || raw === 'loan') ic = 'wallet';
   else if (raw === 'married' || raw === 'partner' || raw === 'child_born' || raw === 'divorced') ic = 'heart';
@@ -315,13 +311,29 @@ function eligibility(prog: View['programs'][number], v: View): { ok: boolean; re
 function studiesPanel(v: View, _s: AppState): string {
   const e = v.education;
   const locked = !v.can_tick || v.jail_years > 0;
+  const b = e.beca;
+  let becaHtml = '';
+  if (b.activa) {
+    becaHtml += `<p class="ok-line">${icon('check', 15)} ${esc(t('edu.becaActive', { tipo: t('beca.tipo.' + b.tipo), amount: money(b.cuantia, v.country), n: b.anos }))}</p>`;
+  } else if (b.motivo && b.motivo !== 'concedida' && b.motivo !== 'fin_etapa' && b.motivo !== 'abandono') {
+    becaHtml += `<p class="warn-line">${esc(t('edu.becaDenied', { reason: t('beca.motivo.' + b.motivo) }))}</p>`;
+  }
+  if (b.devolver > 0) {
+    becaHtml += `<p class="warn-line">${esc(t('edu.becaDebt', { amount: money(b.devolver, v.country) }))}</p><button type="button" class="btn btn-ghost btn-sm" data-act="beca-repay" ${locked ? 'disabled' : ''}>${esc(t('edu.becaRepay'))}</button>`;
+  }
+  if (b.puede_solicitar) {
+    becaHtml += `<button type="button" class="btn btn-soft btn-sm" data-act="beca-apply" ${locked ? 'disabled' : ''}>${esc(t('edu.becaApply'))}</button>`;
+  } else if (b.puede_reclamar) {
+    becaHtml += `<button type="button" class="btn btn-ghost btn-sm" data-act="beca-appeal" ${locked ? 'disabled' : ''}>${esc(t('edu.becaAppeal'))}</button>`;
+  }
   let current = '';
   if (e.enroll) {
     current = `<div class="status-block">
       <p class="status-main">${icon('graduation', 18)} ${esc(t('edu.enrolled', { program: t('program.' + e.enroll.program) }))}</p>
       <p class="panel-foot">${esc(t('edu.yearsLeft', { n: e.enroll.years_left }))} · ${esc(t('edu.grade'))} ${e.grade}</p>
       <div class="bar bar-thin" role="meter" aria-label="${esc(t('edu.grade'))}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${e.grade}"><div class="bar-fill" style="width:${e.grade}%"></div></div>
-      ${e.scholarship ? `<p class="ok-line">${icon('check', 15)} ${esc(t('edu.scholarship'))}</p>` : `<p class="panel-foot">${esc(t('edu.noScholarship'))}</p>`}
+      <p class="panel-foot">${esc(t('edu.expediente', { nota: b.nota_media, ok: b.aprobadas_curso, ko: b.suspensas_curso }))}</p>
+      ${becaHtml || `<p class="panel-foot">${esc(t('edu.noScholarship'))}</p>`}
       <button type="button" class="btn btn-ghost btn-sm" data-act="dropout" ${locked ? 'disabled' : ''}>${esc(t('edu.dropout'))}</button>
     </div>`;
   } else {
@@ -329,6 +341,7 @@ function studiesPanel(v: View, _s: AppState): string {
       <p class="status-main">${icon('graduation', 18)} ${esc(t('edu.' + e.level))}</p>
       <p class="panel-foot">${esc(t('edu.notEnrolled'))}</p>
       ${e.student_debt > 0 ? `<p class="warn-line">${esc(t('edu.debt'))}: ${esc(money(e.student_debt, v.country))}</p>` : ''}
+      ${becaHtml}
     </div>`;
   }
   const list = v.programs
@@ -346,7 +359,6 @@ function studiesPanel(v: View, _s: AppState): string {
     })
     .join('');
   const body = `${current}
-    ${wouldGetScholarship(v) ? `<p class="ok-line">${icon('check', 15)} ${esc(t('edu.scholarship'))}</p>` : ''}
     <details class="disclosure">
       <summary>${icon('plus', 16)}<span>${esc(t('edu.programs'))}</span><span class="count">${v.programs.length}</span></summary>
       <ul class="job-list">${list}</ul>

@@ -6,7 +6,7 @@ use vidasim_engine::events::{parse_events, EventDef};
 use vidasim_engine::game::{stage_for, Game, JobState, NewOpts, Person};
 
 /// Objetivo de contenido de la Fase 2. Se sube por fases.
-const MIN_EVENTS: usize = 0;
+const MIN_EVENTS: usize = 423;
 
 fn events_dir() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../content/events")
@@ -77,13 +77,18 @@ fn event_packs_are_valid_and_numerous() {
         "death_risk", "jail_years", "addiction",
     ];
     let fx_keys = ["rel_kind", "flags", "unflags", "ops", "chain"];
-    let ops = ["promotion", "fired", "marry", "child", "divorce", "partner", "rehab"];
+    let ops = [
+        "promotion", "fired", "marry", "child", "divorce", "partner", "rehab",
+        "beca_solicitar", "beca_reclamar", "beca_devolver",
+    ];
     let cond_keys = [
         "age", "stage", "country", "chance", "happiness_min", "happiness_max", "health_min", "health_max",
         "intelligence_min", "intelligence_max", "appearance_min", "appearance_max", "reputation_min",
         "reputation_max", "fame_min", "fame_max", "money_min", "money_max", "edu_min", "job_min_level",
         "children_min", "family_level_min", "family_level_max", "job_none", "job_any", "married",
         "has_partner", "has_children", "career", "flags", "not_flags",
+        "beca_activa", "beca_tipo", "beca_motivo", "beca_racha_min", "beca_anios_min", "beca_devolver_min",
+        "nota_min", "nota_max", "enrolled",
     ];
     for ev in &events {
         assert!(ids.insert(ev.id.clone()), "id duplicado: {}", ev.id);
@@ -560,6 +565,44 @@ fn state_for(ev: &EventDef) -> Result<Game, String> {
         }
         None => {}
     }
+    // Beca MEC y expediente
+    if cond.enrolled == Some(true) && g.s.enroll.is_none() {
+        g.s.enroll = Some(vidasim_engine::game::EnrollState { program: "computer_science".into(), years_left: 2 });
+    }
+    if cond.enrolled == Some(false) {
+        g.s.enroll = None;
+    }
+    let mut nota = 70i32;
+    fit(&mut nota, cond.nota_min, cond.nota_max, &ev.id, "nota")?;
+    if cond.nota_min.is_some() || cond.nota_max.is_some() {
+        g.s.nota_media = nota;
+    }
+    if let Some(ts) = &cond.beca_tipo {
+        g.s.beca.tipo = ts.first().cloned().unwrap_or_default();
+    }
+    if let Some(ms) = &cond.beca_motivo {
+        g.s.beca.motivo = ms.first().cloned().unwrap_or_default();
+    }
+    if let Some(v) = cond.beca_activa {
+        g.s.beca.activa = v;
+        if v {
+            if g.s.beca.tipo.is_empty() {
+                g.s.beca.tipo = "grado".into();
+            }
+            if g.s.beca.cuantia == 0 {
+                g.s.beca.cuantia = 4000;
+            }
+        }
+    }
+    if let Some(v) = cond.beca_racha_min {
+        g.s.beca.racha = v;
+    }
+    if let Some(v) = cond.beca_anios_min {
+        g.s.beca.anos = v;
+    }
+    if let Some(v) = cond.beca_devolver_min {
+        g.s.beca.devolver = v;
+    }
     let need_children = cond.children_min.unwrap_or(0).max(if cond.has_children == Some(true) { 1 } else { 0 });
     if cond.has_children == Some(false) && need_children > 0 {
         return Err(format!("{}: has_children=false choca con children_min", ev.id));
@@ -591,6 +634,13 @@ fn every_event_is_eligible_in_a_satisfying_state() {
         "debt_warned",
         "debt_capped",
         "legacy",
+        "beca_concedida",
+        "beca_denegada",
+        "beca_perdida",
+        "beca_devolucion",
+        "beca_devuelta",
+        "beca_por_decimas",
+        "beca_reclamada",
     ]
     .iter()
     .map(|s| s.to_string())
@@ -630,6 +680,134 @@ fn every_event_is_eligible_in_a_satisfying_state() {
         }
     }
     assert!(bad.is_empty(), "eventos inalcanzables:\n{}", bad.join("\n"));
+}
+
+#[test]
+fn scholarship_grant_depends_on_income_and_grades() {
+    // Renta baja (familia pobre) y notas suficientes: se concede en algún curso.
+    let mut granted = None;
+    for i in 0..20 {
+        let mut g = new_game(&format!("beca-ok-{i}"));
+        g.s.age = 18;
+        g.s.edu_level = 2;
+        g.s.family_level = 0;
+        g.s.job = None;
+        g.s.intelligence = 75;
+        g.s.money = 50_000;
+        g.enroll("computer_science").unwrap();
+        g.apply_scholarship().unwrap();
+        if g.s.beca.activa {
+            granted = Some(g);
+            break;
+        }
+    }
+    let g = granted.expect("con renta baja y notas normales la beca se concede en algún momento");
+    assert_eq!(g.s.beca.tipo, "grado");
+    assert_eq!(g.s.beca.motivo, "concedida");
+    assert!(g.s.beca.cuantia > 0, "la cuantía debe ser positiva");
+    assert!(g.s.flags.contains("beca_concedida"));
+    assert!(g.s.beca.solicitada_curso == Some(g.s.year));
+    // El pago entra en las cuentas y no genera deuda de matrícula.
+    let before_debt = g.s.student_debt;
+    let before_money = g.s.money;
+    let mut h = Game::load(&g.save()).unwrap();
+    h.s.beca.cuantia = 6000;
+    h.tick(&[]).unwrap();
+    assert_eq!(h.s.student_debt, before_debt, "con beca la matrícula no suma deuda");
+    assert!(h.s.money > before_money - 6000 && h.s.beca.anos >= 1, "debe cobrar la beca");
+    assert!(h.s.beca.racha >= 1);
+
+    // Segunda solicitud en el mismo curso: la ventana ya está cerrada.
+    let mut again = Game::load(&g.save()).unwrap();
+    assert!(again.apply_scholarship().is_err(), "solo se puede pedir una vez por curso");
+
+    // Renta alta: denegada por renta.
+    let mut rich = new_game("beca-renta-alta");
+    rich.s.age = 18;
+    rich.s.edu_level = 2;
+    rich.s.family_level = 4;
+    rich.s.intelligence = 75;
+    rich.enroll("computer_science").unwrap();
+    rich.apply_scholarship().unwrap();
+    assert!(!rich.s.beca.activa);
+    assert_eq!(rich.s.beca.motivo, "renta");
+    assert!(rich.s.flags.contains("beca_denegada"));
+
+    // Notas bajas: denegada por nota y a pocas décimas.
+    let mut low = new_game("beca-nota-baja");
+    low.s.age = 18;
+    low.s.edu_level = 2;
+    low.s.family_level = 0;
+    low.s.nota_media = 57;
+    low.s.intelligence = 75;
+    low.enroll("computer_science").unwrap();
+    low.apply_scholarship().unwrap();
+    assert!(!low.s.beca.activa);
+    assert_eq!(low.s.beca.motivo, "nota");
+    assert!(low.s.beca.por_decimas, "57 se queda a décimas del 60 de grado");
+    assert!(low.s.flags.contains("beca_por_decimas"));
+}
+
+#[test]
+fn scholarship_is_lost_with_bad_grades_and_must_be_repaid() {
+    let mut granted = None;
+    for i in 0..20 {
+        let mut g = new_game(&format!("beca-perdida-{i}"));
+        g.s.age = 18;
+        g.s.edu_level = 2;
+        g.s.family_level = 0;
+        g.s.intelligence = 85;
+        g.enroll("computer_science").unwrap();
+        g.apply_scholarship().unwrap();
+        if g.s.beca.activa {
+            granted = Some(g);
+            break;
+        }
+    }
+    let mut g = granted.expect("debe concederse la beca");
+    let cuantia = g.s.beca.cuantia;
+    // Curso desastroso: suspende 8 de 10 asignaturas.
+    g.s.intelligence = 5;
+    g.s.grade = 20;
+    g.s.money = 100_000;
+    g.tick(&[]).unwrap();
+    assert!(!g.s.beca.activa, "con demasiados suspensos se pierde la beca");
+    assert_eq!(g.s.beca.motivo, "perdida_notas");
+    assert!(g.s.flags.contains("beca_perdida"));
+    assert!(g.s.flags.contains("beca_devolucion"));
+    let esperado = (cuantia as f64 * 0.5).round() as i64;
+    assert_eq!(g.s.beca.devolver, esperado, "debe devolver la mitad del último cobro");
+    assert!(g.s.suspensas_curso >= 5, "suspensas: {}", g.s.suspensas_curso);
+
+    // Devolución con dinero en la cuenta.
+    let before = g.s.money;
+    g.repay_scholarship().unwrap();
+    assert_eq!(g.s.beca.devolver, 0);
+    assert!(g.s.flags.contains("beca_devuelta"));
+    assert_eq!(before - g.s.money, esperado);
+    assert!(g.repay_scholarship().is_err(), "ya no queda nada que devolver");
+}
+
+#[test]
+fn scholarship_is_lost_on_dropout() {
+    let mut granted = None;
+    for i in 0..20 {
+        let mut g = new_game(&format!("beca-abandono-{i}"));
+        g.s.age = 18;
+        g.s.edu_level = 2;
+        g.s.family_level = 1;
+        g.enroll("teaching").unwrap();
+        g.apply_scholarship().unwrap();
+        if g.s.beca.activa {
+            granted = Some(g);
+            break;
+        }
+    }
+    let mut g = granted.expect("debe concederse la beca");
+    g.dropout().unwrap();
+    assert!(!g.s.beca.activa);
+    assert_eq!(g.s.beca.motivo, "abandono");
+    assert!(g.s.beca.devolver > 0);
 }
 
 #[test]

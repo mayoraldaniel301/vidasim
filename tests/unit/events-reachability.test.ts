@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll } from 'vitest';
-import { initSim, loadEvents, runSimulation, type RawEvent } from './helpers/sim';
+import { initSim, loadEvents, runSimulationAsync, type RawEvent } from './helpers/sim';
 
 const STAGE_AGES: Record<string, [number, number]> = {
   baby: [0, 2],
@@ -60,8 +60,8 @@ describe('alcanzabilidad de los eventos', () => {
     expect(bad, bad.join(' | ')).toEqual([]);
   });
 
-  it('las profesiones que piden los eventos existen en el motor', () => {
-    const stats = runSimulation(60, 'careers', () => ({}), 'activa', events, { collectRibbons: false });
+  it('las profesiones que piden los eventos existen en el motor', async () => {
+    const stats = await runSimulationAsync(60, 'careers', () => ({}), 'activa', events, { collectRibbons: false });
     expect(stats.lives.length).toBe(60);
     // lista de profesiones válidas = las que aparecen en la vista del motor
     const valid = new Set<string>([
@@ -78,18 +78,21 @@ describe('alcanzabilidad de los eventos', () => {
     expect(bad, bad.join(', ')).toEqual([]);
   }, 60_000);
 
-  it('todos los eventos se disparan al menos una vez en una simulación amplia', () => {
+  it('todos los eventos se disparan al menos una vez en una simulación amplia', async () => {
     // 300 vidas al azar; 200 con retos activos; 300 que prefieren las opciones con operaciones
     // (casarse, tener hijos, divorciarse, rehabilitarse) para que el contenido familiar salga.
     const challenges = ['poor_to_president', 'centenarian', 'famous_25', 'selfmade', 'phd', 'survivor'];
-    const a = runSimulation(300, 'reach-a', () => ({}), 'activa', events, { collectRibbons: false });
-    const b = runSimulation(200, 'reach-b', (i) => ({ challenge: challenges[i % challenges.length], family_level: i % 5 }), 'activa', events, { collectRibbons: false });
-    const c = runSimulation(300, 'reach-c', () => ({}), 'activa', events, { collectRibbons: false, preferOps: true });
+    const a = await runSimulationAsync(300, 'reach-a', () => ({}), 'activa', events, { collectRibbons: false });
+    const b = await runSimulationAsync(200, 'reach-b', (i) => ({ challenge: challenges[i % challenges.length], family_level: i % 5 }), 'activa', events, { collectRibbons: false });
+    const c = await runSimulationAsync(240, 'reach-c', () => ({}), 'activa', events, { collectRibbons: false, preferOps: true, applyBeca: true });
+    // Estudiante que no estudia tanto: pierde la beca y tiene que devolverla.
+    const d = await runSimulationAsync(60, 'reach-d', () => ({}), 'activa', events, { collectRibbons: false, preferOps: true, applyBeca: true, lazyStudy: true });
     const seen = new Map<string, number>();
     for (const [id, n] of a.firedCount) seen.set(id, (seen.get(id) ?? 0) + n);
     for (const [id, n] of b.firedCount) seen.set(id, (seen.get(id) ?? 0) + n);
     for (const [id, n] of c.firedCount) seen.set(id, (seen.get(id) ?? 0) + n);
+    for (const [id, n] of d.firedCount) seen.set(id, (seen.get(id) ?? 0) + n);
     const missing = events.filter((e) => !seen.has(e.id)).map((e) => e.id);
     expect(missing, `eventos que no salen en 800 vidas: ${missing.join(', ')}`).toEqual([]);
-  }, 180_000);
+  }, 300_000);
 });

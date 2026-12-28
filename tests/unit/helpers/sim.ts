@@ -11,7 +11,7 @@ export const ROOT = fileURLToPath(new URL('../../..', import.meta.url));
 export const EVENTS_DIR = join(ROOT, 'content/events');
 
 /** Objetivo mínimo de eventos de la tanda actual. Se sube al cerrar cada tanda. */
-export const MIN_EVENTS_NOW = 341;
+export const MIN_EVENTS_NOW = 423;
 /** Decisiones mínimas por 70 años que exige la tanda actual. Sube hasta 25 al completar todas las etapas. */
 export const MIN_DECISIONS_NOW = 25;
 
@@ -94,6 +94,8 @@ export interface LifeResult {
   fired: string[];
   ribbons: string[];
   netWorth: number;
+  /** Deuda ordinaria más deuda de estudios al morir. */
+  debt: number;
   career: string | null;
   cause: string | null;
 }
@@ -116,6 +118,10 @@ export interface PlayOpts {
   career?: string;
   /** Puntúa cada opción de un evento y elige la de mayor puntuación (si es mayor que 0). */
   score?: (eventId: string, fx: Record<string, unknown>) => number;
+  /** Pide la beca MEC cuando la ventana está abierta y reclama si se la deniegan. */
+  applyBeca?: boolean;
+  /** No hace la actividad de estudiar: sirve para simular un estudiante que suspende. */
+  lazyStudy?: boolean;
 }
 
 interface Phase {
@@ -222,10 +228,12 @@ export function playLife(
       const idle = v.jail_years === 0 && v.interview === null && v.pending.length === 0;
       if (idle) {
         if (age >= 6) {
-          try {
-            call(e.activity('study'), 'study');
-          } catch {
-            /* sin acciones o sin edad */
+          if (!playOpts.lazyStudy) {
+            try {
+              call(e.activity('study'), 'study');
+            } catch {
+              /* sin acciones o sin edad */
+            }
           }
           try {
             call(e.activity('leisure'), 'leisure');
@@ -308,6 +316,14 @@ export function playLife(
             }
           }
         }
+        if (playOpts.applyBeca && age >= 16 && age <= 35) {
+          const b = parseView(e).education.beca;
+          if (b.puede_solicitar) {
+            try { call(e.apply_scholarship(), 'beca'); } catch { /* sin ventana */ }
+          } else if (b.puede_reclamar) {
+            try { call(e.appeal_scholarship(), 'reclamo de beca'); } catch { /* sin opción */ }
+          }
+        }
         if (playOpts.spend) {
           try { call(e.buy('house'), 'buy'); } catch { /* sin dinero */ }
           try { call(e.buy('car'), 'buy'); } catch { /* sin dinero */ }
@@ -359,6 +375,7 @@ export function playLife(
     fired,
     ribbons: [...ribbons],
     netWorth: finalView.net_worth,
+    debt: finalView.assets.debt + finalView.education.student_debt,
     career: summary?.career ?? finalView.job?.career ?? null,
     cause: finalView.death?.cause ?? null,
   };
@@ -378,23 +395,7 @@ export interface SimSummary {
   firedCount: Map<string, number>;
 }
 
-/** Simula `n` vidas con semillas `prefijo-0000` … y opciones según `optsFor`. */
-export function runSimulation(
-  n: number,
-  prefix: string,
-  optsFor: (i: number) => NewGameOptions,
-  policy: Policy,
-  events: RawEvent[],
-  playOpts: PlayOpts = {},
-): SimSummary {
-  const lives: LifeResult[] = [];
-  const firedCount = new Map<string, number>();
-  for (let i = 0; i < n; i++) {
-    const seed = `${prefix}-${String(i).padStart(4, '0')}`;
-    const life = playLife(seed, optsFor(i), events, policy, playOpts);
-    lives.push(life);
-    for (const id of life.fired) firedCount.set(id, (firedCount.get(id) ?? 0) + 1);
-  }
+function summarize(lives: LifeResult[], firedCount: Map<string, number>): SimSummary {
   const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
   const meanDecisions = mean(lives.map((l) => l.decisions));
   const meanDecisionsPer70 = mean(lives.map((l) => (l.age > 0 ? (l.decisions * 70) / l.age : 0)));
@@ -412,4 +413,45 @@ export function runSimulation(
     uniqueEvents: firedCount.size,
     firedCount,
   };
+}
+
+/** Simula `n` vidas con semillas `prefijo-0000` … y opciones según `optsFor`. */
+export function runSimulation(
+  n: number,
+  prefix: string,
+  optsFor: (i: number) => NewGameOptions,
+  policy: Policy,
+  events: RawEvent[],
+  playOpts: PlayOpts = {},
+): SimSummary {
+  const lives: LifeResult[] = [];
+  const firedCount = new Map<string, number>();
+  for (let i = 0; i < n; i++) {
+    const seed = `${prefix}-${String(i).padStart(4, '0')}`;
+    const life = playLife(seed, optsFor(i), events, policy, playOpts);
+    lives.push(life);
+    for (const id of life.fired) firedCount.set(id, (firedCount.get(id) ?? 0) + 1);
+  }
+  return summarize(lives, firedCount);
+}
+
+/** Como runSimulation, pero cede el hilo cada 2 vidas para que vitest siga respondiendo. */
+export async function runSimulationAsync(
+  n: number,
+  prefix: string,
+  optsFor: (i: number) => NewGameOptions,
+  policy: Policy,
+  events: RawEvent[],
+  playOpts: PlayOpts = {},
+): Promise<SimSummary> {
+  const lives: LifeResult[] = [];
+  const firedCount = new Map<string, number>();
+  for (let i = 0; i < n; i++) {
+    const seed = `${prefix}-${String(i).padStart(4, '0')}`;
+    const life = playLife(seed, optsFor(i), events, policy, playOpts);
+    lives.push(life);
+    for (const id of life.fired) firedCount.set(id, (firedCount.get(id) ?? 0) + 1);
+    if ((i + 1) % 2 === 0) await new Promise((r) => setImmediate(r));
+  }
+  return summarize(lives, firedCount);
 }

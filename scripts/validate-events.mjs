@@ -12,15 +12,18 @@ export const TARGETS = ['parent', 'sibling', 'friend', 'partner', 'spouse', 'chi
 export const FX_NUM = ['happiness', 'health', 'intelligence', 'appearance', 'reputation', 'fame', 'money', 'rel_all', 'death_risk', 'jail_years', 'addiction'];
 export const FX_KEYS = [...FX_NUM, 'rel_kind', 'flags', 'unflags', 'ops', 'chain'];
 export const REL_KINDS = ['parent', 'sibling', 'friend', 'partner', 'spouse', 'child', 'any'];
-export const OPS = ['promotion', 'fired', 'marry', 'child', 'divorce', 'partner', 'rehab'];
+export const OPS = ['promotion', 'fired', 'marry', 'child', 'divorce', 'partner', 'rehab', 'beca_solicitar', 'beca_reclamar', 'beca_devolver'];
 export const COND_NUM = [
   'happiness_min', 'happiness_max', 'health_min', 'health_max', 'intelligence_min', 'intelligence_max',
   'appearance_min', 'appearance_max', 'reputation_min', 'reputation_max', 'fame_min', 'fame_max',
   'money_min', 'money_max', 'edu_min', 'job_min_level', 'children_min', 'family_level_min', 'family_level_max',
-  'age_min', 'age_max',
+  'age_min', 'age_max', 'beca_racha_min', 'beca_anios_min', 'beca_devolver_min', 'nota_min', 'nota_max',
 ];
-export const COND_BOOL = ['job_none', 'job_any', 'married', 'has_partner', 'has_children'];
-export const COND_KEYS = [...COND_NUM, ...COND_BOOL, 'age', 'stage', 'country', 'career', 'flags', 'not_flags', 'chance'];
+export const COND_BOOL = ['job_none', 'job_any', 'married', 'has_partner', 'has_children', 'beca_activa', 'enrolled'];
+export const COND_LISTS = ['beca_tipo', 'beca_motivo'];
+export const BECA_TIPOS = ['bachillerato', 'fp', 'grado', 'master', 'doctorado'];
+export const BECA_MOTIVOS = ['concedida', 'renta', 'nota', 'papeleo', 'perdida_notas', 'abandono', 'fin_etapa'];
+export const COND_KEYS = [...COND_NUM, ...COND_BOOL, ...COND_LISTS, 'age', 'stage', 'country', 'career', 'flags', 'not_flags', 'chance'];
 
 const LIMITS = {
   happiness: [-40, 40], health: [-50, 50], intelligence: [-25, 25], appearance: [-25, 25],
@@ -86,6 +89,9 @@ export function validatePack(pack, fileName = 'pack') {
             if (!Array.isArray(v) || v.length === 0 || v.some((c) => typeof c !== 'string' || c.length !== 2)) errors.push(`${where}.cond.country: array de códigos de 2 letras`);
           } else if (k === 'career') {
             if (!Array.isArray(v) || v.length === 0 || v.some((c) => !isStr(c))) errors.push(`${where}.cond.career: array de ids de profesión`);
+          } else if (k === 'beca_tipo' || k === 'beca_motivo') {
+            const allowed = k === 'beca_tipo' ? BECA_TIPOS : BECA_MOTIVOS;
+            if (!Array.isArray(v) || v.length === 0 || v.some((x) => !allowed.includes(x))) errors.push(`${where}.cond.${k}: valores válidos: ${allowed.join(', ')}`);
           } else if (k === 'flags' || k === 'not_flags') {
             if (!Array.isArray(v) || v.some((c) => !/^[a-z0-9_]{2,40}$/.test(c))) errors.push(`${where}.cond.${k}: flags inválidas`);
           } else if (k === 'chance') {

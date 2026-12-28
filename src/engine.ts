@@ -101,6 +101,24 @@ export interface View {
     grade: number;
     student_debt: number;
     scholarship: boolean;
+    beca: {
+      activa: boolean;
+      tipo: string;
+      cuantia: number;
+      concedida_curso: number;
+      motivo: string;
+      anos: number;
+      racha: number;
+      devolver: number;
+      por_decimas: boolean;
+      nota_media: number;
+      aprobadas_curso: number;
+      suspensas_curso: number;
+      creditos_aprobados: number;
+      creditos_suspensos: number;
+      puede_solicitar: boolean;
+      puede_reclamar: boolean;
+    };
   };
   assets: { house: number; car: number; stocks: number; crypto: number; business: number; debt: number };
   cycle: number;
@@ -221,6 +239,18 @@ export class GameEngine {
 
   dropout(): EngineResult {
     return parse<EngineResult>(this.e.dropout());
+  }
+
+  applyScholarship(): EngineResult {
+    return parse<EngineResult>(this.e.apply_scholarship());
+  }
+
+  appealScholarship(): EngineResult {
+    return parse<EngineResult>(this.e.appeal_scholarship());
+  }
+
+  repayScholarship(): EngineResult {
+    return parse<EngineResult>(this.e.repay_scholarship());
   }
 
   buy(what: string): EngineResult {

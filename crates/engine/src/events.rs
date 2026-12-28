@@ -92,6 +92,17 @@ pub struct Cond {
     pub career: Option<Vec<String>>,
     pub flags: Option<Vec<String>>,
     pub not_flags: Option<Vec<String>>,
+    /// Beca MEC: estado, tipo, motivo de la última solicitud y racha de cursos.
+    pub beca_activa: Option<bool>,
+    pub beca_tipo: Option<Vec<String>>,
+    pub beca_motivo: Option<Vec<String>>,
+    pub beca_racha_min: Option<u8>,
+    pub beca_anios_min: Option<u8>,
+    pub beca_devolver_min: Option<i64>,
+    /// Expediente académico (nota media 0-100) y si está matriculado.
+    pub nota_min: Option<i32>,
+    pub nota_max: Option<i32>,
+    pub enrolled: Option<bool>,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug)]

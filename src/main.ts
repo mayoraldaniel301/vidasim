@@ -677,6 +677,15 @@ root.addEventListener('click', (e) => {
     case 'dropout':
       if (engine) handleResult(engine.dropout());
       break;
+    case 'beca-apply':
+      if (engine) handleResult(engine.applyScholarship(), t('toast.becaApplied'));
+      break;
+    case 'beca-appeal':
+      if (engine) handleResult(engine.appealScholarship(), t('toast.becaAppealed'));
+      break;
+    case 'beca-repay':
+      if (engine) handleResult(engine.repayScholarship(), t('toast.becaRepaid'));
+      break;
     case 'apply':
       onApply(id);
       break;

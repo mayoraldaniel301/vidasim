@@ -112,6 +112,10 @@ export const RIBBONS: RibbonDef[] = [
   R('ch_selfmade', 'coins', 'Reto: hecho a sí mismo', 'Challenge: self-made', 'Supera el reto empezando pobre y llegando a un millón.', 'Beat the challenge: start poor and reach one million.', (c) => c.view.challenge === 'selfmade' && c.view.family_level === 0 && c.view.net_worth >= 1000 * c.unit),
   R('ch_phd', 'graduation', 'Reto: doctor', 'Challenge: doctor', 'Supera el reto del doctorado.', 'Beat the doctorate challenge.', (c) => c.view.challenge === 'phd' && c.view.education.level >= 6),
   R('ch_survivor', 'heart', 'Reto: superviviente', 'Challenge: survivor', 'Supera el reto y llega vivo a los 80.', 'Beat the challenge and reach 80 alive.', (c) => c.view.challenge === 'survivor' && c.view.age >= 80),
+  R('scholar', 'graduation', 'Becario MEC', 'MEC scholar', 'Consigue una beca MEC.', 'Get an MEC grant.', (c) => c.view.flags.includes('beca_concedida')),
+  R('scholar_streak', 'graduation', 'Beca renovada', 'Renewed grant', 'Cobra la beca tres cursos seguidos.', 'Receive the grant three years in a row.', (c) => c.view.education.beca.racha >= 3),
+  R('scholar_tenth', 'graduation', 'Por una décima', 'One tenth short', 'Se queda sin beca por pocas décimas de nota.', 'Miss the grant by a few tenths of a point.', (c) => c.view.flags.includes('beca_por_decimas')),
+  R('scholar_return', 'coins', 'Devuelta', 'Paid back', 'Devuelve una beca perdida.', 'Repay a lost grant.', (c) => c.view.flags.includes('beca_devuelta')),
 ];
 
 export const RIBBON_MAP: Map<string, RibbonDef> = new Map(RIBBONS.map((r) => [r.id, r]));

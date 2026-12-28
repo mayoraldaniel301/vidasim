@@ -1,0 +1,979 @@
+{
+  "schema": 1,
+  "pack": "beca MEC y estudios",
+  "events": [
+    {
+      "id": "p7_preparar_papeles",
+      "stage": [
+        "teen",
+        "youth"
+      ],
+      "tags": [
+        "university",
+        "school",
+        "money"
+      ],
+      "rarity": "common",
+      "once": true,
+      "weight": 170,
+      "cond": {
+        "age": [
+          16,
+          26
+        ],
+        "beca_activa": false,
+        "not_flags": [
+          "p7_papeles"
+        ],
+        "chance": 0.6
+      },
+      "title": {
+        "es": "La carpeta de la beca",
+        "en": "The grant folder"
+      },
+      "text": {
+        "es": "El plazo para pedir la beca MEC se abre en primavera y pide más papeles que una mudanza: renta de la familia, matrícula, datos bancarios. La carpeta está encima de la mesa y tú miras el reloj.",
+        "en": "The application window for the MEC grant opens in spring and asks for more paperwork than a house move: household income, enrolment form, bank details. The folder is on the table and you are watching the clock."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Reunir los papeles y pedir cita en secretaría",
+            "en": "Gather the papers and book a slot at the office"
+          },
+          "fx": {
+            "intelligence": 1,
+            "ops": [
+              "beca_solicitar"
+            ],
+            "flags": [
+              "p7_papeles"
+            ],
+            "chain": [
+              {
+                "id": "p7_web_caida",
+                "chance": 0.45
+              }
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Hacerlo todo la última tarde",
+            "en": "Do it all on the last afternoon"
+          },
+          "fx": {
+            "money": -10,
+            "happiness": -1,
+            "ops": [
+              "beca_solicitar"
+            ],
+            "flags": [
+              "p7_papeles"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Dejarlo para el curso que viene",
+            "en": "Leave it for next year"
+          },
+          "fx": {
+            "happiness": 1,
+            "flags": [
+              "p7_sin_pedir"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p7_web_caida",
+      "stage": [
+        "teen",
+        "youth"
+      ],
+      "tags": [
+        "university",
+        "absurd",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "weight": 160,
+      "cond": {
+        "age": [
+          16,
+          26
+        ],
+        "beca_activa": false,
+        "chance": 0.7
+      },
+      "title": {
+        "es": "La web se cae el último día",
+        "en": "The website dies on the last day"
+      },
+      "text": {
+        "es": "La página de la beca lleva veinte minutos cargando y luego muestra un error en letra pequeña. En el grupo de clase hay quien dice que ya ha enviado la solicitud y quien lleva desde las siete de la mañana con el mismo mensaje.",
+        "en": "The grant page has been loading for twenty minutes and then shows an error in tiny print. In the class group chat some say they have already submitted and others have been stuck on the same message since seven in the morning."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Madrugar mañana y reintentarlo",
+            "en": "Get up early and try again tomorrow"
+          },
+          "fx": {
+            "health": -1,
+            "ops": [
+              "beca_solicitar"
+            ],
+            "flags": [
+              "p7_papeles"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Ir a la oficina con el papel impreso",
+            "en": "Go to the office with the printed form"
+          },
+          "fx": {
+            "money": -10,
+            "intelligence": 1,
+            "ops": [
+              "beca_solicitar"
+            ],
+            "flags": [
+              "p7_papeles"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Cerrar el portátil y rendirte",
+            "en": "Close the laptop and give up"
+          },
+          "fx": {
+            "happiness": -1,
+            "flags": [
+              "p7_sin_pedir"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p7_certificado_falta",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "university",
+        "law",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 3,
+      "cond": {
+        "age": [
+          18,
+          28
+        ],
+        "enrolled": true,
+        "chance": 0.5
+      },
+      "title": {
+        "es": "Falta el certificado",
+        "en": "The certificate is missing"
+      },
+      "text": {
+        "es": "Tu solicitud está completa menos por un folio: el certificado de que estás matriculado, que se pide en otra ventanilla y que no abre hasta el lunes. La fecha límite es el viernes.",
+        "en": "Your application is complete except for one sheet: proof that you are enrolled, which is issued at another window that does not open until Monday. The deadline is Friday."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Pedir una prórroga en secretaría",
+            "en": "Ask the office for an extension"
+          },
+          "fx": {
+            "money": -10,
+            "intelligence": 1,
+            "flags": [
+              "p7_prorroga"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Presentarlo igualmente y reclamar después",
+            "en": "Submit anyway and appeal later"
+          },
+          "fx": {
+            "ops": [
+              "beca_reclamar"
+            ],
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Dejar la solicitud sin entregar",
+            "en": "Leave the application unsubmitted"
+          },
+          "fx": {
+            "happiness": -1,
+            "flags": [
+              "p7_sin_pedir"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p7_resolucion_tarde",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "university",
+        "money",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          18,
+          28
+        ],
+        "enrolled": true,
+        "chance": 0.5
+      },
+      "title": {
+        "es": "La resolución llega en septiembre",
+        "en": "The decision arrives in September"
+      },
+      "text": {
+        "es": "La beca se resuelve en verano y el dinero entra en septiembre, cuando ya has pagado la matrícula, los libros y el alquiler de la habitación. Hasta entonces la cuenta está temblando.",
+        "en": "The grant is decided in summer and the money arrives in September, after you have already paid tuition, books and the room deposit. Until then your account is trembling."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Pedir un adelanto a tus padres",
+            "en": "Ask your parents for an advance"
+          },
+          "fx": {
+            "money": 60,
+            "rel_kind": {
+              "parent": 2
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Ponerte a trabajar de camarero mientras",
+            "en": "Take a waiter job in the meantime"
+          },
+          "fx": {
+            "money": 40,
+            "health": -1,
+            "chain": [
+              {
+                "id": "p7_camarero",
+                "chance": 0.5
+              }
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Apretarte el cinturón y esperar",
+            "en": "Tighten your belt and wait"
+          },
+          "fx": {
+            "happiness": -2,
+            "money": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "p7_camarero",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "work",
+        "money",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 2,
+      "cond": {
+        "age": [
+          18,
+          28
+        ],
+        "enrolled": true,
+        "chance": 0.55
+      },
+      "title": {
+        "es": "Camarero para llegar a fin de mes",
+        "en": "Waiting tables to get to month’s end"
+      },
+      "text": {
+        "es": "El bar de la esquina busca camareros para el turno de noche y pagan en metálico. Estudiar de día y servir cañas hasta las dos de la mañana tiene un precio, pero la cuenta del banco no espera.",
+        "en": "The corner bar needs waiters for the night shift and pays cash. Studying by day and pouring pints until two in the morning has a price, but the bank account will not wait."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Aceptar los turnos de noche",
+            "en": "Take the night shifts"
+          },
+          "fx": {
+            "money": 80,
+            "health": -2,
+            "intelligence": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Solo los fines de semana",
+            "en": "Weekends only"
+          },
+          "fx": {
+            "money": 40,
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Dejar de salir y aguantar sin trabajar",
+            "en": "Stop going out and manage without the job"
+          },
+          "fx": {
+            "happiness": -2,
+            "money": 15
+          }
+        }
+      ],
+      "weight": 140
+    },
+    {
+      "id": "p7_denegada_decimas",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "university",
+        "drama",
+        "money"
+      ],
+      "rarity": "common",
+      "once": true,
+      "weight": 170,
+      "cond": {
+        "age": [
+          18,
+          30
+        ],
+        "flags": [
+          "beca_por_decimas"
+        ],
+        "chance": 0.85
+      },
+      "title": {
+        "es": "Por unas décimas",
+        "en": "A few tenths short"
+      },
+      "text": {
+        "es": "La carta dice que tu solicitud no cumple el requisito académico por unas décimas. Lo peor no es el dinero: es leer tu propia nota media en un papel oficial y que te parezca justa y todo.",
+        "en": "The letter says your application misses the academic requirement by a few tenths. The worst part is not the money: it is reading your own average grade on an official sheet and finding it fair enough."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Reclamar con el expediente en la mano",
+            "en": "Appeal with your transcript in hand"
+          },
+          "fx": {
+            "ops": [
+              "beca_reclamar"
+            ],
+            "money": -10
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir a un profesor que revise tu examen",
+            "en": "Ask a teacher to review your exam"
+          },
+          "fx": {
+            "intelligence": 1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Asumirlo y buscarte las horas como sea",
+            "en": "Accept it and find paid hours wherever you can"
+          },
+          "fx": {
+            "happiness": -2,
+            "money": 30
+          }
+        }
+      ]
+    },
+    {
+      "id": "p7_denegada_renta",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "university",
+        "money",
+        "family",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": true,
+      "weight": 170,
+      "cond": {
+        "age": [
+          18,
+          30
+        ],
+        "beca_motivo": [
+          "renta"
+        ],
+        "chance": 0.85
+      },
+      "title": {
+        "es": "La renta familiar no da",
+        "en": "The household income is too high"
+      },
+      "text": {
+        "es": "La carta es corta: los ingresos de tu casa superan el umbral. En la cocina, tu padre dice que él no se siente rico, y tu madre mira la caldera vieja y el coche de hace quince años sin decir nada.",
+        "en": "The letter is short: your household income is above the threshold. In the kitchen your father says he does not feel rich, and your mother looks at the old boiler and the fifteen-year-old car without saying a word."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Reclamar con las nóminas reales",
+            "en": "Appeal with the actual payslips"
+          },
+          "fx": {
+            "ops": [
+              "beca_reclamar"
+            ],
+            "money": -10
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir ayuda a la asociación de estudiantes",
+            "en": "Ask the student association for help"
+          },
+          "fx": {
+            "money": 25,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Echar más horas en el trabajo",
+            "en": "Take on more hours at work"
+          },
+          "fx": {
+            "money": 50,
+            "health": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p7_pago_retrasado",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "university",
+        "money",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 3,
+      "cond": {
+        "age": [
+          18,
+          28
+        ],
+        "beca_activa": true,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "El pago que no llega",
+        "en": "The payment that does not arrive"
+      },
+      "text": {
+        "es": "La beca tenía que estar el día cinco y hoy es día doce. En la web pone «en tramitación», en el banco no aparece nada y el casero ya ha mandado un mensaje preguntando qué pasa.",
+        "en": "The grant was due on the fifth and today is the twelfth. The website says “processing”, the bank shows nothing and the landlord has already messaged to ask what is going on."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Llamar a secretaría hasta que lo miren",
+            "en": "Call the office until they look into it"
+          },
+          "fx": {
+            "happiness": -1,
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir un adelanto a un amigo",
+            "en": "Ask a friend for an advance"
+          },
+          "fx": {
+            "money": 30,
+            "rel_kind": {
+              "friend": 2
+            }
+          }
+        },
+        {
+          "label": {
+            "es": "Aguantar con lo justo y esperar",
+            "en": "Get by on the bare minimum and wait"
+          },
+          "fx": {
+            "happiness": -2,
+            "health": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p7_devolver_beca",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "university",
+        "money",
+        "law",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 2,
+      "weight": 170,
+      "cond": {
+        "age": [
+          18,
+          32
+        ],
+        "beca_devolver_min": 1,
+        "chance": 0.8
+      },
+      "title": {
+        "es": "Hay que devolverla",
+        "en": "You have to pay it back"
+      },
+      "text": {
+        "es": "La carta no se anda con rodeos: al no aprobar las asignaturas mínimas, la beca se pierde y parte de lo cobrado hay que devolverlo. Viene una cuenta y un número para ingresar antes de fin de mes.",
+        "en": "The letter does not mince words: having failed the minimum number of courses, the grant is lost and part of what was paid must be returned. There is an amount and an account number to pay before the end of the month."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Pagar de una vez todo lo que puedas",
+            "en": "Pay as much as you can right now"
+          },
+          "fx": {
+            "money": -20,
+            "happiness": -1,
+            "ops": [
+              "beca_devolver"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir un plazo para pagarlo a meses",
+            "en": "Ask for an instalment plan"
+          },
+          "fx": {
+            "intelligence": 1,
+            "happiness": 1,
+            "flags": [
+              "p7_plazo"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "No contestar las cartas a ver si se olvidan",
+            "en": "Ignore the letters and hope they forget"
+          },
+          "fx": {
+            "reputation": -2,
+            "happiness": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p7_companeros_con_beca",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "university",
+        "money",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 3,
+      "cond": {
+        "age": [
+          18,
+          26
+        ],
+        "enrolled": true,
+        "beca_activa": false,
+        "chance": 0.45
+      },
+      "title": {
+        "es": "Ellos la tienen y tú no",
+        "en": "They have it and you do not"
+      },
+      "text": {
+        "es": "En el grupo de la facultad todos hablan de la beca como si fuera una nómina: que si el pago, que si la renovación. Tú asientes y cambias de tema, porque el papel que llegó a tu casa no decía lo mismo.",
+        "en": "In the faculty group chat everyone talks about the grant like a payslip: the payment, the renewal. You nod and change the subject, because the letter that arrived at your house said something else."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Pedirla el próximo curso con más calma",
+            "en": "Apply properly next year"
+          },
+          "fx": {
+            "intelligence": 1,
+            "ops": [
+              "beca_solicitar"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Centrarte en aprobar todo lo que puedas",
+            "en": "Focus on passing everything you can"
+          },
+          "fx": {
+            "intelligence": 2,
+            "health": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Pasar del tema y tomar un café",
+            "en": "Let it go and get a coffee"
+          },
+          "fx": {
+            "happiness": 1,
+            "money": -5
+          }
+        }
+      ]
+    },
+    {
+      "id": "p7_repetir_curso",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "university",
+        "school",
+        "drama"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 3,
+      "cond": {
+        "age": [
+          18,
+          28
+        ],
+        "enrolled": true,
+        "nota_max": 76,
+        "chance": 0.55
+      },
+      "title": {
+        "es": "Repetir curso",
+        "en": "Repeating the year"
+      },
+      "text": {
+        "es": "El expediente no da para más: las asignaturas suspensas pesan y repetir es la salida más honesta. En la secretaría te recuerdan que el año que repitas no cuenta como curso aprobado para la beca.",
+        "en": "The transcript cannot be saved: the failed courses weigh too much and repeating is the honest way out. At the office they remind you that a repeated year does not count as a passed year for the grant."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Repetir y volver a pedir la beca el curso siguiente",
+            "en": "Repeat and apply for the grant again next year"
+          },
+          "fx": {
+            "intelligence": 2,
+            "happiness": -2,
+            "ops": [
+              "beca_solicitar"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Cambiarte a un ciclo de FP que te guste más",
+            "en": "Switch to a vocational course you like better"
+          },
+          "fx": {
+            "intelligence": 1,
+            "happiness": 1,
+            "flags": [
+              "p7_cambio_fp"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Dejar los estudios y ponerte a trabajar",
+            "en": "Quit studying and start working"
+          },
+          "fx": {
+            "money": 40,
+            "happiness": -3
+          }
+        }
+      ],
+      "weight": 140
+    },
+    {
+      "id": "p7_reclamacion_recurso",
+      "stage": [
+        "youth",
+        "adult"
+      ],
+      "tags": [
+        "university",
+        "law",
+        "money"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 2,
+      "cond": {
+        "age": [
+          18,
+          35
+        ],
+        "beca_motivo": [
+          "nota",
+          "renta",
+          "papeleo"
+        ],
+        "chance": 0.55
+      },
+      "title": {
+        "es": "El recurso",
+        "en": "The appeal"
+      },
+      "text": {
+        "es": "En la última página de la carta hay un párrafo en letra pequeña que habla de reclamación y de plazo de diez días. El funcionario de la ventanilla te dice que casi nadie lo lee y que a veces funciona.",
+        "en": "On the last page of the letter there is a small-print paragraph about an appeal and a ten-day window. The clerk at the window tells you that hardly anyone reads it and that sometimes it works."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Presentar el recurso con toda la documentación",
+            "en": "File the appeal with every document attached"
+          },
+          "fx": {
+            "money": -20,
+            "ops": [
+              "beca_reclamar"
+            ],
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Pedir ayuda al sindicato de estudiantes",
+            "en": "Ask the student union for help"
+          },
+          "fx": {
+            "money": -10,
+            "ops": [
+              "beca_reclamar"
+            ],
+            "intelligence": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Firmar de vuelta y pasar página",
+            "en": "Sign it back and turn the page"
+          },
+          "fx": {
+            "happiness": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p7_beca_renovada",
+      "stage": [
+        "youth",
+        "adult"
+      ],
+      "tags": [
+        "university",
+        "school",
+        "humor"
+      ],
+      "rarity": "common",
+      "once": false,
+      "cooldown": 2,
+      "cond": {
+        "age": [
+          18,
+          50
+        ],
+        "beca_activa": true,
+        "beca_racha_min": 2,
+        "chance": 0.55
+      },
+      "title": {
+        "es": "La renovación",
+        "en": "The renewal"
+      },
+      "text": {
+        "es": "Llevas dos cursos cobrando la beca sin fallar y el tercero depende otra vez de las asignaturas que apruelbas este mayo. Tu compañero de piso dice que eso ya no es suerte, que eres de la beca por mérito propio.",
+        "en": "You have received the grant two years without missing a beat and the third depends again on the courses you pass this May. Your flatmate says that is not luck anymore, that you are simply good at being a grant holder."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Mantener la rutina de estudio",
+            "en": "Keep up the study routine"
+          },
+          "fx": {
+            "intelligence": 1,
+            "happiness": 1
+          }
+        },
+        {
+          "label": {
+            "es": "Apuntarte a una tutoría para asegurar",
+            "en": "Book a tutor session to be safe"
+          },
+          "fx": {
+            "money": -10,
+            "intelligence": 2
+          }
+        },
+        {
+          "label": {
+            "es": "Celebrarlo con los amigos del piso",
+            "en": "Celebrate with your flatmates"
+          },
+          "fx": {
+            "money": -20,
+            "happiness": 3,
+            "rel_kind": {
+              "friend": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "p7_erasmus_beca",
+      "stage": [
+        "youth"
+      ],
+      "tags": [
+        "university",
+        "love",
+        "money",
+        "school"
+      ],
+      "rarity": "common",
+      "once": true,
+      "cond": {
+        "age": [
+          19,
+          26
+        ],
+        "enrolled": true,
+        "beca_activa": true,
+        "chance": 0.6
+      },
+      "title": {
+        "es": "Erasmus y la beca",
+        "en": "Erasmus and the grant"
+      },
+      "text": {
+        "es": "Sale una plaza de Erasmus en una ciudad extranjera que no habías oído nombrar hasta hoy. La beca te cubre parte del alquiler allí, pero si repites o dejas asignaturas pendientes te la juegas y el idioma asusta.",
+        "en": "An Erasmus place opens up in a foreign city you had never heard of until today. The grant covers part of the rent there, but if you repeat a year or leave courses pending you risk it, and the language is scary."
+      },
+      "options": [
+        {
+          "label": {
+            "es": "Aceptar la plaza e irte de Erasmus",
+            "en": "Take the place and go"
+          },
+          "fx": {
+            "money": -100,
+            "happiness": 4,
+            "intelligence": 3,
+            "flags": [
+              "p7_erasmus"
+            ]
+          }
+        },
+        {
+          "label": {
+            "es": "Quedarte y ahorrar para el año que viene",
+            "en": "Stay and save for next year"
+          },
+          "fx": {
+            "money": 30,
+            "happiness": -1
+          }
+        },
+        {
+          "label": {
+            "es": "Irte y compaginarlo con un trabajo allí",
+            "en": "Go and take a job there alongside"
+          },
+          "fx": {
+            "money": 50,
+            "health": -1,
+            "intelligence": 1
+          }
+        }
+      ],
+      "weight": 160
+    }
+  ]
+}

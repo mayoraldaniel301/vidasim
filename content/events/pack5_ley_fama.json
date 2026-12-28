@@ -3467,17 +3467,17 @@
         "fame",
         "health"
       ],
-      "rarity": "rare",
+      "rarity": "common",
       "once": true,
-      "weight": 140,
+      "weight": 150,
       "cond": {
         "age": [
-          25,
-          55
+          22,
+          58
         ],
-        "appearance_min": 85,
-        "money_min": 1500,
-        "chance": 0.4
+        "appearance_min": 80,
+        "money_min": 800,
+        "chance": 0.5
       },
       "title": {
         "es": "La clínica estética",

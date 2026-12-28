@@ -29,13 +29,15 @@ El validador de referencia es `scripts/validate-events.mjs` y el motor aplica la
 - Booleanos: `job_none`, `job_any`, `married`, `has_partner`, `has_children`
 - `career: ["doctor", ...]` (ids de profesión)
 - `flags`, `not_flags`: listas de marcas internas
+- Beca MEC: `beca_activa` (booleano), `beca_tipo` (`bachillerato`, `fp`, `grado`, `master`, `doctorado`), `beca_motivo` (`concedida`, `renta`, `nota`, `papeleo`, `perdida_notas`, `abandono`, `fin_etapa`), `beca_racha_min`, `beca_anios_min`, `beca_devolver_min`
+- Expediente: `nota_min`, `nota_max` (nota media acumulada 0-100; 74 = 7,4), `enrolled` (booleano: está matriculado en un programa)
 
 ## Efectos (`fx`)
 
 - Enteros: `happiness`, `health`, `intelligence`, `appearance`, `reputation`, `fame` (-40 a 40), `money` (-5000 a 5000, en puntos que el motor escala según el país), `rel_all` (-30 a 30)
 - `rel_kind`: `{ "parent": 5, "friend": -3 }` (tipos: `parent`, `sibling`, `friend`, `partner`, `spouse`, `child`, `any`)
 - `flags` / `unflags`: marcas internas (las de `flags` llevan el prefijo de tu paquete)
-- `ops`: `promotion`, `fired`, `marry`, `child`, `divorce`, `partner`, `rehab`
+- `ops`: `promotion`, `fired`, `marry`, `child`, `divorce`, `partner`, `rehab`, `beca_solicitar` (intenta pedir la beca MEC en la ventana del curso), `beca_reclamar` (reclama una denegación del curso), `beca_devolver` (paga de golpe lo que quede por devolver)
 - `death_risk`: 0 a 0.3 (riesgo de morir en ese año)
 - `jail_years`: 0 a 5
 - `addiction`: -40 a 40

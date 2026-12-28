@@ -1,10 +1,10 @@
 # Logros: revisión de los que no salían
 
-Estado a 28 de diciembre de 2026, después de la tanda 4 (272 eventos).
+Estado a 28 de diciembre de 2026, después de la beca MEC (423 eventos, 76 logros).
 
 El informe de `docs/CONTENIDO.md` simula 500 vidas con la política «activa» y decisiones de evento **al azar**, sin retos, sin comprar nada en la tienda, sin estudiar doctorado, sin ciclos de nivel 3 y sin jugar el legado. Por eso muchos logros no salían aunque el juego sí los permita.
 
-Para comprobarlos se añadió `tests/unit/achievements.test.ts`, que juega vidas con políticas que sí hacen esas cosas (gastar, estudiar doctorado, matricularse en cocina/policía/bomberos, trabajar sin título, elegir las opciones con operaciones, buscar fama o apariencia, jugar el legado y probar los retos). Resultado de la última pasada (tanda 5, 341 eventos): **68 de 72 logros** en la primera prueba y **legacy + dynasty** en la segunda (70 de 72). Solo faltan por confirmar `centenarian` y `ch_centenarian`, que dependen de la salud en la vejez y se alimentan en la tanda 6 (vejez y muerte).
+Para comprobarlos se añadió `tests/unit/achievements.test.ts`, que juega vidas con políticas que sí hacen esas cosas (gastar, estudiar doctorado, matricularse en cocina/policía/bomberos, trabajar sin título, elegir las opciones con operaciones, buscar fama o apariencia, jugar el legado y probar los retos). Resultado de la última pasada (beca MEC, 423 eventos y 76 logros): **72 de 76 logros** en la primera prueba y **legacy + dynasty** en la segunda (74 de 76). Solo faltan por confirmar `centenarian` y `ch_centenarian`, que dependen de la salud en la vejez.
 
 ## Los 33 logros que faltaban en el informe de la tanda 3
 
@@ -44,6 +44,15 @@ Para comprobarlos se añadió `tests/unit/achievements.test.ts`, que juega vidas
 | `ch_phd` | Requiere reto y doctorado. | Reto `phd` + `allowDoctorate`. | Resuelto |
 | `ch_survivor` | Requiere el reto y llegar vivo a 80; empieza con 25 de salud. | Reto `survivor` + opciones de salud en los eventos (el arnés puntúa las opciones por salud). | Resuelto |
 
-## Pendientes al cerrar la tanda 5
+## Logros de la beca MEC (añadidos con el paquete 7)
 
-- `centenarian` y `ch_centenarian`: dependen de la salud en la vejez; se alimentan con la tanda 6 y se vuelven a medir al final.
+| Logro | Qué pide | Cómo se consigue | Estado |
+| --- | --- | --- | --- |
+| `scholar` | Conseguir una beca MEC | Solicitud concedida (`beca_concedida`): `apply_scholarship()` o eventos con `ops: ["beca_solicitar"]`. Lote `log-k` del test de logros. | Resuelto |
+| `scholar_streak` | Cobrar la beca tres cursos seguidos | `beca.racha >= 3`: renovar sin perderla en un grado de 4 años. Lote `log-k`. | Resuelto |
+| `scholar_tenth` | Quedarse sin beca por pocas décimas | Denegación por nota con la media a 5 puntos o menos del umbral (`beca_por_decimas`). Lotes `log-k`/`log-l` y evento `p7_denegada_decimas`. | Resuelto |
+| `scholar_return` | Devolver una beca perdida | Perderla por suspender o dejar los estudios, y pagar la devolución (8 % de los ingresos anuales o `repay_scholarship()`). Lote `log-l` (`lazyStudy`). | Resuelto |
+
+## Pendientes al cerrar la beca MEC
+
+- `centenarian` y `ch_centenarian`: dependen de la salud en la vejez; se alimentan con los eventos de la tanda 6 y se vuelven a medir al final.

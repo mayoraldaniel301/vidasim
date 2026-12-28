@@ -162,6 +162,30 @@ impl Engine {
         }
     }
 
+    /// Solicita la beca MEC en la ventana de este curso.
+    pub fn apply_scholarship(&mut self) -> String {
+        match self.game.apply_scholarship() {
+            Ok(()) => ok(json!({})),
+            Err(e) => err(e),
+        }
+    }
+
+    /// Reclama una denegación de este curso.
+    pub fn appeal_scholarship(&mut self) -> String {
+        match self.game.appeal_scholarship() {
+            Ok(()) => ok(json!({})),
+            Err(e) => err(e),
+        }
+    }
+
+    /// Devuelve de una vez lo que quede pendiente de una beca perdida.
+    pub fn repay_scholarship(&mut self) -> String {
+        match self.game.repay_scholarship() {
+            Ok(()) => ok(json!({})),
+            Err(e) => err(e),
+        }
+    }
+
     pub fn buy(&mut self, what: &str) -> String {
         match self.game.buy(what) {
             Ok(()) => ok(json!({})),

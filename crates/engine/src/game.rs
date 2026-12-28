@@ -24,6 +24,52 @@ pub struct EnrollState {
     pub years_left: u8,
 }
 
+/// Beca MEC (cifras estimadas del juego: fija por tipo de estudios + parte
+/// variable según renta y expediente).
+#[derive(Serialize, Deserialize, Clone, Debug, Default)]
+#[serde(default)]
+pub struct BecaState {
+    pub activa: bool,
+    /// bachillerato | fp | grado | master | doctorado | ""
+    pub tipo: String,
+    /// Cobro anual en moneda local.
+    pub cuantia: i64,
+    /// Año en que se concedió (el curso de la concesión).
+    pub concedida_curso: i32,
+    /// Año de la última solicitud (ventana anual, una por curso).
+    pub solicitada_curso: Option<i32>,
+    /// Año de la última reclamación o recurso.
+    pub reclamada_curso: Option<i32>,
+    /// concedida | renta | nota | papeleo | perdida_notas | abandono | fin_etapa | ""
+    pub motivo: String,
+    /// Cursos disfrutados en total.
+    pub anos: u8,
+    /// Cursos seguidos cobrados (racha de renovación).
+    pub racha: u8,
+    pub ultima_concesion: Option<i32>,
+    pub ultimo_anio_pagado: Option<i32>,
+    /// Cantidad pendiente de devolver.
+    pub devolver: i64,
+    /// La denegación por nota se quedó a pocas décimas.
+    pub por_decimas: bool,
+    /// Tipo pedido en la solicitud de este curso (para reclamar).
+    pub tipo_solicitado: String,
+}
+
+/// Tabla de cuantías de la beca: (tipo, fija, variable máxima) en puntos.
+/// Son cifras estimadas del juego, no cantidades oficiales.
+pub const BECA_TIPOS: [(&str, i64, i64); 5] = [
+    ("bachillerato", 120, 90),
+    ("fp", 300, 240),
+    ("grado", 420, 360),
+    ("master", 360, 300),
+    ("doctorado", 320, 240),
+];
+
+pub fn beca_tabla(tipo: &str) -> Option<(i64, i64)> {
+    BECA_TIPOS.iter().find(|(t, _, _)| *t == tipo).map(|(_, f, v)| (*f, *v))
+}
+
 #[derive(Serialize, Deserialize, Clone, Debug)]
 pub struct Person {
     pub id: u32,
@@ -123,6 +169,21 @@ pub struct GameState {
     pub grade: i32,
     pub student_debt: i64,
     pub scholarship: bool,
+    #[serde(default)]
+    pub beca: BecaState,
+    /// Expediente académico: nota media acumulada (0-100; 74 = 7,4).
+    #[serde(default)]
+    pub nota_media: i32,
+    #[serde(default)]
+    pub cursos_cursados: u8,
+    #[serde(default)]
+    pub aprobadas_curso: u8,
+    #[serde(default)]
+    pub suspensas_curso: u8,
+    #[serde(default)]
+    pub creditos_aprobados: u16,
+    #[serde(default)]
+    pub creditos_suspensos: u16,
     pub house: u8,
     pub car: u8,
     pub stocks: i64,
@@ -282,6 +343,13 @@ impl Game {
             grade: 60,
             student_debt: 0,
             scholarship: false,
+            beca: BecaState::default(),
+            nota_media: 0,
+            cursos_cursados: 0,
+            aprobadas_curso: 0,
+            suspensas_curso: 0,
+            creditos_aprobados: 0,
+            creditos_suspensos: 0,
             house: 0,
             car: 0,
             stocks: 0,
@@ -608,8 +676,33 @@ impl Game {
         };
         let quality = 0.42 + 0.36 * (self.s.intelligence as f64 / 100.0) + 0.2 * (self.s.grade as f64 / 100.0) + self.s.rng.f64() * 0.12;
         self.s.grade = ((self.s.grade as f64 * 0.45) + (100.0 * quality) * 0.55).round().clamp(0.0, 100.0) as i32;
+        // Expediente del curso: 10 asignaturas de 6 créditos.
+        let jitter = self.s.rng.range(-4, 4) as f64;
+        let base = (0.6 * self.s.grade as f64 + 0.4 * self.s.intelligence as f64 + jitter) / 10.0;
+        let aprobadas = ((base + 1.0).round() as i32).clamp(0, 10) as u8;
+        let suspensas = 10u8 - aprobadas;
+        self.s.aprobadas_curso = aprobadas;
+        self.s.suspensas_curso = suspensas;
+        self.s.cursos_cursados = self.s.cursos_cursados.saturating_add(1);
+        self.s.creditos_aprobados = self.s.creditos_aprobados.saturating_add(aprobadas as u16 * 6);
+        self.s.creditos_suspensos = self.s.creditos_suspensos.saturating_add(suspensas as u16 * 6);
+        let n = self.s.cursos_cursados as f64;
+        self.s.nota_media = if n <= 1.0 || self.s.nota_media == 0 {
+            self.s.grade
+        } else {
+            ((self.s.nota_media as f64 * (n - 1.0) + self.s.grade as f64) / n).round() as i32
+        };
+        // La beca exige aprobar al menos 8 de las 10 asignaturas (6 créditos cada una).
+        if self.s.beca.activa && self.s.beca.tipo != "bachillerato" && aprobadas < 8 {
+            self.lose_beca("perdida_notas");
+        }
         let years_left = en.years_left.saturating_sub(1);
-        if years_left == 0 {
+        if years_left == 0 && suspensas >= 5 {
+            // Repite curso: se queda un año más en el mismo programa.
+            self.s.enroll = Some(EnrollState { program: en.program, years_left: 1 });
+            self.s.happiness -= 3;
+            self.diary_msg("course_repeated", &[("program", prog.id.to_string())]);
+        } else if years_left == 0 {
             self.s.enroll = None;
             if prog.level > self.s.edu_level {
                 self.s.edu_level = prog.level;
@@ -747,6 +840,14 @@ impl Game {
             income += 360.0 * 10.0 * cost;
         }
 
+        // Beca MEC de bachillerato: dura hasta los 18.
+        if self.s.beca.activa && self.s.beca.tipo == "bachillerato" && age >= 18 {
+            self.s.beca.activa = false;
+            self.s.scholarship = false;
+            self.s.beca.racha = 0;
+            self.s.beca.motivo = "fin_etapa".into();
+            self.diary_msg("beca_fin", &[]);
+        }
         // Gasto fijo de vida: se ajusta a lo que de verdad entra. Quien cobra
         // poco o nada gasta el mínimo (300 puntos); quien cobra bien gasta más,
         // con un techo de 800 puntos. Así una vida pasiva no se hunde sin fin.
@@ -786,11 +887,26 @@ impl Game {
             expenses += 60.0 * 10.0 * minor_children as f64 * cost;
         }
 
+        // Beca MEC: cobro anual mientras se estudia. No cuenta para el gasto fijo
+        // de vida (se calculó antes), así que llega íntegro al bolsillo.
+        if !jailed {
+            let year = self.s.year;
+            let beca_tipo = self.s.beca.tipo.clone();
+            let estudia = self.s.enroll.is_some() || (beca_tipo == "bachillerato" && age <= 17);
+            if self.s.beca.activa && estudia && self.s.beca.cuantia > 0 {
+                income += self.s.beca.cuantia as f64;
+                let b = &mut self.s.beca;
+                b.anos = b.anos.saturating_add(1);
+                b.racha = if b.ultimo_anio_pagado == Some(year - 1) { b.racha.saturating_add(1) } else { 1 };
+                b.ultimo_anio_pagado = Some(year);
+            }
+        }
+
         // matrícula: deuda o beca
         if !jailed {
             if let Some(en) = self.s.enroll.clone() {
                 if let Some(prog) = program(&en.program) {
-                    if !self.s.scholarship {
+                    if !self.s.beca.activa {
                         self.s.student_debt += (prog.cost as f64 * 10.0 * cost).round() as i64;
                     }
                 }
@@ -835,6 +951,17 @@ impl Game {
                 self.s.student_debt -= pay;
                 if self.s.student_debt < 5 {
                     self.s.student_debt = 0;
+                }
+            }
+        }
+        if self.s.beca.devolver > 0 {
+            let pay = if jailed { 0 } else { ((income.max(0.0) * 0.08).round() as i64).min(self.s.beca.devolver) };
+            self.s.beca.devolver -= pay;
+            if self.s.beca.devolver <= 5 {
+                self.s.beca.devolver = 0;
+                if !self.s.flags.contains("beca_devuelta") {
+                    self.s.flags.insert("beca_devuelta".into());
+                    self.diary_msg("beca_devuelta", &[]);
                 }
             }
         }
@@ -1250,6 +1377,51 @@ impl Game {
                 return false;
             }
         }
+        if let Some(v) = c.beca_activa {
+            if self.s.beca.activa != v {
+                return false;
+            }
+        }
+        if let Some(ts) = &c.beca_tipo {
+            if !ts.iter().any(|t| t == &self.s.beca.tipo) {
+                return false;
+            }
+        }
+        if let Some(ms) = &c.beca_motivo {
+            if !ms.iter().any(|m| m == &self.s.beca.motivo) {
+                return false;
+            }
+        }
+        if let Some(v) = c.beca_racha_min {
+            if self.s.beca.racha < v {
+                return false;
+            }
+        }
+        if let Some(v) = c.beca_anios_min {
+            if self.s.beca.anos < v {
+                return false;
+            }
+        }
+        if let Some(v) = c.beca_devolver_min {
+            if self.s.beca.devolver < v {
+                return false;
+            }
+        }
+        if let Some(v) = c.nota_min {
+            if self.s.nota_media < v {
+                return false;
+            }
+        }
+        if let Some(v) = c.nota_max {
+            if self.s.nota_media > v {
+                return false;
+            }
+        }
+        if let Some(v) = c.enrolled {
+            if self.s.enroll.is_some() != v {
+                return false;
+            }
+        }
         if let Some(careers) = &c.career {
             match &self.s.job {
                 Some(j) if careers.iter().any(|x| x == &j.career) => {}
@@ -1515,6 +1687,15 @@ impl Game {
                         self.diary_msg("rehab", &[]);
                     }
                 }
+                "beca_solicitar" => {
+                    let _ = self.try_apply_beca();
+                }
+                "beca_reclamar" => {
+                    let _ = self.try_appeal_beca();
+                }
+                "beca_devolver" => {
+                    self.pagar_devolucion();
+                }
                 _ => {}
             }
         }
@@ -1535,6 +1716,249 @@ impl Game {
     }
 
     // ------------------------------------------------------------------ acciones
+
+    // ------------------------------------------------------------------ beca MEC
+
+    fn beca_tipo_solicitado(&self) -> Option<&'static str> {
+        if let Some(en) = &self.s.enroll {
+            if let Some(p) = program(&en.program) {
+                return match p.level {
+                    3 => Some("fp"),
+                    4 => Some("grado"),
+                    5 => Some("master"),
+                    6 => Some("doctorado"),
+                    _ => None,
+                };
+            }
+        }
+        if (16..=17).contains(&self.s.age) && self.s.edu_level >= 1 && self.s.edu_level < 2 {
+            return Some("bachillerato");
+        }
+        None
+    }
+
+    /// ¿Se puede pedir la beca ahora? (estudios que la admiten, sin beca activa y sin solicitud este curso)
+    pub fn beca_solicitable(&self) -> bool {
+        self.s.alive
+            && !self.s.retired
+            && self.s.jail_years == 0
+            && self.beca_tipo_solicitado().is_some()
+            && !self.s.beca.activa
+            && self.s.beca.solicitada_curso != Some(self.s.year)
+            && self.s.beca.reclamada_curso != Some(self.s.year)
+    }
+
+    /// ¿Se puede reclamar la denegación de este curso?
+    pub fn beca_reclamable(&self) -> bool {
+        self.s.alive
+            && self.s.jail_years == 0
+            && !self.s.beca.activa
+            && self.s.beca.solicitada_curso == Some(self.s.year)
+            && self.s.beca.reclamada_curso != Some(self.s.year)
+            && matches!(self.s.beca.motivo.as_str(), "renta" | "nota" | "papeleo")
+            && self.beca_tipo_solicitado().is_some()
+    }
+
+    /// Renta (0 = alta, 1 = baja). Mientras se depende de la familia cuenta la del
+    /// hogar de origen; con trabajo propio cuenta el ingreso anual.
+    fn renta_score(&self) -> f64 {
+        let dependiente = self.s.age <= 25 && self.s.job.is_none();
+        if dependiente {
+            match self.s.family_level {
+                0 => 1.0,
+                1 => 0.80,
+                2 => 0.50,
+                3 => 0.20,
+                _ => 0.05,
+            }
+        } else {
+            let ingreso = self.s.job.as_ref().map(|j| self.salary_for(&j.career, j.level)).unwrap_or(0) as f64;
+            let puntos = ingreso / (10.0 * self.cdef().cost);
+            (1.0 - (puntos - 300.0) / 900.0).clamp(0.0, 1.0)
+        }
+    }
+
+    fn nota_para_beca(&self) -> i32 {
+        if self.s.nota_media > 0 {
+            self.s.nota_media
+        } else {
+            self.s.grade
+        }
+    }
+
+    fn nota_minima(tipo: &str) -> i32 {
+        match tipo {
+            "bachillerato" | "fp" => 55,
+            "grado" => 60,
+            _ => 62,
+        }
+    }
+
+    fn cuantia_beca(&self, tipo: &str, renta: f64, nota: i32) -> i64 {
+        let Some((fija, var_max)) = beca_tabla(tipo) else { return 0 };
+        let expediente = ((nota - 50) as f64 / 40.0).clamp(0.0, 1.0);
+        let variable = var_max as f64 * (0.55 * renta + 0.45 * expediente);
+        self.pts((fija as f64 + variable).round() as i64)
+    }
+
+    fn conceder_beca(&mut self, tipo: &str, cuantia: i64) {
+        let year = self.s.year;
+        self.s.beca.activa = true;
+        self.s.beca.tipo = tipo.to_string();
+        self.s.beca.cuantia = cuantia;
+        self.s.beca.concedida_curso = year;
+        self.s.beca.ultima_concesion = Some(year);
+        self.s.beca.motivo = "concedida".to_string();
+        self.s.flags.insert("beca_concedida".into());
+        self.s.happiness += 4;
+        self.diary_msg("beca_concedida", &[("tipo", tipo.to_string()), ("cuantia", cuantia.to_string())]);
+    }
+
+    fn denegar_beca(&mut self, motivo: &str, nota: i32, nota_min: i32) {
+        self.s.beca.motivo = motivo.to_string();
+        self.s.beca.por_decimas = motivo == "nota" && nota + 5 >= nota_min;
+        self.s.flags.insert("beca_denegada".into());
+        if self.s.beca.por_decimas {
+            self.s.flags.insert("beca_por_decimas".into());
+        }
+        self.s.happiness -= 3;
+        self.diary_msg("beca_denegada", &[("motivo", motivo.to_string())]);
+    }
+
+    fn try_apply_beca(&mut self) -> Result<(), String> {
+        if !self.s.alive {
+            return Err("Esta vida ya terminó".into());
+        }
+        if self.s.retired {
+            return Err("A tu edad ya no hay beca MEC".into());
+        }
+        if self.s.jail_years > 0 {
+            return Err("Estás en prisión".into());
+        }
+        let Some(tipo) = self.beca_tipo_solicitado() else {
+            return Err("Solo se puede pedir beca en Bachillerato, FP o universidad".into());
+        };
+        if self.s.beca.activa {
+            return Err("Ya cobras una beca este curso".into());
+        }
+        if self.s.beca.solicitada_curso == Some(self.s.year) {
+            return Err("Ya pediste la beca este curso. La ventana se cerró".into());
+        }
+        if self.s.beca.reclamada_curso == Some(self.s.year) {
+            return Err("Ya reclamaste este curso".into());
+        }
+        let year = self.s.year;
+        self.s.beca.solicitada_curso = Some(year);
+        self.s.beca.tipo_solicitado = tipo.to_string();
+        self.s.beca.por_decimas = false;
+        let renta = self.renta_score();
+        let nota = self.nota_para_beca();
+        let nota_min = Self::nota_minima(tipo);
+        if renta < 0.40 {
+            self.denegar_beca("renta", nota, nota_min);
+            return Ok(());
+        }
+        if nota < nota_min {
+            self.denegar_beca("nota", nota, nota_min);
+            return Ok(());
+        }
+        // Suerte: retrasos y errores de papeleo.
+        if self.s.rng.chance(0.14) {
+            self.denegar_beca("papeleo", nota, nota_min);
+            return Ok(());
+        }
+        let cuantia = self.cuantia_beca(tipo, renta, nota);
+        self.conceder_beca(tipo, cuantia);
+        Ok(())
+    }
+
+    fn try_appeal_beca(&mut self) -> Result<(), String> {
+        if !self.s.alive {
+            return Err("Esta vida ya terminó".into());
+        }
+        if self.s.jail_years > 0 {
+            return Err("Estás en prisión".into());
+        }
+        if self.s.beca.activa {
+            return Err("Ya tienes la beca concedida".into());
+        }
+        let year = self.s.year;
+        if self.s.beca.solicitada_curso != Some(year) || self.s.beca.reclamada_curso == Some(year) {
+            return Err("No hay ninguna solicitud de este curso que reclamar".into());
+        }
+        let Some(tipo) = self.beca_tipo_solicitado() else {
+            return Err("Solo se puede reclamar beca en Bachillerato, FP o universidad".into());
+        };
+        self.s.beca.reclamada_curso = Some(year);
+        let motivo = self.s.beca.motivo.clone();
+        let renta = self.renta_score();
+        let nota = self.nota_para_beca();
+        let p = match motivo.as_str() {
+            "papeleo" => 0.55,
+            "renta" => 0.30,
+            "nota" => {
+                if self.s.beca.por_decimas {
+                    0.40
+                } else {
+                    0.20
+                }
+            }
+            _ => return Err("La solicitud no se puede reclamar".into()),
+        };
+        self.s.flags.insert("beca_reclamada".into());
+        if self.s.rng.chance(p) {
+            let cuantia = self.cuantia_beca(tipo, renta, nota) * 9 / 10;
+            self.conceder_beca(tipo, cuantia);
+            self.diary_msg("beca_reclamada", &[("resultado", "si".to_string())]);
+        } else {
+            self.s.flags.insert("beca_denegada".into());
+            self.s.happiness -= 2;
+            self.diary_msg("beca_reclamada", &[("resultado", "no".to_string())]);
+        }
+        Ok(())
+    }
+
+    /// Paga de una vez lo que quede por devolver, si hay dinero.
+    fn pagar_devolucion(&mut self) -> i64 {
+        if self.s.beca.devolver <= 0 {
+            return 0;
+        }
+        let pay = self.s.beca.devolver.min(self.s.money);
+        if pay > 0 {
+            self.s.money -= pay;
+            self.s.beca.devolver -= pay;
+        }
+        if self.s.beca.devolver <= 5 {
+            self.s.beca.devolver = 0;
+            if !self.s.flags.contains("beca_devuelta") {
+                self.s.flags.insert("beca_devuelta".into());
+                self.diary_msg("beca_devuelta", &[]);
+            }
+        }
+        pay
+    }
+
+    pub fn apply_scholarship(&mut self) -> Result<(), String> {
+        self.require_idle()?;
+        self.try_apply_beca()
+    }
+
+    pub fn appeal_scholarship(&mut self) -> Result<(), String> {
+        self.require_idle()?;
+        self.try_appeal_beca()
+    }
+
+    pub fn repay_scholarship(&mut self) -> Result<(), String> {
+        self.require_idle()?;
+        if self.s.beca.devolver <= 0 {
+            return Err("No tienes ninguna beca que devolver".into());
+        }
+        if self.s.money <= 0 {
+            return Err("No tienes dinero para devolver la beca".into());
+        }
+        self.pagar_devolucion();
+        Ok(())
+    }
 
     pub fn activity(&mut self, id: &str) -> Result<(), String> {
         self.require_idle()?;
@@ -1757,12 +2181,23 @@ impl Game {
         if prog.id == "doctorate" && self.s.edu_level < 5 {
             return Err("El doctorado requiere un máster".into());
         }
-        self.s.scholarship = self.s.intelligence >= 78 || (self.s.family_level == 0 && self.s.intelligence >= 62);
         self.s.grade = 60;
-        self.s.enroll = Some(EnrollState { program: prog.id.to_string(), years_left: prog.years });
-        if self.s.scholarship {
-            self.diary_msg("scholarship", &[("program", prog.id.to_string())]);
+        self.s.aprobadas_curso = 0;
+        self.s.suspensas_curso = 0;
+        let nuevo_tipo = match prog.level {
+            3 => "fp",
+            4 => "grado",
+            5 => "master",
+            _ => "doctorado",
+        };
+        if self.s.beca.activa && self.s.beca.tipo != nuevo_tipo {
+            self.s.beca.activa = false;
+            self.s.scholarship = false;
+            self.s.beca.racha = 0;
+            self.s.beca.motivo = "fin_etapa".into();
+            self.diary_msg("beca_fin", &[]);
         }
+        self.s.enroll = Some(EnrollState { program: prog.id.to_string(), years_left: prog.years });
         self.diary_msg("enrolled", &[("program", prog.id.to_string()), ("years", prog.years.to_string())]);
         Ok(())
     }
@@ -1773,9 +2208,31 @@ impl Game {
             return Err("No estás estudiando".into());
         }
         let program = self.s.enroll.take().map(|e| e.program).unwrap_or_default();
+        if self.s.beca.activa {
+            self.lose_beca("abandono");
+        }
         self.s.happiness -= 4;
         self.diary_msg("dropout", &[("program", program)]);
         Ok(())
+    }
+
+    // ------------------------------------------------------------------ beca MEC
+
+    fn lose_beca(&mut self, motivo: &str) {
+        let was = self.s.beca.activa;
+        self.s.beca.activa = false;
+        self.s.scholarship = false;
+        self.s.beca.motivo = motivo.to_string();
+        self.s.beca.racha = 0;
+        let mut devolver = 0i64;
+        if was && self.s.beca.tipo != "bachillerato" && self.s.beca.cuantia > 0 {
+            devolver = ((self.s.beca.cuantia as f64) * 0.5).round() as i64;
+            self.s.beca.devolver += devolver;
+            self.s.flags.insert("beca_devolucion".into());
+        }
+        self.s.flags.insert("beca_perdida".into());
+        self.s.happiness -= 6;
+        self.diary_msg("beca_perdida", &[("motivo", motivo.to_string()), ("devolver", devolver.to_string())]);
     }
 
     pub fn buy(&mut self, what: &str) -> Result<(), String> {
@@ -1971,6 +2428,13 @@ impl Game {
             grade: 60,
             student_debt: 0,
             scholarship: false,
+            beca: BecaState::default(),
+            nota_media: 0,
+            cursos_cursados: 0,
+            aprobadas_curso: 0,
+            suspensas_curso: 0,
+            creditos_aprobados: 0,
+            creditos_suspensos: 0,
             house: 0,
             car: 0,
             stocks: 0,
@@ -2077,7 +2541,16 @@ impl Game {
             "education": {
                 "level": self.s.edu_level,
                 "enroll": self.s.enroll.as_ref().map(|e| json!({"program": e.program, "years_left": e.years_left})),
-                "grade": self.s.grade, "student_debt": self.s.student_debt, "scholarship": self.s.scholarship
+                "grade": self.s.grade, "student_debt": self.s.student_debt, "scholarship": self.s.beca.activa,
+                "beca": {
+                    "activa": self.s.beca.activa, "tipo": self.s.beca.tipo, "cuantia": self.s.beca.cuantia,
+                    "concedida_curso": self.s.beca.concedida_curso, "motivo": self.s.beca.motivo,
+                    "anos": self.s.beca.anos, "racha": self.s.beca.racha, "devolver": self.s.beca.devolver,
+                    "por_decimas": self.s.beca.por_decimas, "nota_media": self.s.nota_media,
+                    "aprobadas_curso": self.s.aprobadas_curso, "suspensas_curso": self.s.suspensas_curso,
+                    "creditos_aprobados": self.s.creditos_aprobados, "creditos_suspensos": self.s.creditos_suspensos,
+                    "puede_solicitar": self.beca_solicitable(), "puede_reclamar": self.beca_reclamable()
+                }
             },
             "assets": {
                 "house": self.s.house, "car": self.s.car, "stocks": self.s.stocks, "crypto": self.s.crypto,
