@@ -1,19 +1,38 @@
 # Pendiente de vidasim
 
-Lista de lo que falta, en orden sugerido. Lo que está hecho se describe en [PLAN.md](PLAN.md).
+Lista de lo que falta, en orden. Lo que está hecho se describe en [PLAN.md](PLAN.md).
 
-## 1. Contenido
+## 1. Contenido (en curso)
 
-- [ ] Escribir paquetes `content/events/pack1_*.json` … `pack6_*.json` hasta llegar a 400 eventos propios en español e inglés, con 2–4 opciones y efectos distintos. Seguir `content/events/README.md`.
+Escribir eventos propios en `content/events/packN_*.json`, por tandas de 60 a 80, hasta llegar a 400 como mínimo, en este orden:
+
+- [ ] Tanda 1: infancia y colegio.
+- [ ] Tanda 2: adolescencia.
+- [ ] Tanda 3: universidad y primer trabajo.
+- [ ] Tanda 4: trabajo y carrera.
+- [ ] Tanda 5: familia y relaciones.
+- [ ] Tanda 6: dinero y casa.
+- [ ] Tanda 7: salud.
+- [ ] Tanda 8: ley y riesgo.
+- [ ] Tanda 9: fama y hobbies.
+- [ ] Tanda 10: vejez y muerte.
+
+Tras cada tanda:
+
 - [ ] Validar con `node scripts/validate-events.mjs --all`.
-- [ ] Subir `MIN_EVENTS` de 0 a 400 en `crates/engine/tests/engine.rs` cuando existan los eventos.
+- [ ] Test de esquema y de alcanzabilidad (cada evento se puede dar en algún estado).
+- [ ] Simulación de 500 vidas: decisiones de una vida media (objetivo ≥ 25 en una vida de 70 años) y logros desbloqueados.
+- [ ] Subir `MIN_EVENTS` de `crates/engine/tests/engine.rs` cuando existan 400 eventos.
+
+Pendiente además:
+
 - [ ] Revisar que los textos de mensajes del diario (`src/locales/es-domain.ts`, `en-domain.ts`) cubren todos los mensajes que emite el motor.
 - [ ] Retirar o dejar claro el paquete de ejemplo `pack0_ejemplo.json` en el recuento final.
 
 ## 2. Pruebas
 
-- [ ] Tests unitarios con Vitest en `tests/unit/`: paridad de claves ES/EN, migración v1 → v2 del guardado, 60 o más logros, 400 o más eventos.
-- [ ] Pruebas E2E con Playwright: crear vida, cumplir años, elegir opciones, guardar y recargar, exportar e importar, terminar una vida, legado.
+- [ ] Tests unitarios con Vitest en `tests/unit/`: paridad de claves ES/EN, migración v1 → v2 del guardado, 60 o más logros, 400 o más eventos, esquema y alcanzabilidad de eventos.
+- [ ] Pruebas E2E con Playwright: crear vida, cumplir años, elegir opciones, guardar y recargar, exportar e importar, terminar una vida con decisiones, legado.
 - [ ] Revisión de accesibilidad con `@axe-core/playwright` en portada, creación, partida, resumen, ajustes y retos, en ambos temas.
 - [ ] Comprobar teclado completo (Espacio, Enter, 1–4, foco tras abrir hojas y modales, cerrar con Escape).
 - [ ] Revisar el contraste AA de todos los estados, sobre todo alto contraste y tema oscuro.
@@ -30,4 +49,5 @@ Lista de lo que falta, en orden sugerido. Lo que está hecho se describe en [PLA
 
 - [ ] Lighthouse (rendimiento, accesibilidad, buenas prácticas, PWA) ≥ 90 y accesibilidad 100. El script `npm run lighthouse` aún no existe.
 - [ ] El script `npm run screenshots` aún no existe.
-- [ ] Revisar la demo publicada tras cada fase.
+- [ ] Jugar la demo publicada a 390 y 1440 px tras la última tanda.
+- [ ] Decir qué logros no se pueden desbloquear.

@@ -1,24 +1,46 @@
 # Plan de vidasim
 
-Estado real a 27 de diciembre de 2026. «Hecho» significa que existe en el repositorio y que se ha ejecutado al menos una comprobación; cuando algo no se ha probado, se dice.
+Estado real a 28 de diciembre de 2026. «Hecho» significa que existe en el repositorio y que se ha ejecutado al menos una comprobación; cuando algo no se ha probado, se dice.
 
 | Fase | Qué incluye | Estado | Notas |
 | --- | --- | --- | --- |
 | 0. Base | Repo, Vite, TypeScript, Rust/WASM, CSS de base, publicación en GitHub Pages | Hecho | `npm run build` pasa; workflow de Pages y demo pública en verde. |
-| 1. Motor | RNG con semilla, creación de vida, Tick anual, estadísticas, muerte, guardado y carga | Hecho | 13 tests de Rust en verde (`cargo test`). |
+| 1. Motor | RNG con semilla, creación de vida, Tick anual, estadísticas, muerte, guardado y carga | Hecho | 15 tests de Rust en verde (`cargo test`: 2 del RNG + 13 de integración). |
 | 2. Decisiones | Eventos en JSON, condiciones, efectos, cadenas, actividades, estudios, trabajo, finanzas, relaciones, legado | Hecho en código | **Solo hay 2 eventos de ejemplo.** El validador y el motor aceptan más paquetes. |
-| 3. Interfaz de escritorio | Tres columnas, diario, botón Cumplir años, teclado, paneles | Hecho | Comprobado a mano en Chrome a 1440 px con la prueba de humo local. |
-| 4. Móvil y tableta | Dos y una columna, navegación inferior, hojas, objetivos táctiles, sin desbordes | Hecho en CSS | Solo se comprobó que no hay desborde horizontal a 390 px; falta revisar cada pantalla y hoja en móvil real. |
-| 5. Contenido | 400 o más eventos propios en ES/EN, 60 o más logros, 6 retos, reto diario | A medias | 72 logros, 6 retos y reto diario con ranking local están. **Faltan eventos: hay 2.** |
-| 6. Extras | Guardado con versión y migración, exportar/importar, tarjeta PNG, sonido, vibración, PWA, temas y alto contraste | Hecho en código | PWA genera `sw.js` y manifest; la tarjeta PNG no se ha revisado a ojo. |
-| 7. Calidad | Tests unitarios TS, E2E Playwright, axe, capturas 360/390/768/1440/1920 en claro y oscuro, Lighthouse ≥ 90 y accesibilidad 100 | Pendiente | No hay ninguna de estas pruebas ni capturas. |
-| 8. Documentación | README, plan, pendientes, informe | Hecho | Este documento y `docs/PENDIENTE.md`; sin capturas todavía. |
+| 3. Interfaz de escritorio | Tres columnas, diario, botón Cumplir años, teclado, paneles | Hecho | Comprobado con Playwright a 1440 px. |
+| 4. Móvil y tableta | Dos y una columna, navegación inferior, hojas, objetivos táctiles, sin desbordes | Hecho en CSS | Revisado con Playwright a 390 px; falta dispositivo real. |
+| 5. Contenido | 400 o más eventos propios en ES/EN, 60 o más logros, 6 retos, reto diario | En curso | 72 logros, 6 retos y reto diario con ranking local están. **Eventos: 2 de 400.** |
+| 6. Extras | Guardado con versión y migración, exportar/importar, tarjeta PNG, sonido, vibración, PWA, temas y alto contraste | Hecho en código | PWA genera `sw.js` y manifest; la tarjeta PNG se revisó a ojo en la sesión anterior. |
+| 7. Calidad | Tests unitarios TS, E2E Playwright, axe, capturas 360/390/768/1440/1920 en claro y oscuro, Lighthouse ≥ 90 y accesibilidad 100 | Pendiente | axe pasó a mano con Playwright (18 estados) en la sesión anterior; aún no hay tests en el repo. |
+| 8. Documentación | README, plan, pendientes, informe | Hecho | Este documento, `docs/PENDIENTE.md` y `docs/CALIBRACION.md`. |
+| 9. Balance | Tope de deuda, aviso previo, gastos fijos ajustados, simulación de 1.000 vidas | Hecho (28 dic) | Ver abajo. |
+
+## Balance (28 de diciembre de 2026)
+
+Cambios en `crates/engine/src/game.rs`:
+
+- **Tope de deuda**: la deuda (`in_debt`) crece con el 5 % anual hasta 4.000 puntos (40.000 en un país de coste 1,0; se escala con el coste del país). Al llegar al tope se congela y se anuncia una vez. Comprobado con el test `debt_warns_first_then_freezes_at_cap`.
+- **Aviso previo**: al 60 % del tope se emite el mensaje `debt_warning` y se pierde algo de felicidad. El aviso vuelve a saltar si la deuda baja de la mitad del umbral y vuelve a subir.
+- **`in_debt`**: el mensaje de entrada en deuda sale una sola vez por racha, no cada año.
+- **Gastos fijos**: a partir de 25 años el gasto fijo de vida se calcula sobre el ingreso real del año (62 %, mínimo 300 puntos, máximo 800). Quien no tiene ingresos gasta el mínimo. La pensión mínima sin empleo previo sube de 180 a 300 puntos para que una jubilación pasiva no genere déficit. Hijos, coche y vivienda siguen sumando aparte.
+- **Secundaria automática**: quien llega a los 18 sin repetir ni dejar los estudios obtiene el nivel educativo 2 (`finished_high_school`). Antes el nivel se quedaba en 1 y no se podía estudiar ni trabajar en casi nada sin tocar el guardado. Es un fallo de motor que encontré al calibrar.
+
+Simulación de 1.000 vidas (`cargo run --release --manifest-path crates/engine/Cargo.toml --example calibrate`), con cuatro políticas de 250 vidas: pasiva, trabajadora, estudiosa y endeudada. Resultados completos en [CALIBRACION.md](CALIBRACION.md). Resumen:
+
+| Grupo | Patrimonio mediano | Patrimonio p10 | En negativo | Aviso de deuda | Tope alcanzado | Edad media de muerte |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Pasiva | 46.370 | 16.503 | 0 | 0 | 0 | 69,9 |
+| Trabajadora | 1.152.952 | 259.840 | 0 | 0 | 0 | 69,7 |
+| Estudiosa | 814.721 | 44.669 | 4 | 0 | 0 | 71,0 |
+| Endeudada | 5.964 | −44.000 | 113 | 112 | 111 | 70,2 |
+
+La vida pasiva ya no termina con deuda absurda: mediana de 46.370 y ningún caso en negativo. La deuda máxima observada es el 100 % del tope de cada país (58.000 en Estados Unidos). Las vidas estudiosa con patrimonio negativo tienen deuda de estudios, que es otra partida y se paga con el 6 % de los ingresos.
 
 ## Criterios del encargo que no se cumplen aún
 
-- 400 o más eventos propios: no.
-- Pruebas E2E y de accesibilidad: no.
+- 400 o más eventos propios: no (hay 2).
+- Tests unitarios TS, E2E y de accesibilidad en el repo: no.
 - Capturas de auditoría en `docs/auditoria/`: no existen.
-- Lighthouse ≥ 90 y axe sin errores: no medido.
+- Lighthouse ≥ 90: no medido.
 - Sonido y vibración: implementados, no probados en dispositivo real.
-- Tarjeta PNG: dibujada en canvas, no revisada visualmente.
+- Probar la demo publicada a 390 y 1440 px tras los cambios: pendiente.

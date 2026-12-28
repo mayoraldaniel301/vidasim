@@ -168,6 +168,11 @@ const HOUSE_PRICES: [i64; 4] = [6000, 12000, 20000, 40000]; // en puntos
 const CAR_PRICES: [i64; 3] = [1200, 2800, 7000];
 const BUSINESS_SMALL: i64 = 3000;
 const BUSINESS_LARGE: i64 = 12000;
+/// Tope de deuda en puntos (se multiplica por 10 y por el coste del país).
+/// La deuda crece con intereses hasta este tope, pero no puede pasarlo.
+pub const DEBT_CAP_POINTS: i64 = 4000;
+/// A partir de esta fracción del tope salta el aviso previo.
+pub const DEBT_WARN_FRACTION: f64 = 0.6;
 const INHERITANCE: [i64; 5] = [30, 250, 900, 3500, 11000];
 const FAMILY_WEIGHTS: [i32; 5] = [22, 27, 28, 16, 7];
 
@@ -545,6 +550,12 @@ impl Game {
             self.s.flags.insert("started_high_school".into());
             self.diary_msg("started_high_school", &[]);
         }
+        if self.s.age == 18 && self.s.edu_level < 2 {
+            // Quien no haya repetido ni dejado los estudios termina la secundaria.
+            self.s.edu_level = 2;
+            self.s.flags.insert("finished_high_school".into());
+            self.diary_msg("finished_high_school", &[]);
+        }
         if self.s.age == 6 {
             let n = self.s.rng.range(1, 2);
             for _ in 0..n {
@@ -621,7 +632,7 @@ impl Game {
         if self.s.age >= retire_age && !self.s.retired {
             let pension = match &self.s.job {
                 Some(job) => (self.salary_for(&job.career, job.level) as f64 * 0.55) as i64,
-                None => self.pts(180),
+                None => self.pts(300),
             };
             self.s.pension = pension;
             let had_job = self.s.job.is_some();
@@ -736,9 +747,17 @@ impl Game {
             income += 360.0 * 10.0 * cost;
         }
 
+        // Gasto fijo de vida: se ajusta a lo que de verdad entra. Quien cobra
+        // poco o nada gasta el mínimo (300 puntos); quien cobra bien gasta más,
+        // con un techo de 800 puntos. Así una vida pasiva no se hunde sin fin.
+        let living_base = if income > 0.0 {
+            (income / (10.0 * cost) * 0.62).clamp(300.0, 800.0)
+        } else {
+            300.0
+        };
         let mut expenses: f64 = 0.0;
         if age >= 25 {
-            expenses += 800.0 * 10.0 * cost;
+            expenses += living_base * 10.0 * cost;
             if self.s.house > 0 {
                 expenses *= 0.75;
                 expenses += 100.0 * 10.0 * self.s.house as f64 * cost;
@@ -819,11 +838,6 @@ impl Game {
                 }
             }
         }
-        if self.s.debt > 0 && self.s.money > 0 {
-            let pay = (self.s.money / 4).min(self.s.debt);
-            self.s.money -= pay;
-            self.s.debt -= pay;
-        }
         if tax < 0.0 {
             tax = 0.0;
         }
@@ -833,7 +847,38 @@ impl Game {
             self.s.debt += -self.s.money;
             self.s.money = 0;
             self.s.happiness -= 4;
-            self.diary_msg("in_debt", &[]);
+            if !self.s.flags.contains("in_debt") {
+                self.s.flags.insert("in_debt".into());
+                self.diary_msg("in_debt", &[]);
+            }
+        } else if self.s.flags.contains("in_debt") {
+            self.s.flags.remove("in_debt");
+        }
+        if self.s.debt > 0 && self.s.money > 0 {
+            let pay = (self.s.money / 4).min(self.s.debt);
+            self.s.money -= pay;
+            self.s.debt -= pay;
+        }
+
+        // Aviso previo, tope de deuda y recuperación.
+        let cap = self.pts(DEBT_CAP_POINTS);
+        let warn = (cap as f64 * DEBT_WARN_FRACTION).round() as i64;
+        if self.s.debt >= warn && self.s.debt < cap && !self.s.flags.contains("debt_warned") {
+            self.s.flags.insert("debt_warned".into());
+            self.s.happiness -= 2;
+            self.diary_msg("debt_warning", &[]);
+        } else if self.s.debt < warn / 2 && self.s.flags.contains("debt_warned") {
+            self.s.flags.remove("debt_warned");
+        }
+        if self.s.debt >= cap {
+            self.s.debt = cap;
+            if !self.s.flags.contains("debt_capped") {
+                self.s.flags.insert("debt_capped".into());
+                self.s.happiness -= 5;
+                self.diary_msg("debt_capped", &[]);
+            }
+        } else if self.s.debt < cap / 2 && self.s.flags.contains("debt_capped") {
+            self.s.flags.remove("debt_capped");
         }
     }
 

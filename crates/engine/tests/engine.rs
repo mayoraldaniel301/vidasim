@@ -2,7 +2,7 @@ use serde_json::Value;
 use std::fs;
 use std::path::PathBuf;
 use vidasim_engine::events::{parse_events, EventDef};
-use vidasim_engine::game::{stage_for, Game, NewOpts};
+use vidasim_engine::game::{stage_for, Game, NewOpts, Person};
 
 /// Objetivo de contenido de la Fase 2. Se sube por fases.
 const MIN_EVENTS: usize = 0;
@@ -300,6 +300,80 @@ fn death_and_legacy_keep_name_and_wealth() {
     assert_eq!(child.s.generation, 2);
     assert!(child.s.money > 0, "debe heredar dinero");
     assert!(!child.s.flags.contains("x"));
+}
+
+#[test]
+fn passive_life_keeps_debt_under_control() {
+    let events = load_all_events();
+    let opts = NewOpts {
+        country: Some("ES".into()),
+        family_level: Some(0),
+        ..Default::default()
+    };
+    let mut g = Game::new("pasiva-deuda-1", &opts);
+    let mut guard = 0;
+    while g.s.alive && guard < 130 {
+        guard += 1;
+        if g.s.can_play_events() {
+            g.tick(&events).unwrap();
+        }
+        while g.s.alive && !g.s.pending.is_empty() {
+            g.choose(0, &events).unwrap();
+        }
+        assert!(g.s.debt <= 40_000, "la deuda de una vida pasiva supera el tope: {}", g.s.debt);
+    }
+    assert!(g.s.death.is_some(), "la vida pasiva debe terminar");
+    let net = g.net_worth();
+    assert!(net > -200_000, "patrimonio pasivo absurdo: {net}");
+}
+
+#[test]
+fn debt_warns_first_then_freezes_at_cap() {
+    let opts = NewOpts {
+        country: Some("ES".into()),
+        family_level: Some(0),
+        ..Default::default()
+    };
+    let mut g = Game::new("deuda-tope-1", &opts);
+    g.s.age = 30;
+    g.s.edu_level = 2;
+    // Dos hijos pequeños a cargo: los gastos superan a la ayuda pública.
+    for (i, name) in ["Hijo A", "Hija B"].iter().enumerate() {
+        g.s.people.push(Person {
+            id: 901 + i as u32,
+            name: name.to_string(),
+            kind: "child".into(),
+            role: String::new(),
+            age: 2,
+            relation: 80,
+            traits: vec!["kind".into()],
+            alive: true,
+            action_year: None,
+        });
+    }
+    let mut max_debt = 0i64;
+    for _ in 0..30 {
+        if !g.s.alive {
+            break;
+        }
+        g.tick(&[]).unwrap();
+        max_debt = max_debt.max(g.s.debt);
+        assert!(g.s.debt <= 40_000, "la deuda supera el tope: {}", g.s.debt);
+    }
+    let msgs: Vec<String> = g
+        .s
+        .diary
+        .iter()
+        .filter_map(|d| d.msg.clone())
+        .filter(|m| m == "in_debt" || m == "debt_warning" || m == "debt_capped")
+        .collect();
+    let warn_at = msgs.iter().position(|m| m == "debt_warning").expect("debe haber aviso previo");
+    let cap_at = msgs.iter().position(|m| m == "debt_capped").expect("debe haber tope de deuda");
+    assert!(warn_at < cap_at, "el aviso previo debe llegar antes que el tope: {msgs:?}");
+    assert_eq!(max_debt, 40_000, "la deuda debe congelarse en el tope (máximo {max_debt})");
+    assert_eq!(msgs.iter().filter(|m| *m == "debt_capped").count(), 1, "el tope se anuncia una sola vez");
+    assert_eq!(msgs.iter().filter(|m| *m == "debt_warning").count(), 1, "el aviso se da una sola vez");
+    assert_eq!(msgs.iter().filter(|m| *m == "in_debt").count(), 1, "la entrada en deuda se anuncia una sola vez");
 }
 
 #[test]

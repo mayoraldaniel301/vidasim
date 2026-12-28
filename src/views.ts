@@ -151,7 +151,7 @@ function diaryLine(e: DiaryEntry, v: View): { ic: string; title: string; detail:
   else if (raw === 'person_died') ic = 'users';
   else if (raw === 'graduated' || raw === 'enrolled' || raw === 'scholarship') ic = 'graduation';
   else if (raw === 'hired' || raw === 'promoted' || raw === 'fired' || raw === 'retired' || raw === 'retired_poor') ic = 'briefcase';
-  else if (raw.startsWith('bought') || raw === 'inheritance' || raw === 'in_debt' || raw === 'loan') ic = 'wallet';
+  else if (raw.startsWith('bought') || raw === 'inheritance' || raw === 'in_debt' || raw === 'debt_warning' || raw === 'debt_capped' || raw === 'loan') ic = 'wallet';
   else if (raw === 'married' || raw === 'partner' || raw === 'child_born' || raw === 'divorced') ic = 'heart';
   else if (raw === 'sentenced' || raw === 'jail_year' || raw === 'released') ic = 'lock';
   return { ic, title, detail: '' };
